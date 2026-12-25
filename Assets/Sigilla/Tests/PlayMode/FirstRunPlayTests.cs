@@ -77,8 +77,7 @@ namespace Sigilla.Tests
             SendKey(k,new KeyboardState());var final=target-Flow.Hero.transform.position;final.y=0;Assert.Less(final.magnitude,tolerance+.15f,"Walk failed toward "+target+" from "+Flow.Hero.transform.position+"; active keyboard="+(Keyboard.current==null?"none":Keyboard.current.name)+"; expects "+k.name+"; input="+Flow.Hero.AcceptInput);yield return null;
         }
         [UnityTest]public IEnumerator WalkFromIslandToFirstEncounterWithoutMainlandReload(){
-            Click("ВОССТАТЬ");var k=InputSystem.AddDevice<Keyboard>("SigillaRouteWalkTest");try{
-             SendKey(k,new KeyboardState(Key.S,Key.A));yield return WaitFor(()=>Flow.AtDeparture,6);SendKey(k,new KeyboardState());yield return null;SendKey(k,new KeyboardState(Key.E));yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Mainland"&&Flow.Hero.AcceptInput,10);SendKey(k,new KeyboardState());yield return null;
+            var k=InputSystem.AddDevice<Keyboard>("SigillaRouteWalkTest");try{yield return WalkFromHaven(k);
              var hero=Flow.Hero;var z=Object.FindFirstObjectByType<ZoneBindings>();Assert.IsFalse(Flow.CanMoveOnLand(hero.transform.position,new Vector3(0,0,-22)),"The sea should not be walkable");
              yield return WalkToward(k,new Vector3(0,0,-6));yield return WalkToward(k,new Vector3(-2,0,-1));yield return WalkToward(k,z.cityGate.position,1.3f);Assert.IsTrue(Flow.AtCityGate);SendKey(k,new KeyboardState(Key.E));yield return WaitFor(()=>Flow.LandTransit);SendKey(k,new KeyboardState());yield return null;
              var road=GameObject.Find("Mainland_Port_to_City");Assert.IsNotNull(road);var v=road.GetComponent<MeshFilter>().sharedMesh.vertices;for(int row=0;row<v.Length/7;row+=5){if(!Flow.LandTransit)break;var point=road.transform.TransformPoint(v[row*7+3]);yield return WalkToward(k,point,.8f,5);}yield return WaitFor(()=>!Flow.LandTransit&&Flow.Enemies.Count>0,5);Assert.AreSame(hero,Flow.Hero);Assert.AreEqual("Mainland",SceneManager.GetActiveScene().name);Assert.IsFalse(Flow.CanMoveOnLand(z.encounter.position,z.encounter.position+Vector3.right*16));
@@ -162,6 +161,7 @@ namespace Sigilla.Tests
         [UnityTest]public IEnumerator HavenBuildingsReflectPersistentResidents(){
             var state=Object.FindFirstObjectByType<HavenRestoration>();Assert.IsNotNull(state);
             Assert.IsTrue(state.priestRuin.activeSelf&&state.marketRuin.activeSelf&&state.forgeRuin.activeSelf);
+            foreach(var pair in new[]{new[]{state.priestRuin,state.priestOccupied},new[]{state.marketRuin,state.marketOccupied},new[]{state.forgeRuin,state.forgeOccupied}}){Assert.Less(Vector3.Distance(pair[0].transform.position,pair[1].transform.position),.01f);Assert.Less(Quaternion.Angle(pair[0].transform.rotation,pair[1].transform.rotation),.01f);}
             Assert.IsFalse(state.priestOccupied.activeSelf||state.marketOccupied.activeSelf||state.forgeOccupied.activeSelf);
             state.Apply(new PlayerProfile{priestRescued=true,merchantRecruited=true,smithRecruited=true});
             Assert.IsTrue(state.priestOccupied.activeSelf&&state.marketOccupied.activeSelf&&state.forgeOccupied.activeSelf);
@@ -176,8 +176,10 @@ namespace Sigilla.Tests
             yield return WaitFor(()=>motion.animator.GetCurrentAnimatorStateInfo(0).IsName("Ready"));
             var keyboard=InputSystem.AddDevice<Keyboard>("SigillaAnimationTest");
             try{
-                SendKey(keyboard,new KeyboardState(Key.S,Key.A));
-                yield return WaitFor(()=>motion.animator.GetCurrentAnimatorStateInfo(0).IsName("Jog"),2);
+                var road=GameObject.Find("Winding footpath to landing");var v=road.GetComponent<MeshFilter>().sharedMesh.vertices;var pos=Flow.Hero.transform.position;int at=Enumerable.Range(0,v.Length/11).OrderBy(i=>Vector2.Distance(new Vector2(v[i*11+5].x,v[i*11+5].z),new Vector2(pos.x,pos.z))).First();
+                Vector3 target=road.transform.TransformPoint(v[Mathf.Min(v.Length/11-1,at+15)*11+5]);float timeout=Time.realtimeSinceStartup+3;
+                while(Time.realtimeSinceStartup<timeout&&!motion.animator.GetCurrentAnimatorStateInfo(0).IsName("Jog")){var d=target-Flow.Hero.transform.position;d.y=0;d.Normalize();var cam=Camera.main.transform;var forward=cam.forward;forward.y=0;forward.Normalize();var right=cam.right;right.y=0;right.Normalize();var keys=new System.Collections.Generic.List<Key>();float x=Vector3.Dot(d,right),y=Vector3.Dot(d,forward);if(Mathf.Abs(x)>.3f)keys.Add(x>0?Key.D:Key.A);if(Mathf.Abs(y)>.3f)keys.Add(y>0?Key.W:Key.S);SendKey(keyboard,new KeyboardState(keys.ToArray()));yield return null;}
+                Assert.IsTrue(motion.animator.GetCurrentAnimatorStateInfo(0).IsName("Jog"));
                 SendKey(keyboard,new KeyboardState());
                 yield return WaitFor(()=>motion.animator.GetCurrentAnimatorStateInfo(0).IsName("Ready"),2);
                 motion.Attack();yield return WaitFor(()=>motion.animator.GetCurrentAnimatorStateInfo(0).IsName("Sword strike"),2);

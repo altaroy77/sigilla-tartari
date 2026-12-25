@@ -2,7 +2,7 @@
 import requests,json,hashlib,concurrent.futures
 from pathlib import Path
 out=Path('Assets/Sigilla/Art/Textures/CC0');p=out/'provenance.json';provenance=json.loads(p.read_text(encoding='utf-8'));known={i['file'] for i in provenance}
-assets=['dry_ground_rocks','sparse_grass','marble_cliff_01','coast_sand_01','marble_01','clay_roof_tiles_02','weathered_planks','white_plaster_rough_02','seaside_rock']
+assets=['dry_ground_rocks','sparse_grass','grass_ground','marble_cliff_01','coast_sand_01','marble_01','clay_roof_tiles_02','weathered_planks','white_plaster_rough_02','seaside_rock']
 jobs=[]
 for asset in assets:
  files=requests.get('https://api.polyhaven.com/files/'+asset,timeout=20).json()

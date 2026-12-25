@@ -21,3 +21,9 @@ The main expedition is a single connected landmass, not a series of fenced or is
 ## Painted surfaces
 
 The original four-material painted atlas uses generated brushwork for plaster, limestone, cedar and terracotta, not photographs or copied game art. The source is ArtSource/Environment/PaintedMaterialAtlas.png; prepare_painted_atlas.py creates tileable pigment maps, and PaintedMaterialPass assigns them to the intended architectural materials while retaining their separate palette.
+
+## Current realistic environment experiment
+
+The visual target changed after approving the real Agios Georgios hub shape. The current environment trial uses physically based triplanar terrain materials and photo-based CC0 albedo, normal and roughness maps from Poly Haven, actual shoreline depth, a physically lit ocean look, neutral sunlight, and more realistic treatments of existing masonry, stone, terracotta and wood. The temple is positioned on a western hillside terrace; the graded descent passes four separated resident sites before the restored boat landing. Ruin roof conditions and function-specific architecture now differ (priest's cottage, merchant frontage, chimney/forge, low abandoned storehouse). The original illustrated materials remain in the project for comparison and rollback.
+
+This is a realistic material and location experiment, not yet photorealistic art or an AAA-quality finished game. The existing stylized character geometry, enemy appearance, and animation have not been redesigned in this phase. Final art quality and target-device performance must be judged from the ordinary game camera and a standalone build, not only the national or island overview.

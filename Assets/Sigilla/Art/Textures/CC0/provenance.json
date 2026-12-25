@@ -236,5 +236,40 @@
     "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaside_rock/seaside_rock_rough_1k.jpg",
     "md5": "675e6f434f2261d91a21fa7dd621b116",
     "license": "CC0-1.0"
+  },
+  {
+    "asset": "grass_ground",
+    "file": "grass_ground_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg",
+    "md5": "299047258586c762735b7284d3c662c3",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "grass_ground",
+    "file": "grass_ground_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg",
+    "md5": "d518c5b2af6f2c0297bc807b351f511f",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "grass_ground",
+    "file": "grass_ground_Rough.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_rough_1k.jpg",
+    "md5": "2e6afca246cf6b80bdb53f46fe7e5ce5",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "adapted CC0 albedo",
+    "file": "Adapted/PaleMarble_Diffuse.jpg",
+    "source": "marble_01_Diffuse.jpg",
+    "modification": "Linear RGB diffuse color calibration; original texture detail retained. Existing source normal maps reused.",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "adapted CC0 albedo",
+    "file": "Adapted/LimePlaster_Diffuse.jpg",
+    "source": "white_plaster_rough_02_Diffuse.jpg",
+    "modification": "Linear RGB diffuse color calibration; original texture detail retained. Existing source normal maps reused.",
+    "license": "CC0-1.0"
   }
 ]
