@@ -60096,6 +60096,120 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c7d61b47cae88404f9c599533899cf24, type: 3}
+--- !u!1001 &237158372273951211
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 241579649433691040, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5110423514946846569, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+      propertyPath: m_Name
+      value: Northern Pindus conifer stand
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b03daaef3b14e864f99883709c9719b6, type: 3}
+--- !u!1001 &1446654860148866285
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 461364429124576776, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_Name
+      value: Crete White Mountains cypress and pine stand
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431918988443029372, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f742541459b4f9d47ae77de638f529e3, type: 3}
 --- !u!1001 &1733583917782728999
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60267,6 +60381,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 28669cfe969f4934d83730ff9cd59b0f, type: 3}
+--- !u!1001 &2218334830728022553
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4271793467227950104, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_Name
+      value: Attica Parnitha foothill pine stand
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887858429861069670, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e0ca99962fb5af549b33ce4cd0464cba, type: 3}
 --- !u!1001 &2756547805824897533
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60324,6 +60495,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff12973d02e53f44c94bc59cff2df5e1, type: 3}
+--- !u!1001 &2975404844982500144
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331398773626181555, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526420626569499959, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
+      propertyPath: m_Name
+      value: Euboea northern coastal pine stand
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f9e27900c2a41024397f9e15d53074be, type: 3}
 --- !u!1001 &3235080019038924062
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60666,6 +60894,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b77a66c7818d1664692ef1f896c04f63, type: 3}
+--- !u!1001 &6150564721379228532
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1736676201635537985, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_Name
+      value: Taygetus mountain pine and fir stand
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060638171294574498, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0603281b5330f884d9f51a834b9287be, type: 3}
 --- !u!1001 &6357508172181868123
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60837,6 +61122,120 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ef6db31edb780b94aaaf5005e6d5ea99, type: 3}
+--- !u!1001 &6799772361252312306
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3226255516668900898, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8450216458818704286, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+      propertyPath: m_Name
+      value: Parnassus fir and pine stand
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ff5c06f015e3a804b8f1709bc8542d2b, type: 3}
+--- !u!1001 &7115481383610440621
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6623746956962079245, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_Name
+      value: Rhodes inland Mediterranean pine stand
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885462830651629993, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d2a76c493f315db408f30cf33a73d71c, type: 3}
 --- !u!1001 &7141584763474521934
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -61149,3 +61548,10 @@ SceneRoots:
   - {fileID: 8966681169421192648}
   - {fileID: 8121118099140956463}
   - {fileID: 3566712943000297885}
+  - {fileID: 6150564721379228532}
+  - {fileID: 6799772361252312306}
+  - {fileID: 237158372273951211}
+  - {fileID: 2218334830728022553}
+  - {fileID: 2975404844982500144}
+  - {fileID: 1446654860148866285}
+  - {fileID: 7115481383610440621}

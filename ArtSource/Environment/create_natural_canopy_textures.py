@@ -15,10 +15,10 @@ for species in ('Pine','Olive','Cypress','Fir'):
     if species in ('Pine','Fir'):
      for j in range(5 if species=='Pine' else 4):
       th=angle+side*r.uniform(.25,1.3)+r.uniform(-.24,.24);ll=r.uniform(43,94)*(1-.32*t)
-      base=(r.randint(39,70),r.randint(74,108),r.randint(29,55),255);end=(x+math.cos(th)*ll,y+math.sin(th)*ll);line((x,y),end,base,r.randint(2,4));
+      base=(r.randint(39,70),r.randint(74,108),r.randint(29,55),255);end=(x+math.cos(th)*ll,y+math.sin(th)*ll);line((x,y),end,base,r.randint(3,6));
       if j%2==0:line((x,y),(end[0],end[1]),(r.randint(62,95),r.randint(91,126),r.randint(39,65),255),1)
     else:
-     th=angle+side*r.uniform(.4,1.0);ll=r.uniform(34,65)*(1-.22*t);wid=ll*(.19 if species=='Olive' else .12);vx,vy=math.cos(th),math.sin(th);ux,uy=-vy,vx
+     th=angle+side*r.uniform(.4,1.0);ll=r.uniform(34,65)*(1-.22*t);wid=ll*(.24 if species=='Olive' else .19);vx,vy=math.cos(th),math.sin(th);ux,uy=-vy,vx
      tip=(x+vx*ll,y+vy*ll);mid=(x+vx*ll*.52,y+vy*ll*.52);col=(r.randint(64,109),r.randint(84,127),r.randint(51,82),255) if species=='Olive' else (r.randint(30,58),r.randint(63,94),r.randint(34,55),255)
      d.polygon([(x,y),(mid[0]+ux*wid,mid[1]+uy*wid),tip,(mid[0]-ux*wid,mid[1]-uy*wid)],fill=col);line((x,y),tip,(112,125,83,200),1)
  for i in range(7):

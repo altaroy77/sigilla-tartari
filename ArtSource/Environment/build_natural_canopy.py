@@ -34,7 +34,10 @@ def tree(species,seed,index):
   side.normalize();w=size*r.uniform(.42,.70);start=center-direction*size*.24;end=center+direction*size*.76;leaf.quad((start-side*w,start+side*w,end+side*w,end-side*w),((0,0),(1,0),(1,1),(0,1)))
  def cluster(point,direction,radius,n):
   for k in range(n):
-   q=point+randvec(r)*r.uniform(.12,radius);a=(direction*.65+randvec(r)*.75).normalized();card(q,r.uniform(.45,.95)*radius*1.7,a)
+   q=point+randvec(r)*r.uniform(.12,radius);a=(direction*.65+randvec(r)*.75).normalized();card(q,r.uniform(.50,1.02)*radius*1.85,a)
+  # Tilted horizontal fans maintain readable canopy masses from an overhead game camera.
+  for k in range(max(3,n//3)):
+   a=r.uniform(0,math.tau);u=Vector((math.cos(a),math.sin(a),r.uniform(-.19,.19))).normalized();v=Vector((-math.sin(a),math.cos(a),r.uniform(-.18,.18))).normalized();q=point+randvec(r)*r.uniform(.15,radius*.85);w=radius*r.uniform(.65,1.0);h=radius*r.uniform(.75,1.10);leaf.quad((q-u*w-v*h,q+u*w-v*h,q+u*w+v*h,q-u*w+v*h),((0,0),(1,0),(1,1),(0,1)))
  roots=4 if olive else 3
  for k in range(roots):
   a=(k*2*math.pi/roots)+r.uniform(-.3,.3);end=Vector((math.cos(a)*radius*1.7,math.sin(a)*radius*1.7,-.02));body.tube([Vector((0,0,.24)),end],[radius*.44,.027],7,r)
