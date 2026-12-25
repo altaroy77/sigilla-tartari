@@ -1,0 +1,37 @@
+{
+  "policy": "Modern terrain elevation source, with smoothly blended regional resolution; no downloaded modern buildings. Native historic construction remains a separate source-informed step.",
+  "gridFiles": [
+    {
+      "meta": "GreeceDetail_Sparta.meta.json",
+      "heights": "GreeceDetail_Sparta.heights.bytes"
+    },
+    {
+      "meta": "GreeceDetail_Olympia.meta.json",
+      "heights": "GreeceDetail_Olympia.heights.bytes"
+    },
+    {
+      "meta": "GreeceDetail_Corinth.meta.json",
+      "heights": "GreeceDetail_Corinth.heights.bytes"
+    },
+    {
+      "meta": "GreeceDetail_Attica.meta.json",
+      "heights": "GreeceDetail_Attica.heights.bytes"
+    },
+    {
+      "meta": "GreeceDetail_Delphi.meta.json",
+      "heights": "GreeceDetail_Delphi.heights.bytes"
+    },
+    {
+      "meta": "GreeceDetail_Knossos.meta.json",
+      "heights": "GreeceDetail_Knossos.heights.bytes"
+    },
+    {
+      "meta": "GreeceDetail_Pella.meta.json",
+      "heights": "GreeceDetail_Pella.heights.bytes"
+    },
+    {
+      "meta": "GreeceDetail_Rhodes.meta.json",
+      "heights": "GreeceDetail_Rhodes.heights.bytes"
+    }
+  ]
+}

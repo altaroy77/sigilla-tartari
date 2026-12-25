@@ -1,0 +1,7 @@
+"""Additional native-detail terrain source districts for archaeological city placement in one continuous height field."""
+import json,hashlib,numpy as np
+from download_greek_relief import sample,used,OUT
+regions=[('Sparta',22.30,22.55,36.98,37.19),('Olympia',21.52,21.75,37.55,37.74),('Corinth',22.77,22.99,37.81,38.02),('Attica',23.58,23.84,37.88,38.10),('Delphi',22.40,22.61,38.39,38.57),('Knossos',25.04,25.30,35.20,35.42),('Pella',22.40,22.64,40.65,40.86),('Rhodes',28.10,28.27,36.35,36.48)]
+manifest={'policy':'Modern terrain elevation source, with smoothly blended regional resolution; no downloaded modern buildings. Native historic construction remains a separate source-informed step.','gridFiles':[]}
+for name,lo,hi,la,lb in regions:
+ w=h=768;used.clear();z=sample(np.linspace(lo,hi,w),np.linspace(la,lb,h),13);data=np.round(z*10).astype('<i4').tobytes();base='GreeceDetail_'+name;meta=dict(width=w,height=h,lonMin=lo,lonMax=hi,latMin=la,latMax=lb,units='decimetres little endian int32; row 0 south, columns east',dataset='Mapzen Terrain Tiles Terrarium z13',sha256=hashlib.sha256(data).hexdigest(),tiles=dict(used));(OUT/(base+'.heights.bytes')).write_bytes(data);(OUT/(base+'.meta.json')).write_text(json.dumps(meta,indent=2),encoding='utf-8');manifest['gridFiles'].append({'meta':base+'.meta.json','heights':base+'.heights.bytes'});(OUT/'GreeceRegionalDetails.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8');print(name,w,h,len(used),meta['sha256'],flush=True)
