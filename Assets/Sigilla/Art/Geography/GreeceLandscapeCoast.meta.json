@@ -1,0 +1,17 @@
+{
+  "width": 2800,
+  "height": 2400,
+  "source": "Natural Earth public domain 1:10m land and minor islands",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson",
+      "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_minor_islands.geojson",
+      "sha256": "8c933ca7a4760256bdc46408355706e39764b0fa01c160c28888b90b4faec29f"
+    }
+  ],
+  "sha256": "8a2202ae301c6a3a648ab9f3976f3a64ee1a47d3166b7198af47090a525efa90",
+  "notes": "Independent modern coastline mask for source DEM anomalies; not exact ancient coastline."
+}
