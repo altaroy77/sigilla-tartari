@@ -1,0 +1,50 @@
+{
+  "source": "https://api.openstreetmap.org/api/0.6/way/145690084/full.json",
+  "attribution": "OpenStreetMap contributors, ODbL 1.0; modern observed ruin outline, not ancient track exact plan",
+  "points": [
+    {
+      "lon": 22.4987413,
+      "lat": 38.4831395
+    },
+    {
+      "lon": 22.4970745,
+      "lat": 38.4823285
+    },
+    {
+      "lon": 22.4970113,
+      "lat": 38.4822977
+    },
+    {
+      "lon": 22.4969558,
+      "lat": 38.4822707
+    },
+    {
+      "lon": 22.4969492,
+      "lat": 38.4822066
+    },
+    {
+      "lon": 22.4969843,
+      "lat": 38.4821516
+    },
+    {
+      "lon": 22.4970495,
+      "lat": 38.4821215
+    },
+    {
+      "lon": 22.497118,
+      "lat": 38.4821176
+    },
+    {
+      "lon": 22.4971771,
+      "lat": 38.4821462
+    },
+    {
+      "lon": 22.4988892,
+      "lat": 38.4829735
+    },
+    {
+      "lon": 22.4987413,
+      "lat": 38.4831395
+    }
+  ]
+}
