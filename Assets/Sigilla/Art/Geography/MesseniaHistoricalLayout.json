@@ -1,0 +1,157 @@
+{
+  "scope": "Messene city centre, mythological selection of Greek-era structures",
+  "sourcePlan": "https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3",
+  "calibration": "Approximate positions derived from map scale, fixed to Pleiades Asclepieion outline. Not a cadastral or excavator-survey dataset; do not treat as building coordinates more accurate than tens of metres.",
+  "stadiumControlResidualMeters": 20.8,
+  "places": [
+    {
+      "id": "messene-theatre",
+      "title": "Theatre of Messene",
+      "source": "https://www.efamess.gr/en/pois/theatro-archaias-messinis/",
+      "anchorSource": "https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3",
+      "precision": "plan_estimate",
+      "placementEvidence": "plan_estimate",
+      "categories": [
+        "architecture"
+      ],
+      "types": [
+        "archaeological plan estimate"
+      ],
+      "longitude": 21.918903869790434,
+      "latitude": 37.17779734455623,
+      "anchorLongitude": 21.918903869790434,
+      "anchorLatitude": 37.17779734455623,
+      "anchorX": -61.49558,
+      "anchorZ": 60.31894,
+      "anchorAccuracyMeters": -1
+    },
+    {
+      "id": "messene-agora",
+      "title": "Agora of Messene",
+      "source": "https://www.efamess.gr/en/pois/agora-archaia-messini/",
+      "anchorSource": "https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3",
+      "precision": "plan_estimate",
+      "placementEvidence": "plan_estimate",
+      "categories": [
+        "architecture"
+      ],
+      "types": [
+        "archaeological plan estimate"
+      ],
+      "longitude": 21.920685605261365,
+      "latitude": 37.176939136558694,
+      "anchorLongitude": 21.920685605261365,
+      "anchorLatitude": 37.176939136558694,
+      "anchorX": -60.92815,
+      "anchorZ": 59.97565,
+      "anchorAccuracyMeters": -1
+    },
+    {
+      "id": "messene-north-stoa",
+      "title": "North Stoa of Messene",
+      "source": "https://www.ancientmessene.gr/en/the-monuments/",
+      "anchorSource": "https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3",
+      "precision": "plan_estimate",
+      "placementEvidence": "plan_estimate",
+      "categories": [
+        "architecture"
+      ],
+      "types": [
+        "archaeological plan estimate"
+      ],
+      "longitude": 21.920826533490708,
+      "latitude": 37.17749256040757,
+      "anchorLongitude": 21.920826533490708,
+      "anchorLatitude": 37.17749256040757,
+      "anchorX": -60.88327,
+      "anchorZ": 60.19702,
+      "anchorAccuracyMeters": -1
+    },
+    {
+      "id": "messene-arsinoe",
+      "title": "Arsinoe Fountain",
+      "source": "https://www.ancientmessene.gr/en/arsinoe-fountain/",
+      "anchorSource": "https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3",
+      "precision": "plan_estimate",
+      "placementEvidence": "plan_estimate",
+      "categories": [
+        "architecture"
+      ],
+      "types": [
+        "archaeological plan estimate"
+      ],
+      "longitude": 21.91958837833294,
+      "latitude": 37.177733179472305,
+      "anchorLongitude": 21.91958837833294,
+      "anchorLatitude": 37.177733179472305,
+      "anchorX": -61.27759,
+      "anchorZ": 60.29327,
+      "anchorAccuracyMeters": -1
+    },
+    {
+      "id": "messene-queen-temple",
+      "title": "Temple of Messana",
+      "source": "https://www.efamess.gr/en/pois/agora-archaia-messini/",
+      "anchorSource": "https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3",
+      "precision": "plan_estimate",
+      "placementEvidence": "plan_estimate",
+      "categories": [
+        "sacred"
+      ],
+      "types": [
+        "archaeological plan estimate"
+      ],
+      "longitude": 21.920252754271253,
+      "latitude": 37.176762682577895,
+      "anchorLongitude": 21.920252754271253,
+      "anchorLatitude": 37.176762682577895,
+      "anchorX": -61.066,
+      "anchorZ": 59.90507,
+      "anchorAccuracyMeters": -1
+    },
+    {
+      "id": "messene-iseion",
+      "title": "Sanctuary of Isis and Sarapis",
+      "source": "https://www.ancientmessene.gr/en/thermon-isieio-complex/",
+      "anchorSource": "https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3",
+      "precision": "plan_estimate",
+      "placementEvidence": "plan_estimate",
+      "categories": [
+        "sacred"
+      ],
+      "types": [
+        "archaeological plan estimate"
+      ],
+      "longitude": 21.91861194702966,
+      "latitude": 37.1772920445203,
+      "anchorLongitude": 21.91861194702966,
+      "anchorLatitude": 37.1772920445203,
+      "anchorX": -61.58855,
+      "anchorZ": 60.11682,
+      "anchorAccuracyMeters": -1
+    }
+  ],
+  "relationships": [
+    {
+      "from": "570596",
+      "to": "570733",
+      "type": "documented_route_relationship",
+      "source": "https://www.theoi.com/Text/Pausanias4B.html",
+      "note": "Pausanias 4.31 describes the inland road from Pharai to Thouria; later textual witness, exact surviving alignment not established."
+    },
+    {
+      "from": "570479",
+      "to": "570685",
+      "type": "documented_gate_direction",
+      "source": "https://www.efamess.gr/en/pois/teichi-archaias-messinis-kai-arkadiki-pyli/",
+      "note": "Laconian Gate leads towards Sparta; no invented historic road trace."
+    },
+    {
+      "from": "435916987",
+      "to": "570467",
+      "type": "documented_gate_direction",
+      "source": "https://www.efamess.gr/en/pois/teichi-archaias-messinis-kai-arkadiki-pyli/",
+      "note": "Arcadian Gate route towards Megalopolis; exact ancient path requires further evidence."
+    }
+  ]
+}

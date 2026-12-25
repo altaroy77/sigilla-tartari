@@ -1,0 +1,116 @@
+{
+    "localReferences": 813,
+    "landReferences": 802,
+    "issues": [
+        {
+            "id": "32079425",
+            "title": "Bouri cult site (Megara)",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": 337.4532470703125,
+                "y": -1.2443346977233887,
+                "z": 419.09576416015627
+            }
+        },
+        {
+            "id": "364712046",
+            "title": "Harbor at Lechaion",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": 246.83494567871095,
+                "y": -0.6314525604248047,
+                "z": 363.1709289550781
+            }
+        },
+        {
+            "id": "484509128",
+            "title": "Mochlos archaeological site",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": 1208.3626708984375,
+                "y": -0.814755380153656,
+                "z": -736.1455688476563
+            }
+        },
+        {
+            "id": "501646",
+            "title": "Torone",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": 569.6854248046875,
+                "y": -1.2739533185958863,
+                "z": 1180.0213623046875
+            }
+        },
+        {
+            "id": "530771",
+            "title": "Actium",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": -428.7095642089844,
+                "y": -0.8911850452423096,
+                "z": 770.7564086914063
+            }
+        },
+        {
+            "id": "540667",
+            "title": "Artemision",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": 353.1700744628906,
+                "y": -0.5689129829406738,
+                "z": 796.3328247070313
+            }
+        },
+        {
+            "id": "550514",
+            "title": "Dionysos Bresagenes, T.",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": 1292.4046630859375,
+                "y": -1.2574117183685303,
+                "z": 791.878173828125
+            }
+        },
+        {
+            "id": "570109",
+            "title": "Aristonautai",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": 166.79554748535157,
+                "y": -1.7581005096435547,
+                "z": 419.92559814453127
+            }
+        },
+        {
+            "id": "570288",
+            "title": "Heraion",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": 235.73248291015626,
+                "y": -2.063540458679199,
+                "z": 400.47479248046877
+            }
+        },
+        {
+            "id": "570483",
+            "title": "Methone/Mothone (Messenian)",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": -129.7958526611328,
+                "y": -0.9188634157180786,
+                "z": -85.05999755859375
+            }
+        },
+        {
+            "id": "599579",
+            "title": "Columbus",
+            "status": "source anchor intersects water or missing terrain; review before world placement",
+            "projectedPosition": {
+                "x": 1052.7860107421875,
+                "y": -1.641863465309143,
+                "z": -221.13600158691407
+            }
+        }
+    ]
+}
