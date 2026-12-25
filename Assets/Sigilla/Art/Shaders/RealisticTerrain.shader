@@ -6,7 +6,7 @@ Shader "Sigilla/Realistic Terrain" {
   _Grass("Sparse grass",2D)="white"{} _GrassN("Grass normal",2D)="bump"{} _GrassR("Grass roughness",2D)="white"{}
   _Rock("Rock",2D)="white"{} _RockN("Rock normal",2D)="bump"{} _RockR("Rock roughness",2D)="white"{}
   _Sand("Sand",2D)="white"{} _SandN("Sand normal",2D)="bump"{} _SandR("Sand roughness",2D)="white"{}
-  _NormalStrength("Normal strength",Range(0,2))=.8
+  _NormalStrength("Normal strength",Range(0,2))=.8 _TrailStrength("Worn earth trail",Range(0,1))=0
  }
  SubShader {
  Tags{"RenderType"="Opaque" "RenderPipeline"="UniversalPipeline"}
@@ -28,7 +28,7 @@ Shader "Sigilla/Realistic Terrain" {
  TEXTURE2D(_Earth); SAMPLER(sampler_Earth);
  TEXTURE2D(_EarthN);TEXTURE2D(_EarthR);TEXTURE2D(_Grass);TEXTURE2D(_GrassN);TEXTURE2D(_GrassR);
  TEXTURE2D(_Rock);TEXTURE2D(_RockN);TEXTURE2D(_RockR);TEXTURE2D(_Sand);TEXTURE2D(_SandN);TEXTURE2D(_SandR);
- CBUFFER_START(UnityPerMaterial) float _Region,_NormalStrength;float4 _BaseColor; CBUFFER_END
+ CBUFFER_START(UnityPerMaterial) float _Region,_NormalStrength,_TrailStrength;float4 _BaseColor; CBUFFER_END
  struct A{float4 p:POSITION;float3 n:NORMAL;float4 c:COLOR;};
  struct V{float4 p:SV_POSITION;float3 world:TEXCOORD0;half3 n:TEXCOORD1;float4 col:TEXCOORD2;half fog:TEXCOORD3;};
  V vert(A v){V o;VertexPositionInputs p=GetVertexPositionInputs(v.p.xyz);o.p=p.positionCS;o.world=p.positionWS;o.n=TransformObjectToWorldNormal(v.n);o.col=v.c;o.fog=ComputeFogFactor(o.p.z);return o;}
@@ -55,6 +55,8 @@ Shader "Sigilla/Realistic Terrain" {
   rock=lerp(half3(.438,.296,.201),rock,detail)*half3(.94,1.04,1.12);
   sand=lerp(half3(.227,.174,.110),sand,detail);
   if(_Region<2.5){earth*=lerp(half3(.63,.62,.56),half3(1.09,1.08,1.06),macro);rock*=lerp(half3(.70,.71,.72),half3(1.17,1.15,1.11),stratum);meadow*=lerp(.68,1.12,macro);}
+  if(_Region>6.5){earth*=lerp(half3(.76,.76,.72),half3(1.11,1.08,1.03),macro);rock*=lerp(half3(.78,.79,.80),half3(1.19,1.13,1.07),stratum);meadow*=lerp(.78,1.12,macro);}
+  float trail=saturate(_TrailStrength*i.col.b)*lerp(.65,1,macro);grass*=1-trail*.94;steep*=1-trail*.46;earth*=lerp(half3(1,1,1),half3(.84,.80,.76),trail);
   half3 albedo=lerp(lerp(earth,meadow,grass),rock,steep);albedo=lerp(albedo,sand,beach);albedo=lerp(albedo,rock*half3(.33,.37,.45),cave*.88);
   half re=SAMPLE_TEXTURE2D(_EarthR,sampler_Earth,uvE).r,rg=SAMPLE_TEXTURE2D(_GrassR,sampler_Earth,uvG).r,rs=SAMPLE_TEXTURE2D(_SandR,sampler_Earth,uvS).r;
   half rough=lerp(lerp(re,rg,grass),RockRough(p,w),steep);rough=lerp(rough,rs,beach);

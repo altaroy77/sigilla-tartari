@@ -29,6 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _RockyCoast: 0.65
     - _WaveHeight: 0.11
     m_Colors:
     - _BaseColor: {r: 0.025, g: 0.145, b: 0.22, a: 1}
