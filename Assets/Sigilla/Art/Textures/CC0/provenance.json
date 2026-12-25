@@ -1,0 +1,100 @@
+[
+  {
+    "asset": "seaside_rock",
+    "file": "seaside_rock_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaside_rock/seaside_rock_diff_1k.jpg",
+    "md5": "d719765f07b7e5ec40ef7acb9b718df5",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "seaside_rock",
+    "file": "seaside_rock_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaside_rock/seaside_rock_nor_gl_1k.jpg",
+    "md5": "6a4f25d9acbf0376611f5e4c33a779d2",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "rock_wall_06",
+    "file": "rock_wall_06_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_06/rock_wall_06_diff_1k.jpg",
+    "md5": "66e5486d7b8f10471418462152de4319",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "rock_wall_06",
+    "file": "rock_wall_06_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_06/rock_wall_06_nor_gl_1k.jpg",
+    "md5": "5e0998ef028ad9a446202e1721cc8efd",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "white_plaster_rough_02",
+    "file": "white_plaster_rough_02_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_02/white_plaster_rough_02_diff_1k.jpg",
+    "md5": "72b5ae937f3d3d2bec8507eec60f1a53",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "white_plaster_rough_02",
+    "file": "white_plaster_rough_02_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_02/white_plaster_rough_02_nor_gl_1k.jpg",
+    "md5": "2aed5eddc51874ce455053eeba090698",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "weathered_planks",
+    "file": "weathered_planks_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_diff_1k.jpg",
+    "md5": "5d7c9e7088bfa54490ba03ba15b660d8",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "weathered_planks",
+    "file": "weathered_planks_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_nor_gl_1k.jpg",
+    "md5": "119541f6b143f21f0a6e9774e9208905",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "sandstone_cracks",
+    "file": "sandstone_cracks_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_diff_1k.jpg",
+    "md5": "94619de4f4d33ad9fe6711d3ad88ec4a",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "sandstone_cracks",
+    "file": "sandstone_cracks_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_nor_gl_1k.jpg",
+    "md5": "e778ce4e2ecc6a2837800022196b4118",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "rock_08",
+    "file": "rock_08_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_08/rock_08_diff_1k.jpg",
+    "md5": "2025c204133481612c74211135d7b371",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "rock_08",
+    "file": "rock_08_nor_gl.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_08/rock_08_nor_gl_1k.jpg",
+    "md5": "583a63d500f362e5ea9f795daf3d0c61",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "dry_ground_rocks",
+    "file": "dry_ground_rocks_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_rocks/dry_ground_rocks_diff_1k.jpg",
+    "md5": "7cc10e3eb12ce7bb8235d3e3c3041ded",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "forest_ground_04",
+    "file": "forest_ground_04_Diffuse.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_diff_1k.jpg",
+    "md5": "6ad9df4d731a238299806f739a26af83",
+    "license": "CC0-1.0"
+  }
+]

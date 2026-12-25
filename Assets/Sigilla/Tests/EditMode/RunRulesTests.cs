@@ -19,7 +19,7 @@ namespace Sigilla.Tests
             Assert.That(s.Begin(), Is.True);
             Assert.That(s.HasBoon(BoonId.ChainLightning), Is.True);
             Assert.That(s.HasBoon(BoonId.TidalStrike), Is.False);
-            s.EnterReward();
+            Assert.That(s.ChooseEntry(EntryRouteId.CityRuins), Is.True); s.EnterReward();
             Assert.That(s.ChooseBoon(BoonId.TidalStrike), Is.True);
             Assert.That(s.HasBoon(BoonId.TidalStrike), Is.True);
             Assert.That(s.Fail(), Is.True);
@@ -32,7 +32,7 @@ namespace Sigilla.Tests
         {
             var p = new PlayerProfile();
             var s = new RunSession(p);
-            s.Begin(); s.EnterReward(); s.ChooseBoon(BoonId.QuickStep); s.ChooseRoute(RouteId.Sanctuary); s.EnterBoss();
+            s.Begin(); s.ChooseEntry(EntryRouteId.CityRuins); s.EnterReward(); s.ChooseBoon(BoonId.QuickStep); s.ChooseRoute(RouteId.Sanctuary); s.EnterBoss();
             Assert.That(s.Win(RelicId.PoseidonTrident, 2), Is.True);
             Assert.That(s.Win(RelicId.PoseidonTrident, 2), Is.False);
             Assert.That(p.embers, Is.EqualTo(2));
@@ -40,7 +40,7 @@ namespace Sigilla.Tests
         }
         [Test] public void ShopRejectsPurchasesOutsideSanctuaryAndWithoutCurrency()
         {
-            var s = new RunSession(new PlayerProfile()); s.Begin(); s.GrantObols(10);
+            var s = new RunSession(new PlayerProfile()); s.Begin(); s.ChooseEntry(EntryRouteId.RockyCoast); s.GrantObols(10);
             Assert.That(s.Purchase(BoonId.Vitality, 7), Is.False);
             s.EnterReward(); s.ChooseBoon(BoonId.QuickStep); s.ChooseRoute(RouteId.Sanctuary);
             Assert.That(s.Purchase(BoonId.Vitality, 11), Is.False);

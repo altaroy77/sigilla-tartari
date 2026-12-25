@@ -8,7 +8,7 @@ An offline, single-player 3D action roguelike set in a mythological ancient Gree
 
 **Early development prototype, not the finished demo.** Unity 6.3.31f1 LTS, Universal Render Pipeline, Windows target.
 
-The current prototype connects the island sanctuary, a coastal encounter, a choice between a sanctuary or challenge, and a Cyclops boss. Combat, temporary blessings, one starting relic and local permanent progression are implemented. The visual assets, animation, audio, interface and balance are still being refined.
+The first expedition connects an island temple and boat landing to a fixed harbor, ruined city streets or rocky coastline, a cave challenge or sacred grove, and the Cyclops temple. The player can choose temporary blessings, combine combat effects, rescue a priest, and unlock a single starting relic for subsequent runs. Animated characters, original music, ambient sounds, local saves, and a Russian interface are implemented. Art direction and combat balance remain in development.
 
 ## Open the project
 
@@ -17,7 +17,7 @@ Clone the repository and open its root in Unity Hub with Editor version 6000.3.3
 - WASD / arrow keys: move
 - Left mouse button: attack toward the cursor
 - Space: dash
-- E: depart when near the pier
+- E: interact with the boat, route gates, priest, merchant, and boss gate
 - Escape: pause
 
 The game uses local profile data and does not require game cloud services.
@@ -29,3 +29,7 @@ The game uses local profile data and does not require game cloud services.
 - [Delos, Hellenic Heritage](https://www.hh.gr/en/destinations/delos/) — coastal settlement and architecture.
 
 These references inform original, stylized assets. The island terrain is hand-authored rather than a surveyed reconstruction.
+
+## Asset provenance
+
+Original environment and character adaptations, geometric mosaic and music were created for this project. The game uses CC0 Poly Haven textures, CC0 Quaternius character and animation assets, CC0 individual sound samples and OFL typefaces. Exact sources and licenses are included with the assets under Art/Models/Characters, Art/Textures/CC0, Resources/Audio, and Resources/Fonts inside Assets/Sigilla. The music is an original composition rendered from the credited individual samples.

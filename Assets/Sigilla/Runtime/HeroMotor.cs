@@ -9,7 +9,7 @@ namespace Sigilla
         public float speed = 5.2f;
         public float dashSpeed = 16f;
         public float dashDuration = .17f;
-        public float dashCooldown = 1.45f;
+        public float dashCooldown = 1.45f;public float attackCooldown=.48f;
         public bool AcceptInput = true;
         public bool IsDashing => dashTime > 0;
         public float DashRemaining => Mathf.Max(0, nextDash - Time.time);
@@ -19,14 +19,14 @@ namespace Sigilla
         CharacterController controller;
         Transform art;
         Vector3 facing = Vector3.forward, dashDir, spawnPosition;
-        float dashTime, nextDash, verticalVelocity, swingTime, walkTime;
+        float dashTime, nextDash, verticalVelocity, swingTime, walkTime,nextMelee,pendingStrike=-1;Vector3 strikeDirection;
         Camera view;
-        Quaternion artBaseRotation;
+        Quaternion artBaseRotation;CharacterMotion motion;float stepTravel;
         void Awake()
         {
             controller=GetComponent<CharacterController>(); view=Camera.main; spawnPosition=transform.position;
             art=transform.Find("Returned hero");
-            if(art){artBaseRotation=art.localRotation;art.localRotation=Quaternion.identity;}
+            if(art){artBaseRotation=art.localRotation;art.localRotation=Quaternion.identity;motion=art.GetComponentInChildren<CharacterMotion>();}
             controller.height=1.86f;controller.radius=.30f;controller.center=new(0,.94f,0);controller.stepOffset=.42f;controller.slopeLimit=50;controller.skinWidth=.045f;controller.minMoveDistance=0;
         }
         public void SetSpawn(Vector3 p){spawnPosition=p;Warp(p);}
@@ -47,25 +47,29 @@ namespace Sigilla
             var key=Keyboard.current;Vector2 input=Vector2.zero;
             if(key!=null&&AcceptInput){input.x=(key.dKey.isPressed||key.rightArrowKey.isPressed?1:0)-(key.aKey.isPressed||key.leftArrowKey.isPressed?1:0);input.y=(key.wKey.isPressed||key.upArrowKey.isPressed?1:0)-(key.sKey.isPressed||key.downArrowKey.isPressed?1:0);}
             var movement=LocalToWorld(input);
-            if(movement.sqrMagnitude>.02f&&!IsDashing)facing=movement.normalized;
+            if(movement.sqrMagnitude>.02f&&!IsDashing&&pendingStrike<0)facing=movement.normalized;
             if(AcceptInput&&key!=null&&key.spaceKey.wasPressedThisFrame&&Time.time>=nextDash){
-                dashDir=movement.sqrMagnitude>.02f?movement.normalized:facing;dashTime=dashDuration;nextDash=Time.time+dashCooldown;Dashed?.Invoke(dashDir);
+                dashDir=movement.sqrMagnitude>.02f?movement.normalized:facing;dashTime=dashDuration;nextDash=Time.time+dashCooldown;pendingStrike=-1;motion?.Dash();Dashed?.Invoke(dashDir);
             }
-            if(AcceptInput&&Mouse.current!=null&&Mouse.current.leftButton.wasPressedThisFrame&&!IsDashing){
-                facing=MouseDirection();Attacked?.Invoke(facing);swingTime=.23f;
+            if(AcceptInput&&Mouse.current!=null&&Mouse.current.leftButton.wasPressedThisFrame&&!IsDashing&&Time.time>=nextMelee){
+                facing=MouseDirection();strikeDirection=facing;nextMelee=Time.time+attackCooldown;pendingStrike=Time.time+.13f;motion?.Attack();swingTime=.23f;
             }
-            if(controller.isGrounded&&verticalVelocity<0)verticalVelocity=-2;else verticalVelocity-=22*Time.deltaTime;
+            if(pendingStrike>=0&&Time.time>=pendingStrike){if(AcceptInput&&!IsDashing)Attacked?.Invoke(strikeDirection);pendingStrike=-1;}if(controller.isGrounded&&verticalVelocity<0)verticalVelocity=-2;else verticalVelocity-=22*Time.deltaTime;
             if(IsDashing){movement=dashDir*dashSpeed;dashTime-=Time.deltaTime;}else movement*=speed;
             controller.Move((movement+Vector3.up*verticalVelocity)*Time.deltaTime);
             if(transform.position.y < -3)Warp(spawnPosition);
             if(art){
-                Quaternion target=Quaternion.LookRotation(facing,Vector3.up);
+                var actual=controller.velocity;actual.y=0;bool moving=actual.sqrMagnitude>.12f&&!IsDashing;motion?.Move(moving);if(moving&&AcceptInput){stepTravel+=actual.magnitude*Time.deltaTime;if(stepTravel>=1.55f){stepTravel-=1.55f;GameFlow.Instance?.Sfx("step");}}else stepTravel=0;Quaternion target=Quaternion.LookRotation(facing,Vector3.up);
                 art.rotation=Quaternion.Slerp(art.rotation,target,Time.deltaTime*14);
                 walkTime+=Time.deltaTime*(movement.sqrMagnitude>.5f?10:2);
-                // Entire silhouette responds; individual bone animation follows after the art rig is approved.
-                var pos=art.localPosition;pos.y=Mathf.Sin(walkTime)* (movement.sqrMagnitude>.5f?.034f:.006f);art.localPosition=pos;
-                if(swingTime>0){swingTime-=Time.deltaTime;art.Rotate(0,Mathf.Sin(Mathf.Clamp01(swingTime/.23f)*Mathf.PI)*28*Time.deltaTime,0);}
+                // Old blockout visual fallback, not used by the articulated character.
+                var pos=art.localPosition;pos.y=motion?0:Mathf.Sin(walkTime)* (movement.sqrMagnitude>.5f?.034f:.006f);art.localPosition=pos;
+                if(swingTime>0&&!motion){swingTime-=Time.deltaTime;art.Rotate(0,Mathf.Sin(Mathf.Clamp01(swingTime/.23f)*Mathf.PI)*28*Time.deltaTime,0);}
             }
         }
     }
 }
+
+
+
+

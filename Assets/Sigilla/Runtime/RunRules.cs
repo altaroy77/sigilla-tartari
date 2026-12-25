@@ -3,8 +3,9 @@ using System.Collections.Generic;
 
 namespace Sigilla
 {
-    public enum RunPhase { Hub, Encounter, Reward, RouteChoice, Sanctuary, Boss, Won, Lost }
+    public enum RunPhase { Hub, Arrival, Encounter, Reward, RouteChoice, Sanctuary, Boss, Won, Lost }
     public enum RouteId { None, Sanctuary, Challenge }
+    public enum EntryRouteId { None, CityRuins, RockyCoast }
     public enum RelicId { None, PoseidonTrident, ZeusBracers, HermesSandals }
     public enum BoonId { TidalStrike, ChainLightning, QuickStep, Vitality, DashWave, StrongerStrike, QuickAttack }
 
@@ -36,6 +37,7 @@ namespace Sigilla
         public RelicId SelectedRelic { get; private set; } = RelicId.None;
         public RelicId StartingRelic { get; private set; } = RelicId.None;
         public RouteId Route { get; private set; }
+        public EntryRouteId EntryRoute { get; private set; }
         public int Obols { get; private set; }
         public int ClearedEncounters { get; private set; }
         public int RunEmbers => runEmbers;
@@ -51,12 +53,17 @@ namespace Sigilla
         public bool Begin()
         {
             if (Phase != RunPhase.Hub) return false;
-            boons.Clear(); Obols = 0; runEmbers = 0; ClearedEncounters = 0; Route = RouteId.None;
+            boons.Clear(); Obols = 0; runEmbers = 0; ClearedEncounters = 0; Route = RouteId.None; EntryRoute = EntryRouteId.None;
             StartingRelic = Profile.IsUnlocked(SelectedRelic) ? SelectedRelic : RelicId.None;
             if (StartingRelic == RelicId.PoseidonTrident) boons.Add(BoonId.TidalStrike);
             if (StartingRelic == RelicId.ZeusBracers) boons.Add(BoonId.ChainLightning);
             if (StartingRelic == RelicId.HermesSandals) boons.Add(BoonId.QuickStep);
-            Phase = RunPhase.Encounter; return true;
+            Phase = RunPhase.Arrival; return true;
+        }
+        public bool ChooseEntry(EntryRouteId route)
+        {
+            if (Phase != RunPhase.Arrival || EntryRoute != EntryRouteId.None || (route != EntryRouteId.CityRuins && route != EntryRouteId.RockyCoast)) return false;
+            EntryRoute = route; Phase = RunPhase.Encounter; return true;
         }
         public bool EnterReward()
         {
@@ -110,7 +117,7 @@ namespace Sigilla
         public bool ReturnToHub()
         {
             if (Phase != RunPhase.Won && Phase != RunPhase.Lost) return false;
-            Phase = RunPhase.Hub; boons.Clear(); StartingRelic = RelicId.None; Obols = 0; runEmbers = 0; Route = RouteId.None;
+            Phase = RunPhase.Hub; boons.Clear(); StartingRelic = RelicId.None; Obols = 0; runEmbers = 0; Route = RouteId.None; EntryRoute = EntryRouteId.None;
             return true;
         }
     }

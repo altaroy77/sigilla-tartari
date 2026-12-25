@@ -1,0 +1,106 @@
+[
+  {
+    "name": "sword_swings",
+    "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+    "source": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "F0E7A92B09B65C0D9B1EF8506FEE9305CA5B7E62DBE39E77AAF6CB21C20AF2A2",
+    "bytes": 41016
+  },
+  {
+    "name": "sword_impact",
+    "page": "https://freesound.org/people/CogFireStudios/sounds/547035/",
+    "source": "https://cdn.freesound.org/previews/547/547035_7614679-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "67754D662C5563156A4383EB46299D00DCBAA78EE195C8C6E2F2365E15A97090",
+    "bytes": 32980
+  },
+  {
+    "name": "sword_hit_swing",
+    "page": "https://freesound.org/people/CogFireStudios/sounds/547038/",
+    "source": "https://cdn.freesound.org/previews/547/547038_7614679-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "9578227E6111EFECF211982C9754D6D9069C51CE27952011AB19EEB0A1718F92",
+    "bytes": 25987
+  },
+  {
+    "name": "gravel_steps",
+    "page": "https://freesound.org/people/IENBA/sounds/818562/",
+    "source": "https://cdn.freesound.org/previews/818/818562_9616576-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "E5A55799E76DE63BBA9B5D9F66E63210D0E70FB649402FA5CC7F3E9821EEE1EA",
+    "bytes": 106752
+  },
+  {
+    "name": "ocean",
+    "page": "https://freesound.org/people/SamsterBirdies/sounds/578524/",
+    "source": "https://cdn.freesound.org/previews/578/578524_5487341-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "FD505DBD43CB1C3508F884279BF5D3E060BB14F2BC3D9B4CCE334EB7A75B5D7F",
+    "bytes": 4107072
+  },
+  {
+    "name": "forest",
+    "page": "https://freesound.org/people/Nox_Sound/sounds/570492/",
+    "source": "https://cdn.freesound.org/previews/570/570492_9250976-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "37ACAC93EB34061005EE39D9BD0BD438ED7946937E039A2562DC8B6172DCB7BB",
+    "bytes": 681504
+  },
+  {
+    "name": "cave",
+    "page": "https://freesound.org/people/blackatomproductions/sounds/565143/",
+    "source": "https://cdn.freesound.org/previews/565/565143_12186594-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "F9069D9173A69C95F77E6C258471BEFD71FE0E11285691D92A1D5B34A20DDD57",
+    "bytes": 5840421
+  },
+  {
+    "name": "lyre_note",
+    "page": "https://freesound.org/people/Biggertigger2006/sounds/722897/",
+    "source": "https://cdn.freesound.org/previews/722/722897_15669152-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "9ACCD104D3C3F7C0EC7FEF35C9E87F3FA0A4C49854320D6D6E7825FD19AF7CB2",
+    "bytes": 12000
+  },
+  {
+    "name": "harp_D2",
+    "page": "https://freesound.org/people/sgossner/sounds/373564/",
+    "source": "https://cdn.freesound.org/previews/373/373564_2475994-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "09C1799B77188D7567E53DAD132C3B7AFF91C59691B4C6F9D07814D8A77EFE1E",
+    "bytes": 216205
+  },
+  {
+    "name": "harp_F4",
+    "page": "https://freesound.org/people/sgossner/sounds/373570/",
+    "source": "https://cdn.freesound.org/previews/373/373570_2475994-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "BE7211E5177DC73CE9EBB56D4288A8B13698762E2559A31AB6CB22CE3F749819",
+    "bytes": 235884
+  },
+  {
+    "name": "frame_drum_01",
+    "page": "https://freesound.org/people/cabled_mess/sounds/345622/",
+    "source": "https://cdn.freesound.org/previews/345/345622_5450487-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "EA4EBCA9AF670682A2F6435896C3610F8BB87BE86F7DE92D130BB2AC880FF1CF",
+    "bytes": 57024
+  },
+  {
+    "name": "frame_drum_04",
+    "page": "https://freesound.org/people/cabled_mess/sounds/345626/",
+    "source": "https://cdn.freesound.org/previews/345/345626_5450487-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "7B5FC28AF73FEDFD422CD5EEEAE698BA46042FDB56B9B2CCE00216E1A70CBEFA",
+    "bytes": 84960
+  },
+  {
+    "name": "flute_A4",
+    "page": "https://freesound.org/people/sgossner/sounds/373282/",
+    "source": "https://cdn.freesound.org/previews/373/373282_2475994-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "F15C2E6ED110143EECFC68F5F37A261089F307C38C529719B2EBFD42EAB25F73",
+    "bytes": 244905
+  }
+]

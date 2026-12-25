@@ -73,10 +73,10 @@ namespace Sigilla.EditorTools {
  }
  static Mesh FlutedShaft(){
   const int count=80;var v=new List<Vector3>();var t=new List<int>();float[] yy={0,.12f,1.8f,3.6f,5.25f,5.4f};float[] rr={.58f,.57f,.55f,.49f,.43f,.43f};
-  for(int j=0;j<yy.Length;j++)for(int i=0;i<count;i++){float a=i*2*Mathf.PI/count;float groove=i%4==2?.048f:i%4==1||i%4==3?.020f:0;float r=rr[j]-groove;v.Add(new(Mathf.Cos(a)*r,yy[j],Mathf.Sin(a)*r));}
-  for(int j=0;j<yy.Length-1;j++)for(int i=0;i<count;i++){int a=j*count+i,b=j*count+(i+1)%count,c=(j+1)*count+i,d=(j+1)*count+(i+1)%count;t.AddRange(new[]{a,c,b,b,c,d});}
+  for(int j=0;j<yy.Length;j++)for(int i=0;i<=count;i++){float a=i*2*Mathf.PI/count;float groove=i%4==2?.048f:i%4==1||i%4==3?.020f:0;float r=rr[j]-groove;v.Add(new(Mathf.Cos(a)*r,yy[j],Mathf.Sin(a)*r));}
+  for(int j=0;j<yy.Length-1;j++)for(int i=0;i<count;i++){int a=j*(count+1)+i,b=a+1,c=a+count+1,d=c+1;t.AddRange(new[]{a,c,b,b,c,d});}
   // Capital covers upper edge, stylobate covers lower edge.
-  return MakeMesh("Doric_fluted_shaft",v,new List<int>[] {t});
+  var mesh=MakeMesh("Doric_fluted_shaft",v,new List<int>[] {t});var uv=new List<Vector2>();for(int j=0;j<yy.Length;j++)for(int i=0;i<=count;i++)uv.Add(new(i/(float)count,yy[j]/5.4f));mesh.SetUVs(0,uv);EditorUtility.SetDirty(mesh);return mesh;
  }
  static void LargeColumn(Transform parent,Vector3 pos,Mesh shaft,Material stone,Material plaster){
   var c=Group("Fluted Doric column",parent,pos).transform;
@@ -201,6 +201,7 @@ namespace Sigilla.EditorTools {
  }
  }
 }
+
 
 
 

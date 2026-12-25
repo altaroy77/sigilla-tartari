@@ -7,7 +7,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 namespace Sigilla.EditorTools
 {
- public static class CoastSceneBuilder
+ public static partial class CoastSceneBuilder
  {
   const string Art="Assets/Sigilla/Art/";
   static Material stone,plaster,clay,wood,earth,bronze,shadow,corruption,green,cloth,skin;
@@ -119,7 +119,7 @@ namespace Sigilla.EditorTools
    bindings.hero=GameObject.Find("Player spawn").GetComponent<HeroMotor>();var dock=GameObject.Find("Bay timber landing");if(dock&&dock.transform.childCount>0)bindings.departure=dock.transform.GetChild(0);
    EditorSceneManager.MarkSceneDirty(active);EditorSceneManager.SaveScene(active);
   }
-  [MenuItem("Sigilla Tartari/Build first coast level")]
+  [System.Obsolete("Use BuildLandscape for the current route layout.")]
   public static string Build(){
    if(EditorApplication.isPlaying)return "Exit play mode";
    var active=SceneManager.GetActiveScene();if(active.name!="Haven")return "Open Haven";
@@ -156,3 +156,4 @@ namespace Sigilla.EditorTools
   }
  }
 }
+
