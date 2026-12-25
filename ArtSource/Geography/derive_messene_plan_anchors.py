@@ -34,7 +34,22 @@ for key,title,cat,x,y,ref in features:
     places.append(dict(id=key,title=title,source=ref,anchorSource=SOURCE,precision="plan_estimate",placementEvidence="plan_estimate",categories=[cat],types=["archaeological plan estimate"],
                        longitude=lon,latitude=lat,anchorLongitude=lon,anchorLatitude=lat,
                        anchorX=round((lon-22.112)/.00314,5),anchorZ=round((lat-37.027)/.0025,5),anchorAccuracyMeters=-1))
-data={"scope":"Messene city centre, mythological selection of Greek-era structures",
+# Approximate schematic city-centre footprints, explicitly distinct from Pleiades source geometries.
+# The agora shape depicts the inner area in the published plan, not an asserted measured total area.
+def estimated_outline(label,points):
+    return {"source":SOURCE,"certainty":"approximate","precision":"plan_estimate","label":label,"path":[{"lon":lon,"lat":lat} for lon,lat in points]}
+def local_circle(center,r,start,end,segments):
+    return [(center[0]+r*math.cos(a)/meters_lon,center[1]+r*math.sin(a)/111320)
+            for a in [start+(end-start)*k/segments for k in range(segments+1)]]
+theatre=next(p for p in places if p["id"]=="messene-theatre")
+orchestra=coord(698,149)
+arc=local_circle(orchestra,106.83/2,0,math.pi,48)
+theatre["geometryEvidence"]=[estimated_outline("auditorium width schematic",arc+[arc[0]]),
+                             estimated_outline("orchestra diameter schematic",local_circle(orchestra,23.56/2,0,math.pi*2,36))]
+agora=next(p for p in places if p["id"]=="messene-agora")
+agora["geometryEvidence"]=[estimated_outline("inner agora plan estimate",[coord(x,y) for x,y in [(793,128),(990,192),(927,364),(742,295),(793,128)]])]
+road=[coord(947,374),coord(920,454)]
+data={"streetStudy":{"label":"North-south street on the east side of the Asklepieion","source":"https://www.ancientmessene.gr/en/the-monuments/","sourcePlan":SOURCE,"evidence":"Excavation describes an approximately 80 m street. Endpoints estimated from plan, width 3.2 m is a study assumption, not a measured archaeological width.","width":3.2,"startLon":road[0][0],"startLat":road[0][1],"endLon":road[1][0],"endLat":road[1][1]},"scope":"Messene city centre, mythological selection of Greek-era structures",
       "sourcePlan":SOURCE,"calibration":"Approximate positions derived from map scale, fixed to Pleiades Asclepieion outline. Not a cadastral or excavator-survey dataset; do not treat as building coordinates more accurate than tens of metres.",
       "stadiumControlResidualMeters":round(residual,1),"places":places,
       "relationships":[

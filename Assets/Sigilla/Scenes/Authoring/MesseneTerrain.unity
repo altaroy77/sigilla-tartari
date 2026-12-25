@@ -1,0 +1,2597 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.53, g: 0.63, b: 0.78, a: 1}
+  m_AmbientEquatorColor: {r: 0.43, g: 0.47, b: 0.49, a: 1}
+  m_AmbientGroundColor: {r: 0.28, g: 0.24, b: 0.2, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 1
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &54640339
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 54640340}
+  - component: {fileID: 54640343}
+  - component: {fileID: 54640342}
+  - component: {fileID: 54640341}
+  m_Layer: 0
+  m_Name: MesseneContextNorth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &54640340
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54640339}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1259985232}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &54640341
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54640339}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 9c0b882d03adccf45af151cc4eebdd7e, type: 2}
+--- !u!23 &54640342
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54640339}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 6561dce0f688e2e439b88984a7f00c61, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &54640343
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54640339}
+  m_Mesh: {fileID: 4300000, guid: 9c0b882d03adccf45af151cc4eebdd7e, type: 2}
+--- !u!1 &317386012
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 317386013}
+  m_Layer: 0
+  m_Name: Arsinoe Fountain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &317386013
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317386012}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -213.92293, y: 142.6042, z: -140.88937}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &466446172
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 466446173}
+  m_Layer: 0
+  m_Name: Theatre of Messene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &466446173
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466446172}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -274.65536, y: 143.49449, z: -133.67029}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &470325896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 470325898}
+  - component: {fileID: 470325897}
+  m_Layer: 0
+  m_Name: Messene afternoon sun
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &470325897
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 470325896}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 1
+  m_Color: {r: 1, g: 0.93, b: 0.81, a: 1}
+  m_Intensity: 1.35
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 2
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &470325898
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 470325896}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.33481553, y: -0.37843493, z: 0.14906949, w: 0.84997874}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &549943118
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 549943119}
+  - component: {fileID: 549943121}
+  - component: {fileID: 549943120}
+  m_Layer: 0
+  m_Name: Asklepieion east street | approximate archaeological alignment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &549943119
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 549943118}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1481613343}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &549943120
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 549943118}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: ed9fd578e2686d14cacb9b11c5ae3d16, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &549943121
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 549943118}
+  m_Mesh: {fileID: 4300000, guid: 158ac27b85663ca489430efa34763802, type: 2}
+--- !u!1 &718844517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 718844518}
+  m_Layer: 0
+  m_Name: Agora of Messene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &718844518
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718844517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -116.64955, y: 135.47821, z: -229.21701}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &866255085
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 866255086}
+  m_Layer: 0
+  m_Name: Arcadian Gate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &866255086
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866255085}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -770.665, y: 181.89673, z: 857.89233}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &931189894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 931189895}
+  m_Layer: 0
+  m_Name: Temple of Messana
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &931189895
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931189894}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -155.05139, y: 131.94489, z: -249.17566}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1134917186
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1134917187}
+  m_Layer: 0
+  m_Name: Sanctuary of Artemis Limnatis at Messene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1134917187
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1134917186}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 734.7885, y: 310.69904, z: -27.082615}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1168130062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1168130063}
+  - component: {fileID: 1168130066}
+  - component: {fileID: 1168130065}
+  - component: {fileID: 1168130064}
+  m_Layer: 0
+  m_Name: MesseneContextWest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1168130063
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168130062}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1259985232}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &1168130064
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168130062}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: ab656eb3f621fb94282186fb4d0c6554, type: 2}
+--- !u!23 &1168130065
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168130062}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 6561dce0f688e2e439b88984a7f00c61, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1168130066
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168130062}
+  m_Mesh: {fileID: 4300000, guid: ab656eb3f621fb94282186fb4d0c6554, type: 2}
+--- !u!1 &1258284633
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1258284634}
+  m_Layer: 0
+  m_Name: Stadium-Gymnasium Complex at Messene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1258284634
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1258284633}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -314.91806, y: 95.422714, z: -696.759}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1259985231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1259985232}
+  m_Layer: 0
+  m_Name: Continuous measured surrounding hills
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1259985232
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1259985231}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1168130063}
+  - {fileID: 1590047136}
+  - {fileID: 1807667104}
+  - {fileID: 54640340}
+  m_Father: {fileID: 1481613343}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1481613338
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1481613343}
+  - component: {fileID: 1481613342}
+  - component: {fileID: 1481613341}
+  - component: {fileID: 1481613340}
+  - component: {fileID: 1481613339}
+  m_Layer: 0
+  m_Name: Messene | native metre-scale terrain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!64 &1481613339
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481613338}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: f94a42e562dc9054faf4637e582e552a, type: 2}
+--- !u!23 &1481613340
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481613338}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 6561dce0f688e2e439b88984a7f00c61, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1481613341
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481613338}
+  m_Mesh: {fileID: 4300000, guid: f94a42e562dc9054faf4637e582e552a, type: 2}
+--- !u!114 &1481613342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481613338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f95d1a90aaff7f44fb71776e449f37e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sigilla.Runtime::Sigilla.HistoricalSiteReference
+  siteName: Messene
+  sourceElevation: Assets/Sigilla/Art/Geography/MesseniaHistoricalDetail.meta.json
+  originLongitude: 21.922
+  originLatitude: 37.179
+  metresPerLongitudeDegree: 88694.37271279164
+  metresPerLatitudeDegree: 111320
+  elevationDatum: 200
+  ground: {fileID: 1481613339}
+  landmarks:
+  - id: 278785543
+    label: Stadium-Gymnasium Complex at Messene
+    source: https://pleiades.stoa.org/places/278785543/osm-location-of-gymansium
+    evidence: local_reference
+    longitude: 21.91844940185547
+    latitude: 37.1727409362793
+    marker: {fileID: 1258284634}
+  - id: 287975074
+    label: Sanctuary of Artemis Limnatis at Messene
+    source: https://pleiades.stoa.org/places/287975074/osm-location-of-sanctuary-of-artemis-limnatis
+    evidence: local_reference
+    longitude: 21.93028450012207
+    latitude: 37.17875671386719
+    marker: {fileID: 1134917187}
+  - id: 435916987
+    label: Arcadian Gate
+    source: https://pleiades.stoa.org/places/435916987/arcadian-gate
+    evidence: local_reference
+    longitude: 21.913311004638672
+    latitude: 37.18670654296875
+    marker: {fileID: 866255086}
+  - id: 52154983
+    label: Asklepieion of Messene
+    source: https://pleiades.stoa.org/places/52154983/osm-location-messene-asclepeion
+    evidence: local_reference
+    longitude: 21.920583724975586
+    latitude: 37.17556381225586
+    marker: {fileID: 1552341635}
+  - id: 570479
+    label: Messene
+    source: https://pleiades.stoa.org/places/570479/dare-location
+    evidence: local_reference
+    longitude: 21.920438766479492
+    latitude: 37.17549133300781
+    marker: {fileID: 1577777973}
+  - id: messene-theatre
+    label: Theatre of Messene
+    source: https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3
+    evidence: plan_estimate
+    longitude: 21.918903350830078
+    latitude: 37.177799224853516
+    marker: {fileID: 466446173}
+  - id: messene-agora
+    label: Agora of Messene
+    source: https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3
+    evidence: plan_estimate
+    longitude: 21.920684814453125
+    latitude: 37.17694091796875
+    marker: {fileID: 718844518}
+  - id: messene-north-stoa
+    label: North Stoa of Messene
+    source: https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3
+    evidence: plan_estimate
+    longitude: 21.920825958251953
+    latitude: 37.177494049072266
+    marker: {fileID: 1668033604}
+  - id: messene-arsinoe
+    label: Arsinoe Fountain
+    source: https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3
+    evidence: plan_estimate
+    longitude: 21.919588088989258
+    latitude: 37.177734375
+    marker: {fileID: 317386013}
+  - id: messene-queen-temple
+    label: Temple of Messana
+    source: https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3
+    evidence: plan_estimate
+    longitude: 21.920251846313477
+    latitude: 37.176761627197266
+    marker: {fileID: 931189895}
+  - id: messene-iseion
+    label: Sanctuary of Isis and Sarapis
+    source: https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3
+    evidence: plan_estimate
+    longitude: 21.918611526489258
+    latitude: 37.17729187011719
+    marker: {fileID: 1862590261}
+  referenceOutlines:
+  - label: Stadium-Gymnasium Complex at Messene
+    source: https://pleiades.stoa.org/places/278785543/osm-location-of-gymansium
+    evidence: local_reference
+    points:
+    - {x: -269.7494, y: 99.43382, z: -637.3077}
+    - {x: -266.28137, y: 99.80392, z: -632.6365}
+    - {x: -262.8134, y: 100.21361, z: -627.96533}
+    - {x: -262.8134, y: 100.21361, z: -627.96533}
+    - {x: -258.0766, y: 100.427216, z: -625.2051}
+    - {x: -253.33981, y: 100.653824, z: -622.4449}
+    - {x: -253.33981, y: 100.653824, z: -622.4449}
+    - {x: -248.01091, y: 100.65343, z: -622.02026}
+    - {x: -242.68202, y: 100.72091, z: -621.5956}
+    - {x: -242.68202, y: 100.72091, z: -621.5956}
+    - {x: -237.94522, y: 100.68015, z: -622.6572}
+    - {x: -233.20844, y: 100.66292, z: -623.7188}
+    - {x: -233.20844, y: 100.66292, z: -623.7188}
+    - {x: -229.06375, y: 100.56737, z: -626.2667}
+    - {x: -224.91905, y: 100.4549, z: -628.81464}
+    - {x: -224.91905, y: 100.4549, z: -628.81464}
+    - {x: -221.62021, y: 100.19478, z: -633.6981}
+    - {x: -218.32138, y: 100.05472, z: -638.58167}
+    - {x: -218.32138, y: 100.05472, z: -638.58167}
+    - {x: -217.47552, y: 99.73625, z: -643.8898}
+    - {x: -216.62967, y: 99.46893, z: -649.19794}
+    - {x: -216.62967, y: 99.46893, z: -649.19794}
+    - {x: -216.62967, y: 99.2671, z: -652.3828}
+    - {x: -216.62967, y: 99.054, z: -655.56775}
+    - {x: -216.62967, y: 99.054, z: -655.56775}
+    - {x: -216.96802, y: 98.795334, z: -659.8143}
+    - {x: -217.30635, y: 98.52801, z: -664.0608}
+    - {x: -217.30635, y: 98.52801, z: -664.0608}
+    - {x: -218.29431, y: 98.13527, z: -669.7851}
+    - {x: -219.28227, y: 97.78063, z: -675.5094}
+    - {x: -220.27023, y: 97.42175, z: -681.2337}
+    - {x: -221.25818, y: 97.058365, z: -686.958}
+    - {x: -222.24615, y: 96.71338, z: -692.6823}
+    - {x: -223.2341, y: 96.45514, z: -698.4066}
+    - {x: -224.22206, y: 96.19896, z: -704.131}
+    - {x: -225.21002, y: 95.94568, z: -709.85535}
+    - {x: -226.198, y: 95.67677, z: -715.5796}
+    - {x: -227.18594, y: 95.43417, z: -721.30383}
+    - {x: -228.1739, y: 95.164604, z: -727.02814}
+    - {x: -229.16187, y: 94.91766, z: -732.7525}
+    - {x: -230.14984, y: 94.64366, z: -738.4768}
+    - {x: -231.13779, y: 94.40019, z: -744.2011}
+    - {x: -232.12575, y: 94.14231, z: -749.9254}
+    - {x: -233.11371, y: 93.91519, z: -755.6497}
+    - {x: -234.10167, y: 93.68472, z: -761.374}
+    - {x: -235.08963, y: 93.44762, z: -767.0984}
+    - {x: -236.07756, y: 93.209564, z: -772.82263}
+    - {x: -237.06552, y: 92.86741, z: -778.547}
+    - {x: -238.0535, y: 92.538315, z: -784.27124}
+    - {x: -239.04144, y: 92.20125, z: -789.9956}
+    - {x: -240.02942, y: 91.89549, z: -795.71985}
+    - {x: -241.0174, y: 91.460785, z: -801.4442}
+    - {x: -242.00533, y: 91.05792, z: -807.16846}
+    - {x: -242.00533, y: 91.05792, z: -807.16846}
+    - {x: -242.8512, y: 90.73912, z: -810.9905}
+    - {x: -242.8512, y: 90.73912, z: -810.9905}
+    - {x: -237.81836, y: 90.95131, z: -811.9458}
+    - {x: -232.78552, y: 91.117966, z: -812.90137}
+    - {x: -227.75266, y: 91.208466, z: -813.8568}
+    - {x: -222.71982, y: 91.34401, z: -814.81226}
+    - {x: -222.71982, y: 91.34401, z: -814.81226}
+    - {x: -221.51628, y: 91.89955, z: -809.0248}
+    - {x: -220.31277, y: 92.43245, z: -803.2374}
+    - {x: -219.10925, y: 93.01153, z: -797.45013}
+    - {x: -217.9057, y: 93.43677, z: -791.66266}
+    - {x: -216.70218, y: 93.9225, z: -785.87524}
+    - {x: -215.49866, y: 94.3621, z: -780.08777}
+    - {x: -214.2951, y: 94.89652, z: -774.3005}
+    - {x: -213.09158, y: 95.20836, z: -768.51306}
+    - {x: -211.88805, y: 95.5233, z: -762.72565}
+    - {x: -210.68451, y: 95.81354, z: -756.93823}
+    - {x: -209.48099, y: 96.09368, z: -751.1508}
+    - {x: -208.27747, y: 96.40967, z: -745.36346}
+    - {x: -207.07391, y: 96.727585, z: -739.57605}
+    - {x: -205.87039, y: 97.03398, z: -733.7886}
+    - {x: -204.66685, y: 97.34409, z: -728.0012}
+    - {x: -203.46332, y: 97.64523, z: -722.21387}
+    - {x: -202.2598, y: 97.9651, z: -716.42645}
+    - {x: -201.05626, y: 98.27373, z: -710.63904}
+    - {x: -199.85272, y: 98.57812, z: -704.8516}
+    - {x: -198.6492, y: 98.87952, z: -699.0642}
+    - {x: -197.44566, y: 99.177574, z: -693.27686}
+    - {x: -196.24213, y: 99.50619, z: -687.4895}
+    - {x: -195.0386, y: 99.84384, z: -681.702}
+    - {x: -193.83507, y: 100.18023, z: -675.9147}
+    - {x: -192.63153, y: 100.50927, z: -670.12726}
+    - {x: -191.42802, y: 100.86929, z: -664.3399}
+    - {x: -190.22447, y: 101.22189, z: -658.5524}
+    - {x: -189.02095, y: 101.59506, z: -652.765}
+    - {x: -187.8174, y: 101.96252, z: -646.97766}
+    - {x: -186.61389, y: 102.35881, z: -641.1903}
+    - {x: -185.41035, y: 102.76962, z: -635.40283}
+    - {x: -184.20682, y: 103.20436, z: -629.6154}
+    - {x: -183.00327, y: 103.64371, z: -623.82806}
+    - {x: -181.79976, y: 104.06145, z: -618.04065}
+    - {x: -180.59622, y: 104.46634, z: -612.25323}
+    - {x: -180.59622, y: 104.46634, z: -612.25323}
+    - {x: -186.15068, y: 104.04922, z: -610.6254}
+    - {x: -191.70512, y: 103.71532, z: -608.99756}
+    - {x: -197.25958, y: 103.4372, z: -607.36975}
+    - {x: -202.81403, y: 103.2265, z: -605.7419}
+    - {x: -208.36848, y: 103.00189, z: -604.1141}
+    - {x: -213.92293, y: 102.88959, z: -602.4862}
+    - {x: -219.47739, y: 102.874146, z: -600.8584}
+    - {x: -225.03183, y: 102.89929, z: -599.2305}
+    - {x: -230.58629, y: 103.015915, z: -597.6028}
+    - {x: -236.14075, y: 103.14718, z: -595.9749}
+    - {x: -241.69519, y: 103.296646, z: -594.34705}
+    - {x: -247.24963, y: 103.46022, z: -592.71924}
+    - {x: -252.8041, y: 103.67726, z: -591.0914}
+    - {x: -258.35855, y: 103.890366, z: -589.46356}
+    - {x: -263.913, y: 104.124756, z: -587.8357}
+    - {x: -269.46744, y: 104.35883, z: -586.2079}
+    - {x: -275.0219, y: 104.74049, z: -584.58}
+    - {x: -280.57635, y: 105.12546, z: -582.9522}
+    - {x: -280.57635, y: 105.12546, z: -582.9522}
+    - {x: -282.52182, y: 104.64363, z: -588.3783}
+    - {x: -284.4673, y: 104.1799, z: -593.80444}
+    - {x: -286.41275, y: 103.71633, z: -599.2305}
+    - {x: -288.35822, y: 103.25315, z: -604.6567}
+    - {x: -290.30368, y: 102.79251, z: -610.08276}
+    - {x: -292.24915, y: 102.34872, z: -615.50885}
+    - {x: -294.1946, y: 101.915695, z: -620.935}
+    - {x: -296.14008, y: 101.48841, z: -626.3611}
+    - {x: -298.08557, y: 101.05542, z: -631.78723}
+    - {x: -300.03104, y: 100.625984, z: -637.2133}
+    - {x: -301.9765, y: 100.18504, z: -642.6394}
+    - {x: -303.92197, y: 99.74521, z: -648.06555}
+    - {x: -305.86743, y: 99.3037, z: -653.49164}
+    - {x: -307.81293, y: 98.867905, z: -658.9178}
+    - {x: -309.75836, y: 98.43843, z: -664.3438}
+    - {x: -311.70383, y: 98.0059, z: -669.76996}
+    - {x: -313.6493, y: 97.5799, z: -675.1961}
+    - {x: -315.59476, y: 97.144196, z: -680.6222}
+    - {x: -315.59476, y: 97.144196, z: -680.6222}
+    - {x: -320.50073, y: 97.49203, z: -679.0298}
+    - {x: -325.40668, y: 97.85351, z: -677.4373}
+    - {x: -330.31262, y: 98.22977, z: -675.84485}
+    - {x: -335.2186, y: 98.61887, z: -674.25244}
+    - {x: -335.2186, y: 98.61887, z: -674.25244}
+    - {x: -337.15198, y: 98.14907, z: -679.7729}
+    - {x: -339.08533, y: 97.68198, z: -685.29333}
+    - {x: -341.01874, y: 97.20281, z: -690.81384}
+    - {x: -342.95215, y: 96.7285, z: -696.33435}
+    - {x: -344.88553, y: 96.247284, z: -701.8548}
+    - {x: -346.8189, y: 95.767365, z: -707.37524}
+    - {x: -348.75232, y: 95.27441, z: -712.89575}
+    - {x: -348.75232, y: 95.27441, z: -712.89575}
+    - {x: -343.508, y: 94.92981, z: -714.5236}
+    - {x: -338.26367, y: 94.61389, z: -716.1514}
+    - {x: -333.01935, y: 94.323296, z: -717.7793}
+    - {x: -327.7751, y: 94.03645, z: -719.4071}
+    - {x: -322.53076, y: 93.801956, z: -721.0349}
+    - {x: -317.28647, y: 93.55072, z: -722.6628}
+    - {x: -317.28647, y: 93.55072, z: -722.6628}
+    - {x: -315.08725, y: 93.93125, z: -717.56696}
+    - {x: -315.08725, y: 93.93125, z: -717.56696}
+    - {x: -309.58917, y: 93.84834, z: -717.7793}
+    - {x: -304.09113, y: 93.761024, z: -717.9916}
+    - {x: -298.59308, y: 93.689285, z: -718.2039}
+    - {x: -293.09503, y: 93.60324, z: -718.41626}
+    - {x: -293.09503, y: 93.60324, z: -718.41626}
+    - {x: -291.53864, y: 93.96542, z: -713.00903}
+    - {x: -289.98224, y: 94.32933, z: -707.6018}
+    - {x: -288.4259, y: 94.685715, z: -702.1946}
+    - {x: -286.8695, y: 95.04584, z: -696.7873}
+    - {x: -285.31314, y: 95.39602, z: -691.38}
+    - {x: -283.75674, y: 95.80761, z: -685.97284}
+    - {x: -282.20035, y: 96.193726, z: -680.5656}
+    - {x: -280.644, y: 96.58246, z: -675.15826}
+    - {x: -279.08765, y: 96.969185, z: -669.7511}
+    - {x: -277.53125, y: 97.36505, z: -664.3439}
+    - {x: -275.97488, y: 97.77236, z: -658.93665}
+    - {x: -274.41852, y: 98.18388, z: -653.5294}
+    - {x: -272.86215, y: 98.59999, z: -648.12213}
+    - {x: -271.30576, y: 99.01718, z: -642.7149}
+    - {x: -269.7494, y: 99.43382, z: -637.3077}
+  - label: Sanctuary of Artemis Limnatis at Messene
+    source: https://pleiades.stoa.org/places/287975074/osm-location-of-sanctuary-of-artemis-limnatis
+    evidence: local_reference
+    points:
+    - {x: 700.4468, y: 302.1931, z: -39.82217}
+    - {x: 703.782, y: 303.89264, z: -35.514988}
+    - {x: 707.117, y: 305.5078, z: -31.207802}
+    - {x: 710.4521, y: 307.16116, z: -26.900616}
+    - {x: 713.7871, y: 308.8485, z: -22.59343}
+    - {x: 717.1223, y: 310.55078, z: -18.286247}
+    - {x: 720.4574, y: 312.28622, z: -13.979061}
+    - {x: 723.7924, y: 314.17517, z: -9.671876}
+    - {x: 723.7924, y: 314.17517, z: -9.671876}
+    - {x: 729.4596, y: 315.00452, z: -10.255773}
+    - {x: 735.1269, y: 315.7969, z: -10.839669}
+    - {x: 740.7941, y: 316.5854, z: -11.423566}
+    - {x: 746.4613, y: 317.35492, z: -12.0074625}
+    - {x: 752.12854, y: 318.09976, z: -12.591359}
+    - {x: 757.7958, y: 318.82285, z: -13.175256}
+    - {x: 763.463, y: 319.49426, z: -13.759152}
+    - {x: 769.13025, y: 320.1753, z: -14.343048}
+    - {x: 769.13025, y: 320.1753, z: -14.343048}
+    - {x: 765.8784, y: 318.15378, z: -18.636751}
+    - {x: 762.6266, y: 316.25815, z: -22.930458}
+    - {x: 759.3747, y: 314.3552, z: -27.224163}
+    - {x: 756.12286, y: 312.50128, z: -31.517868}
+    - {x: 752.871, y: 310.78302, z: -35.811577}
+    - {x: 749.6192, y: 309.07965, z: -40.105278}
+    - {x: 746.3673, y: 307.3152, z: -44.39898}
+    - {x: 743.1155, y: 305.62488, z: -48.692684}
+    - {x: 739.86365, y: 303.9643, z: -52.98639}
+    - {x: 739.86365, y: 303.9643, z: -52.98639}
+    - {x: 735.3637, y: 302.88916, z: -54.769928}
+    - {x: 730.8638, y: 301.84808, z: -56.553467}
+    - {x: 726.3638, y: 300.81586, z: -58.337006}
+    - {x: 721.8639, y: 299.67926, z: -60.120544}
+    - {x: 717.3639, y: 298.54108, z: -61.904083}
+    - {x: 717.3639, y: 298.54108, z: -61.904083}
+    - {x: 713.3884, y: 298.72543, z: -59.568497}
+    - {x: 709.4129, y: 298.80008, z: -57.23291}
+    - {x: 709.4129, y: 298.80008, z: -57.23291}
+    - {x: 707.1714, y: 299.66397, z: -52.880222}
+    - {x: 704.9298, y: 300.52786, z: -48.527542}
+    - {x: 702.68835, y: 301.37457, z: -44.17486}
+    - {x: 700.4468, y: 302.1931, z: -39.82217}
+  - label: Asklepieion of Messene
+    source: https://pleiades.stoa.org/places/52154983/osm-location-messene-asclepeion
+    evidence: local_reference
+    points:
+    - {x: -185.33301, y: 128.25072, z: -309.0516}
+    - {x: -179.80112, y: 128.26656, z: -310.96252}
+    - {x: -174.26921, y: 128.28293, z: -312.87344}
+    - {x: -168.73734, y: 128.30196, z: -314.78442}
+    - {x: -163.20544, y: 128.33423, z: -316.69534}
+    - {x: -157.67355, y: 128.43857, z: -318.60626}
+    - {x: -152.14165, y: 128.54222, z: -320.5172}
+    - {x: -146.60974, y: 128.62827, z: -322.4281}
+    - {x: -141.07785, y: 128.72531, z: -324.33905}
+    - {x: -135.54597, y: 128.90631, z: -326.25}
+    - {x: -130.01407, y: 129.0945, z: -328.16095}
+    - {x: -124.482185, y: 129.27939, z: -330.0719}
+    - {x: -118.95029, y: 129.4697, z: -331.98282}
+    - {x: -113.418396, y: 129.68146, z: -333.89374}
+    - {x: -107.8865, y: 129.91113, z: -335.8047}
+    - {x: -102.3546, y: 130.16206, z: -337.71564}
+    - {x: -96.82271, y: 130.4219, z: -339.6266}
+    - {x: -91.29081, y: 130.65591, z: -341.5375}
+    - {x: -85.75893, y: 130.89569, z: -343.44843}
+    - {x: -80.22703, y: 131.1456, z: -345.35934}
+    - {x: -74.69513, y: 131.41641, z: -347.2703}
+    - {x: -74.69513, y: 131.41641, z: -347.2703}
+    - {x: -75.96391, y: 131.02698, z: -350.87982}
+    - {x: -77.2327, y: 130.6375, z: -354.48938}
+    - {x: -77.2327, y: 130.6375, z: -354.48938}
+    - {x: -72.791954, y: 130.85876, z: -355.97565}
+    - {x: -68.35121, y: 131.07425, z: -357.46194}
+    - {x: -63.91047, y: 131.28242, z: -358.94824}
+    - {x: -59.469734, y: 131.48866, z: -360.43454}
+    - {x: -59.469734, y: 131.48866, z: -360.43454}
+    - {x: -61.2855, y: 130.88147, z: -365.78513}
+    - {x: -63.10127, y: 130.226, z: -371.13574}
+    - {x: -64.91704, y: 129.58093, z: -376.48636}
+    - {x: -66.73281, y: 128.92938, z: -381.83698}
+    - {x: -68.54858, y: 128.28944, z: -387.1876}
+    - {x: -70.36435, y: 127.68364, z: -392.5382}
+    - {x: -72.180115, y: 127.07919, z: -397.88882}
+    - {x: -73.99588, y: 126.49986, z: -403.23944}
+    - {x: -75.81166, y: 125.94591, z: -408.59003}
+    - {x: -77.627426, y: 125.39934, z: -413.94067}
+    - {x: -79.4432, y: 124.88126, z: -419.2913}
+    - {x: -81.258965, y: 124.37618, z: -424.6419}
+    - {x: -83.07474, y: 123.89377, z: -429.99252}
+    - {x: -84.8905, y: 123.419075, z: -435.34314}
+    - {x: -86.706276, y: 122.94379, z: -440.69373}
+    - {x: -86.706276, y: 122.94379, z: -440.69373}
+    - {x: -92.345314, y: 122.83812, z: -438.85364}
+    - {x: -97.984344, y: 122.75057, z: -437.01343}
+    - {x: -103.62338, y: 122.66906, z: -435.17328}
+    - {x: -109.26242, y: 122.59619, z: -433.33313}
+    - {x: -114.90145, y: 122.53047, z: -431.49295}
+    - {x: -120.5405, y: 122.49165, z: -429.65283}
+    - {x: -120.5405, y: 122.49165, z: -429.65283}
+    - {x: -122.57054, y: 121.990326, z: -435.17328}
+    - {x: -124.600586, y: 121.49176, z: -440.69376}
+    - {x: -126.630646, y: 120.96773, z: -446.21423}
+    - {x: -128.6607, y: 120.40346, z: -451.73468}
+    - {x: -130.69075, y: 119.835175, z: -457.25516}
+    - {x: -132.72081, y: 119.265594, z: -462.77567}
+    - {x: -134.75085, y: 118.66579, z: -468.29614}
+    - {x: -136.78091, y: 118.05651, z: -473.81662}
+    - {x: -138.81096, y: 117.41488, z: -479.3371}
+    - {x: -140.84102, y: 116.76613, z: -484.8576}
+    - {x: -142.87106, y: 116.129196, z: -490.37805}
+    - {x: -144.90112, y: 115.513504, z: -495.89856}
+    - {x: -144.90112, y: 115.513504, z: -495.89856}
+    - {x: -150.4086, y: 115.47096, z: -493.82245}
+    - {x: -155.91605, y: 115.42882, z: -491.74634}
+    - {x: -161.4235, y: 115.38816, z: -489.6703}
+    - {x: -166.93097, y: 115.40316, z: -487.59418}
+    - {x: -172.43843, y: 115.45846, z: -485.51816}
+    - {x: -177.94589, y: 115.517845, z: -483.44208}
+    - {x: -183.45334, y: 115.6006, z: -481.366}
+    - {x: -188.9608, y: 115.72356, z: -479.28992}
+    - {x: -194.46826, y: 115.92578, z: -477.2138}
+    - {x: -194.46826, y: 115.92578, z: -477.2138}
+    - {x: -192.56508, y: 116.55386, z: -471.72873}
+    - {x: -190.66191, y: 117.17164, z: -466.24365}
+    - {x: -188.75873, y: 117.797165, z: -460.75858}
+    - {x: -186.85556, y: 118.431244, z: -455.27347}
+    - {x: -184.9524, y: 119.08232, z: -449.7884}
+    - {x: -183.04921, y: 119.71115, z: -444.30328}
+    - {x: -181.14603, y: 120.27739, z: -438.81818}
+    - {x: -179.24286, y: 120.87344, z: -433.33313}
+    - {x: -177.33969, y: 121.464355, z: -427.84802}
+    - {x: -175.43651, y: 122.0694, z: -422.36298}
+    - {x: -173.53333, y: 122.59971, z: -416.8778}
+    - {x: -171.63016, y: 123.117935, z: -411.39276}
+    - {x: -171.63016, y: 123.117935, z: -411.39276}
+    - {x: -176.70529, y: 123.13991, z: -409.69415}
+    - {x: -181.78043, y: 123.15768, z: -407.99554}
+    - {x: -186.85556, y: 123.17546, z: -406.29694}
+    - {x: -191.9307, y: 123.189285, z: -404.59833}
+    - {x: -191.9307, y: 123.189285, z: -404.59833}
+    - {x: -190.11595, y: 123.66853, z: -399.4253}
+    - {x: -188.30121, y: 124.10614, z: -394.25226}
+    - {x: -186.48647, y: 124.53085, z: -389.07922}
+    - {x: -184.67172, y: 124.90662, z: -383.9062}
+    - {x: -182.85696, y: 125.25058, z: -378.73312}
+    - {x: -181.04222, y: 125.60002, z: -373.56012}
+    - {x: -179.22748, y: 125.94201, z: -368.3871}
+    - {x: -177.41273, y: 126.288055, z: -363.21405}
+    - {x: -175.59799, y: 126.52804, z: -358.04102}
+    - {x: -173.78325, y: 126.76692, z: -352.86798}
+    - {x: -171.9685, y: 127.002106, z: -347.69495}
+    - {x: -171.9685, y: 127.002106, z: -347.69495}
+    - {x: -177.14514, y: 126.97553, z: -345.57172}
+    - {x: -182.32178, y: 126.955414, z: -343.44843}
+    - {x: -187.49841, y: 126.932816, z: -341.32516}
+    - {x: -192.67505, y: 126.94664, z: -339.2019}
+    - {x: -197.85168, y: 126.96152, z: -337.07864}
+    - {x: -197.85168, y: 126.96152, z: -337.07864}
+    - {x: -195.76524, y: 127.18067, z: -332.40747}
+    - {x: -193.6788, y: 127.395775, z: -327.7363}
+    - {x: -191.59235, y: 127.61163, z: -323.06512}
+    - {x: -189.5059, y: 127.82512, z: -318.39395}
+    - {x: -187.41946, y: 128.03555, z: -313.72278}
+    - {x: -185.33301, y: 128.25072, z: -309.0516}
+  - label: Messene
+    source: https://pleiades.stoa.org/places/570479/osm-location-of-messene
+    evidence: local_reference
+    points:
+    - {x: -352.8124, y: 154.56874, z: -62.753384}
+    - {x: -349.71094, y: 154.0922, z: -66.99991}
+    - {x: -346.60947, y: 153.59442, z: -71.24643}
+    - {x: -343.508, y: 153.04678, z: -75.49295}
+    - {x: -340.40652, y: 152.49916, z: -79.73947}
+    - {x: -337.30505, y: 151.93822, z: -83.98599}
+    - {x: -334.20358, y: 151.36967, z: -88.23251}
+    - {x: -334.20358, y: 151.36967, z: -88.23251}
+    - {x: -335.00714, y: 150.7746, z: -93.00985}
+    - {x: -335.8107, y: 150.2, z: -97.787186}
+    - {x: -336.61426, y: 149.69382, z: -102.56452}
+    - {x: -337.41782, y: 149.16591, z: -107.34186}
+    - {x: -337.41782, y: 149.16591, z: -107.34186}
+    - {x: -339.02496, y: 148.77002, z: -111.37605}
+    - {x: -340.63208, y: 148.37614, z: -115.41025}
+    - {x: -340.63208, y: 148.37614, z: -115.41025}
+    - {x: -343.28247, y: 148.12991, z: -118.52437}
+    - {x: -345.93277, y: 147.87985, z: -121.63847}
+    - {x: -348.58313, y: 147.65633, z: -124.752594}
+    - {x: -348.58313, y: 147.65633, z: -124.752594}
+    - {x: -353.23532, y: 147.53223, z: -127.65438}
+    - {x: -357.88754, y: 147.39455, z: -130.55617}
+    - {x: -362.53973, y: 147.25685, z: -133.45796}
+    - {x: -367.19196, y: 147.12485, z: -136.35977}
+    - {x: -371.84412, y: 147.00684, z: -139.26154}
+    - {x: -376.49634, y: 146.91847, z: -142.16333}
+    - {x: -376.49634, y: 146.91847, z: -142.16333}
+    - {x: -375.5377, y: 146.36679, z: -147.54225}
+    - {x: -374.57907, y: 145.81541, z: -152.92119}
+    - {x: -373.62042, y: 145.2955, z: -158.30011}
+    - {x: -372.6618, y: 144.77559, z: -163.67905}
+    - {x: -371.7032, y: 144.2103, z: -169.05797}
+    - {x: -370.74457, y: 143.67401, z: -174.43689}
+    - {x: -370.74457, y: 143.67401, z: -174.43689}
+    - {x: -373.9024, y: 143.44318, z: -179.46194}
+    - {x: -377.06027, y: 143.2328, z: -184.48698}
+    - {x: -380.21814, y: 143.04785, z: -189.51202}
+    - {x: -383.37598, y: 142.871, z: -194.53708}
+    - {x: -386.53384, y: 142.71317, z: -199.56215}
+    - {x: -389.6917, y: 142.50842, z: -204.58719}
+    - {x: -389.6917, y: 142.50842, z: -204.58719}
+    - {x: -385.7162, y: 141.76175, z: -208.74878}
+    - {x: -381.74066, y: 141.01682, z: -212.91037}
+    - {x: -377.76514, y: 140.27164, z: -217.07196}
+    - {x: -373.7896, y: 139.5321, z: -221.23355}
+    - {x: -369.8141, y: 138.8169, z: -225.39514}
+    - {x: -365.8386, y: 138.10762, z: -229.55673}
+    - {x: -361.86307, y: 137.39938, z: -233.71832}
+    - {x: -357.88754, y: 136.69513, z: -237.87991}
+    - {x: -353.91202, y: 135.99123, z: -242.0415}
+    - {x: -349.9365, y: 135.282, z: -246.20308}
+    - {x: -349.9365, y: 135.282, z: -246.20308}
+    - {x: -353.1169, y: 135.1228, z: -250.78934}
+    - {x: -356.29736, y: 134.96338, z: -255.37558}
+    - {x: -359.47775, y: 134.7922, z: -259.96182}
+    - {x: -362.65814, y: 134.5915, z: -264.54807}
+    - {x: -365.83856, y: 134.3897, z: -269.13434}
+    - {x: -369.01898, y: 134.18713, z: -273.72055}
+    - {x: -372.1994, y: 133.97733, z: -278.30676}
+    - {x: -375.37982, y: 133.7342, z: -282.89304}
+    - {x: -378.56024, y: 133.44167, z: -287.47928}
+    - {x: -381.74066, y: 133.14911, z: -292.0655}
+    - {x: -381.74066, y: 133.14911, z: -292.0655}
+    - {x: -376.21442, y: 132.4717, z: -293.76413}
+    - {x: -370.68814, y: 131.86229, z: -295.46274}
+    - {x: -365.16187, y: 131.25906, z: -297.16132}
+    - {x: -359.63565, y: 130.70926, z: -298.85995}
+    - {x: -354.10938, y: 130.16864, z: -300.55856}
+    - {x: -348.58313, y: 129.65347, z: -302.25717}
+    - {x: -348.58313, y: 129.65347, z: -302.25717}
+    - {x: -343.09564, y: 129.18994, z: -303.9027}
+    - {x: -337.60812, y: 128.76347, z: -305.54822}
+    - {x: -332.12067, y: 128.37616, z: -307.19376}
+    - {x: -326.63318, y: 128.01526, z: -308.8393}
+    - {x: -321.1457, y: 127.71188, z: -310.4848}
+    - {x: -315.6582, y: 127.3938, z: -312.13034}
+    - {x: -310.17072, y: 127.17054, z: -313.77585}
+    - {x: -304.68323, y: 126.93985, z: -315.4214}
+    - {x: -299.19574, y: 126.76289, z: -317.06693}
+    - {x: -293.70825, y: 126.596016, z: -318.71243}
+    - {x: -288.22076, y: 126.60628, z: -320.35797}
+    - {x: -282.73328, y: 126.63447, z: -322.00348}
+    - {x: -277.2458, y: 126.67591, z: -323.64902}
+    - {x: -271.7583, y: 126.720245, z: -325.29456}
+    - {x: -266.2708, y: 126.74938, z: -326.94006}
+    - {x: -260.78333, y: 126.77371, z: -328.5856}
+    - {x: -260.78333, y: 126.77371, z: -328.5856}
+    - {x: -260.78333, y: 126.54823, z: -334.10608}
+    - {x: -260.78333, y: 126.321526, z: -339.62656}
+    - {x: -260.78333, y: 126.02809, z: -345.14703}
+    - {x: -260.78333, y: 125.73017, z: -350.6675}
+    - {x: -260.78333, y: 125.43327, z: -356.188}
+    - {x: -260.78333, y: 125.135925, z: -361.70847}
+    - {x: -260.78333, y: 125.135925, z: -361.70847}
+    - {x: -265.4432, y: 124.875046, z: -364.83545}
+    - {x: -270.10312, y: 124.644104, z: -367.96246}
+    - {x: -274.763, y: 124.439896, z: -371.08942}
+    - {x: -279.4229, y: 124.21938, z: -374.2164}
+    - {x: -284.0828, y: 123.99753, z: -377.34338}
+    - {x: -288.7427, y: 123.77111, z: -380.47037}
+    - {x: -293.40262, y: 123.523315, z: -383.59738}
+    - {x: -298.0625, y: 123.24655, z: -386.72433}
+    - {x: -302.7224, y: 122.94768, z: -389.85132}
+    - {x: -307.3823, y: 122.637886, z: -392.9783}
+    - {x: -312.04218, y: 122.31759, z: -396.1053}
+    - {x: -312.04218, y: 122.31759, z: -396.1053}
+    - {x: -306.69022, y: 122.31331, z: -397.9197}
+    - {x: -301.33826, y: 122.30517, z: -399.73413}
+    - {x: -295.9863, y: 122.29466, z: -401.54852}
+    - {x: -290.63434, y: 122.25669, z: -403.36298}
+    - {x: -285.28238, y: 122.186295, z: -405.1774}
+    - {x: -279.93042, y: 122.12015, z: -406.99185}
+    - {x: -274.57846, y: 122.04062, z: -408.80624}
+    - {x: -269.2265, y: 121.95707, z: -410.62067}
+    - {x: -263.87454, y: 121.84685, z: -412.4351}
+    - {x: -258.52258, y: 121.73601, z: -414.2495}
+    - {x: -253.17062, y: 121.644844, z: -416.06396}
+    - {x: -253.17062, y: 121.644844, z: -416.06396}
+    - {x: -254.74957, y: 121.25343, z: -420.87668}
+    - {x: -256.3285, y: 120.83606, z: -425.6894}
+    - {x: -257.9074, y: 120.38414, z: -430.5021}
+    - {x: -259.48633, y: 119.93294, z: -435.3148}
+    - {x: -261.06528, y: 119.48242, z: -440.12756}
+    - {x: -262.6442, y: 118.99986, z: -444.9403}
+    - {x: -262.6442, y: 118.99986, z: -444.9403}
+    - {x: -264.3359, y: 118.456726, z: -449.7813}
+    - {x: -266.02762, y: 117.94078, z: -454.6223}
+    - {x: -267.71933, y: 117.41764, z: -459.46338}
+    - {x: -269.41104, y: 116.914536, z: -464.3044}
+    - {x: -271.10275, y: 116.427666, z: -469.14542}
+    - {x: -271.10275, y: 116.427666, z: -469.14542}
+    - {x: -276.29068, y: 116.26916, z: -470.6081}
+    - {x: -281.47858, y: 116.11212, z: -472.0708}
+    - {x: -286.6665, y: 115.95428, z: -473.5335}
+    - {x: -291.8544, y: 115.79871, z: -474.99622}
+    - {x: -297.04233, y: 115.5346, z: -476.4589}
+    - {x: -302.23022, y: 115.24611, z: -477.9216}
+    - {x: -307.41812, y: 114.9465, z: -479.38425}
+    - {x: -312.60605, y: 114.64203, z: -480.84695}
+    - {x: -317.79398, y: 114.35346, z: -482.30966}
+    - {x: -317.79398, y: 114.35346, z: -482.30966}
+    - {x: -321.8541, y: 113.87699, z: -486.47125}
+    - {x: -325.91418, y: 113.40095, z: -490.6328}
+    - {x: -329.9743, y: 112.947464, z: -494.79443}
+    - {x: -334.0344, y: 112.50665, z: -498.95602}
+    - {x: -338.0945, y: 112.06134, z: -503.11765}
+    - {x: -338.0945, y: 112.06134, z: -503.11765}
+    - {x: -340.08228, y: 111.70158, z: -508.16037}
+    - {x: -342.07004, y: 111.3587, z: -513.2031}
+    - {x: -344.05777, y: 111.02283, z: -518.24585}
+    - {x: -346.04553, y: 110.68681, z: -523.2886}
+    - {x: -348.0333, y: 110.36977, z: -528.33136}
+    - {x: -350.02106, y: 110.12979, z: -533.3741}
+    - {x: -352.00882, y: 109.90492, z: -538.4169}
+    - {x: -353.99658, y: 109.673615, z: -543.4596}
+    - {x: -353.99658, y: 109.673615, z: -543.4596}
+    - {x: -354.02072, y: 109.47307, z: -549.04065}
+    - {x: -354.04492, y: 109.22675, z: -554.6219}
+    - {x: -354.0691, y: 108.957535, z: -560.20306}
+    - {x: -354.09326, y: 108.68356, z: -565.7842}
+    - {x: -354.11743, y: 108.37908, z: -571.3653}
+    - {x: -354.14157, y: 108.06317, z: -576.9465}
+    - {x: -354.16577, y: 107.68309, z: -582.5276}
+    - {x: -354.16577, y: 107.68309, z: -582.5276}
+    - {x: -356.70984, y: 107.29484, z: -587.88477}
+    - {x: -359.25388, y: 106.81513, z: -593.2418}
+    - {x: -361.798, y: 106.35383, z: -598.59906}
+    - {x: -364.34204, y: 105.896835, z: -603.9562}
+    - {x: -366.88614, y: 105.44963, z: -609.31335}
+    - {x: -369.4302, y: 105.02759, z: -614.6705}
+    - {x: -371.97427, y: 104.65874, z: -620.02765}
+    - {x: -374.51837, y: 104.28847, z: -625.38477}
+    - {x: -377.06244, y: 103.896576, z: -630.74194}
+    - {x: -379.6065, y: 103.50395, z: -636.099}
+    - {x: -382.15057, y: 103.0907, z: -641.4562}
+    - {x: -384.69464, y: 102.67509, z: -646.81335}
+    - {x: -387.2387, y: 102.24893, z: -652.17053}
+    - {x: -389.7828, y: 101.82206, z: -657.5277}
+    - {x: -392.3269, y: 101.38836, z: -662.8848}
+    - {x: -394.8709, y: 100.979164, z: -668.24207}
+    - {x: -397.41498, y: 100.56677, z: -673.5991}
+    - {x: -399.95914, y: 100.17945, z: -678.9563}
+    - {x: -402.50317, y: 99.81267, z: -684.31335}
+    - {x: -405.04724, y: 99.47692, z: -689.6706}
+    - {x: -407.5913, y: 99.15816, z: -695.02765}
+    - {x: -410.13538, y: 98.81581, z: -700.3849}
+    - {x: -412.67944, y: 98.47344, z: -705.74207}
+    - {x: -415.22357, y: 98.12668, z: -711.0992}
+    - {x: -417.76758, y: 97.73028, z: -716.4563}
+    - {x: -420.31165, y: 97.25787, z: -721.8135}
+    - {x: -420.31165, y: 97.25787, z: -721.8135}
+    - {x: -419.61383, y: 96.63505, z: -727.59937}
+    - {x: -418.91602, y: 95.981705, z: -733.38525}
+    - {x: -418.21817, y: 95.33056, z: -739.17114}
+    - {x: -417.52032, y: 94.698814, z: -744.95703}
+    - {x: -416.82254, y: 94.06692, z: -750.7429}
+    - {x: -416.12463, y: 93.46352, z: -756.5287}
+    - {x: -415.42685, y: 92.85425, z: -762.31464}
+    - {x: -414.729, y: 92.25585, z: -768.10046}
+    - {x: -414.729, y: 92.25585, z: -768.10046}
+    - {x: -409.0573, y: 91.93948, z: -769.88855}
+    - {x: -403.38565, y: 91.63374, z: -771.6766}
+    - {x: -397.71396, y: 91.33018, z: -773.46454}
+    - {x: -392.0423, y: 91.0556, z: -775.25256}
+    - {x: -386.3706, y: 90.77988, z: -777.0406}
+    - {x: -380.6989, y: 90.4886, z: -778.8286}
+    - {x: -375.02722, y: 90.2081, z: -780.6166}
+    - {x: -369.3556, y: 89.8579, z: -782.40466}
+    - {x: -363.68387, y: 89.50922, z: -784.1926}
+    - {x: -358.0122, y: 89.13818, z: -785.9806}
+    - {x: -352.3405, y: 88.76163, z: -787.7687}
+    - {x: -346.66882, y: 88.43447, z: -789.55664}
+    - {x: -340.99713, y: 88.10448, z: -791.3446}
+    - {x: -335.32544, y: 87.83699, z: -793.1326}
+    - {x: -329.65378, y: 87.58193, z: -794.92065}
+    - {x: -323.98212, y: 87.39345, z: -796.70874}
+    - {x: -318.3104, y: 87.25579, z: -798.4967}
+    - {x: -312.63873, y: 87.23888, z: -800.28467}
+    - {x: -306.96704, y: 87.26863, z: -802.0727}
+    - {x: -306.96704, y: 87.26863, z: -802.0727}
+    - {x: -305.23303, y: 86.930885, z: -807.1685}
+    - {x: -303.49902, y: 86.60626, z: -812.26434}
+    - {x: -301.765, y: 86.287735, z: -817.3602}
+    - {x: -300.031, y: 85.97612, z: -822.456}
+    - {x: -298.297, y: 85.673, z: -827.5518}
+    - {x: -296.56302, y: 85.36729, z: -832.64764}
+    - {x: -294.829, y: 85.065674, z: -837.7435}
+    - {x: -293.095, y: 84.76406, z: -842.8393}
+    - {x: -293.095, y: 84.76406, z: -842.8393}
+    - {x: -290.2191, y: 84.588104, z: -848.0059}
+    - {x: -287.3432, y: 84.41619, z: -853.1725}
+    - {x: -284.4673, y: 84.221794, z: -858.3391}
+    - {x: -281.59137, y: 84.009415, z: -863.50574}
+    - {x: -278.71545, y: 83.7571, z: -868.6723}
+    - {x: -275.83954, y: 83.47713, z: -873.8389}
+    - {x: -275.83954, y: 83.47713, z: -873.8389}
+    - {x: -270.12155, y: 83.72144, z: -874.90063}
+    - {x: -264.40356, y: 83.587326, z: -875.96216}
+    - {x: -258.6856, y: 83.43642, z: -877.0238}
+    - {x: -252.96762, y: 83.21855, z: -878.08545}
+    - {x: -247.24962, y: 82.969154, z: -879.1471}
+    - {x: -241.53165, y: 82.581116, z: -880.2087}
+    - {x: -235.81367, y: 82.160194, z: -881.2704}
+    - {x: -230.0957, y: 81.69473, z: -882.33203}
+    - {x: -224.37772, y: 81.20188, z: -883.39355}
+    - {x: -218.65973, y: 80.854675, z: -884.4552}
+    - {x: -218.65973, y: 80.854675, z: -884.4552}
+    - {x: -213.5658, y: 80.37684, z: -887.19183}
+    - {x: -208.47186, y: 79.99812, z: -889.92847}
+    - {x: -203.37793, y: 79.77899, z: -892.66516}
+    - {x: -198.28401, y: 79.59257, z: -895.4018}
+    - {x: -193.19008, y: 79.48698, z: -898.1384}
+    - {x: -188.09615, y: 79.37702, z: -900.87506}
+    - {x: -183.00223, y: 79.456665, z: -903.61176}
+    - {x: -177.9083, y: 79.58447, z: -906.3484}
+    - {x: -172.81436, y: 79.70096, z: -909.085}
+    - {x: -172.81436, y: 79.70096, z: -909.085}
+    - {x: -170.14146, y: 80.18648, z: -904.7536}
+    - {x: -167.46857, y: 80.720184, z: -900.4221}
+    - {x: -164.79565, y: 81.32602, z: -896.0907}
+    - {x: -162.12274, y: 81.894424, z: -891.75916}
+    - {x: -159.44984, y: 82.45267, z: -887.42786}
+    - {x: -159.44984, y: 82.45267, z: -887.42786}
+    - {x: -160.54945, y: 82.96865, z: -881.69495}
+    - {x: -161.64906, y: 83.479004, z: -875.96216}
+    - {x: -161.64906, y: 83.479004, z: -875.96216}
+    - {x: -159.19608, y: 84.07878, z: -871.0256}
+    - {x: -156.7431, y: 84.695984, z: -866.089}
+    - {x: -154.29013, y: 85.314026, z: -861.1524}
+    - {x: -151.83714, y: 85.941315, z: -856.21576}
+    - {x: -149.38416, y: 86.50513, z: -851.2793}
+    - {x: -146.93118, y: 87.012146, z: -846.3427}
+    - {x: -144.47821, y: 87.47923, z: -841.4061}
+    - {x: -142.02522, y: 87.87245, z: -836.4695}
+    - {x: -142.02522, y: 87.87245, z: -836.4695}
+    - {x: -136.90779, y: 88.08703, z: -833.92163}
+    - {x: -131.79037, y: 88.309685, z: -831.3737}
+    - {x: -126.67294, y: 88.571625, z: -828.8258}
+    - {x: -121.55553, y: 88.8289, z: -826.27795}
+    - {x: -116.438095, y: 89.12259, z: -823.73}
+    - {x: -111.320656, y: 89.4895, z: -821.182}
+    - {x: -106.20324, y: 89.89461, z: -818.63416}
+    - {x: -101.085815, y: 90.36219, z: -816.08624}
+    - {x: -101.085815, y: 90.36219, z: -816.08624}
+    - {x: -99.53508, y: 91.0335, z: -810.7781}
+    - {x: -97.984344, y: 91.723724, z: -805.4699}
+    - {x: -96.43362, y: 92.42035, z: -800.1618}
+    - {x: -94.88288, y: 93.15294, z: -794.85364}
+    - {x: -93.332146, y: 93.911865, z: -789.54553}
+    - {x: -91.78141, y: 94.67227, z: -784.2373}
+    - {x: -91.78141, y: 94.67227, z: -784.2373}
+    - {x: -89.31151, y: 95.43341, z: -779.1698}
+    - {x: -86.84161, y: 96.16191, z: -774.1023}
+    - {x: -84.371704, y: 96.99048, z: -769.0348}
+    - {x: -81.90182, y: 97.85811, z: -763.9672}
+    - {x: -79.431915, y: 98.75699, z: -758.8997}
+    - {x: -76.96202, y: 99.66243, z: -753.8322}
+    - {x: -74.49212, y: 100.569626, z: -748.76465}
+    - {x: -72.022224, y: 101.47345, z: -743.6972}
+    - {x: -69.55232, y: 102.37382, z: -738.6297}
+    - {x: -67.08243, y: 103.275055, z: -733.5622}
+    - {x: -64.612526, y: 104.167046, z: -728.4947}
+    - {x: -62.14263, y: 105.06088, z: -723.4271}
+    - {x: -59.672733, y: 105.97075, z: -718.3596}
+    - {x: -57.20284, y: 106.92844, z: -713.2922}
+    - {x: -54.732937, y: 107.9556, z: -708.2246}
+    - {x: -54.732937, y: 107.9556, z: -708.2246}
+    - {x: -57.960205, y: 108.588745, z: -703.48816}
+    - {x: -61.187466, y: 109.20185, z: -698.7516}
+    - {x: -64.41473, y: 109.81271, z: -694.01514}
+    - {x: -67.64199, y: 110.351845, z: -689.27856}
+    - {x: -70.869255, y: 110.79802, z: -684.54205}
+    - {x: -74.09652, y: 111.22035, z: -679.80554}
+    - {x: -77.323784, y: 111.59004, z: -675.0691}
+    - {x: -80.55105, y: 111.958405, z: -670.3326}
+    - {x: -83.77831, y: 112.20641, z: -665.59607}
+    - {x: -87.00558, y: 112.34061, z: -660.85956}
+    - {x: -90.23284, y: 112.471634, z: -656.12305}
+    - {x: -93.46011, y: 112.4887, z: -651.38654}
+    - {x: -96.68736, y: 112.47645, z: -646.65}
+    - {x: -96.68736, y: 112.47645, z: -646.65}
+    - {x: -92.96561, y: 113.17346, z: -641.9789}
+    - {x: -89.24384, y: 113.82831, z: -637.3077}
+    - {x: -85.52208, y: 114.48349, z: -632.63654}
+    - {x: -81.800316, y: 114.97824, z: -627.96533}
+    - {x: -78.07855, y: 115.43429, z: -623.2942}
+    - {x: -78.07855, y: 115.43429, z: -623.2942}
+    - {x: -73.00342, y: 115.94154, z: -621.1709}
+    - {x: -67.92828, y: 116.43449, z: -619.0477}
+    - {x: -67.92828, y: 116.43449, z: -619.0477}
+    - {x: -65.76531, y: 116.74276, z: -613.6485}
+    - {x: -63.602333, y: 117.05535, z: -608.2494}
+    - {x: -61.43936, y: 117.42651, z: -602.8502}
+    - {x: -59.27639, y: 117.80085, z: -597.45105}
+    - {x: -57.11341, y: 118.12309, z: -592.05194}
+    - {x: -54.950443, y: 118.41034, z: -586.6528}
+    - {x: -52.787468, y: 118.67016, z: -581.25366}
+    - {x: -50.624496, y: 118.96178, z: -575.85455}
+    - {x: -48.461525, y: 119.249664, z: -570.4553}
+    - {x: -46.29855, y: 119.57148, z: -565.0562}
+    - {x: -44.13558, y: 119.89928, z: -559.65704}
+    - {x: -41.972603, y: 120.22671, z: -554.2579}
+    - {x: -39.80963, y: 120.576996, z: -548.85876}
+    - {x: -37.646656, y: 120.8966, z: -543.4596}
+    - {x: -37.646656, y: 120.8966, z: -543.4596}
+    - {x: -35.601223, y: 121.21864, z: -537.8619}
+    - {x: -33.55579, y: 121.52348, z: -532.2642}
+    - {x: -31.510359, y: 121.84771, z: -526.6665}
+    - {x: -29.464928, y: 122.181015, z: -521.06885}
+    - {x: -27.419495, y: 122.513504, z: -515.4712}
+    - {x: -25.374063, y: 122.84615, z: -509.87347}
+    - {x: -23.328632, y: 123.17832, z: -504.2758}
+    - {x: -21.2832, y: 123.543976, z: -498.67804}
+    - {x: -19.237768, y: 123.90827, z: -493.08038}
+    - {x: -17.192335, y: 124.28698, z: -487.4827}
+    - {x: -15.146904, y: 124.657974, z: -481.885}
+    - {x: -15.146904, y: 124.657974, z: -481.885}
+    - {x: -18.61491, y: 124.631424, z: -478.06317}
+    - {x: -22.082918, y: 124.608826, z: -474.24127}
+    - {x: -22.082918, y: 124.608826, z: -474.24127}
+    - {x: -20.391207, y: 124.933426, z: -469.46393}
+    - {x: -18.699495, y: 125.26595, z: -464.6866}
+    - {x: -17.007784, y: 125.606064, z: -459.90924}
+    - {x: -15.316073, y: 125.95, z: -455.13193}
+    - {x: -15.316073, y: 125.95, z: -455.13193}
+    - {x: -11.2841625, y: 126.35651, z: -452.15936}
+    - {x: -7.2522516, y: 126.81947, z: -449.18683}
+    - {x: -3.2203407, y: 127.31469, z: -446.2142}
+    - {x: 0.81157064, y: 127.86021, z: -443.24167}
+    - {x: 4.8434806, y: 128.45, z: -440.26907}
+    - {x: 8.875392, y: 129.04834, z: -437.2965}
+    - {x: 8.875392, y: 129.04834, z: -437.2965}
+    - {x: 10.355639, y: 129.60008, z: -432.04147}
+    - {x: 11.835886, y: 130.15614, z: -426.7864}
+    - {x: 13.3161335, y: 130.71011, z: -421.53134}
+    - {x: 14.796381, y: 131.29916, z: -416.27628}
+    - {x: 16.276628, y: 131.88591, z: -411.02115}
+    - {x: 17.756874, y: 132.48553, z: -405.7661}
+    - {x: 19.237122, y: 133.08331, z: -400.51105}
+    - {x: 20.71737, y: 133.66043, z: -395.25598}
+    - {x: 20.71737, y: 133.66043, z: -395.25598}
+    - {x: 17.249361, y: 133.72836, z: -390.79712}
+    - {x: 13.781354, y: 133.79227, z: -386.33826}
+    - {x: 13.781354, y: 133.79227, z: -386.33826}
+    - {x: 16.165129, y: 134.36026, z: -381.35828}
+    - {x: 18.548904, y: 134.93663, z: -376.3783}
+    - {x: 20.93268, y: 135.51979, z: -371.3983}
+    - {x: 23.316452, y: 136.11426, z: -366.4182}
+    - {x: 25.700226, y: 136.79552, z: -361.43823}
+    - {x: 28.084003, y: 137.56033, z: -356.45825}
+    - {x: 30.467775, y: 138.3135, z: -351.4782}
+    - {x: 32.851547, y: 139.06981, z: -346.49817}
+    - {x: 35.235325, y: 139.81946, z: -341.51822}
+    - {x: 37.619095, y: 140.55545, z: -336.53815}
+    - {x: 40.002872, y: 141.27707, z: -331.55817}
+    - {x: 40.002872, y: 141.27707, z: -331.55817}
+    - {x: 36.600655, y: 141.28252, z: -326.79263}
+    - {x: 33.198437, y: 141.26285, z: -322.0271}
+    - {x: 29.796217, y: 141.25182, z: -317.26154}
+    - {x: 26.393997, y: 141.18468, z: -312.49597}
+    - {x: 22.99178, y: 141.10939, z: -307.73047}
+    - {x: 19.58956, y: 141.041, z: -302.96494}
+    - {x: 16.187342, y: 140.93651, z: -298.19934}
+    - {x: 12.785123, y: 140.83446, z: -293.43384}
+    - {x: 9.382905, y: 140.77567, z: -288.6683}
+    - {x: 9.382905, y: 140.77567, z: -288.6683}
+    - {x: 9.1799, y: 141.07658, z: -283.0063}
+    - {x: 8.976894, y: 141.37016, z: -277.34424}
+    - {x: 8.77389, y: 141.68542, z: -271.68222}
+    - {x: 8.570883, y: 141.97983, z: -266.0202}
+    - {x: 8.367879, y: 142.29376, z: -260.35815}
+    - {x: 8.164873, y: 142.67249, z: -254.69614}
+    - {x: 7.961868, y: 143.10445, z: -249.0341}
+    - {x: 7.758863, y: 143.55566, z: -243.3721}
+    - {x: 7.5558567, y: 144.02072, z: -237.71005}
+    - {x: 7.352852, y: 144.48758, z: -232.04802}
+    - {x: 7.149847, y: 144.9543, z: -226.38602}
+    - {x: 6.9468417, y: 145.42084, z: -220.72397}
+    - {x: 6.7438364, y: 145.88922, z: -215.06194}
+    - {x: 6.5408316, y: 146.35707, z: -209.39992}
+    - {x: 6.337826, y: 146.83586, z: -203.73788}
+    - {x: 6.337826, y: 146.83586, z: -203.73788}
+    - {x: 9.805832, y: 147.54701, z: -199.49136}
+    - {x: 13.273841, y: 148.33784, z: -195.24484}
+    - {x: 16.741848, y: 149.16528, z: -190.99832}
+    - {x: 20.209856, y: 150.01123, z: -186.7518}
+    - {x: 23.677862, y: 150.86462, z: -182.50528}
+    - {x: 27.14587, y: 151.74521, z: -178.25876}
+    - {x: 27.14587, y: 151.74521, z: -178.25876}
+    - {x: 25.094671, y: 152.12787, z: -173.0037}
+    - {x: 23.043468, y: 152.59317, z: -167.74863}
+    - {x: 20.992271, y: 153.0945, z: -162.49353}
+    - {x: 18.941072, y: 153.6276, z: -157.23848}
+    - {x: 16.889872, y: 154.15979, z: -151.98341}
+    - {x: 14.838674, y: 154.75783, z: -146.72833}
+    - {x: 12.787475, y: 155.3542, z: -141.47325}
+    - {x: 10.736273, y: 155.99503, z: -136.2182}
+    - {x: 10.736273, y: 155.99503, z: -136.2182}
+    - {x: 5.914897, y: 156.05797, z: -133.00298}
+    - {x: 1.0935205, y: 156.12093, z: -129.78775}
+    - {x: -3.7278547, y: 156.26552, z: -126.57253}
+    - {x: -8.549232, y: 156.43802, z: -123.35731}
+    - {x: -13.370607, y: 156.65063, z: -120.142075}
+    - {x: -18.191984, y: 156.94638, z: -116.926865}
+    - {x: -23.01336, y: 157.31163, z: -113.71164}
+    - {x: -27.83474, y: 157.67334, z: -110.496414}
+    - {x: -32.656113, y: 158.03471, z: -107.2812}
+    - {x: -37.47749, y: 158.37117, z: -104.06597}
+    - {x: -42.298862, y: 158.68083, z: -100.850746}
+    - {x: -47.12024, y: 158.99048, z: -97.63552}
+    - {x: -51.94162, y: 159.30014, z: -94.4203}
+    - {x: -56.762993, y: 159.70363, z: -91.20508}
+    - {x: -56.762993, y: 159.70363, z: -91.20508}
+    - {x: -62.23011, y: 159.8844, z: -88.92645}
+    - {x: -67.69722, y: 160.08315, z: -86.647835}
+    - {x: -73.16434, y: 160.27768, z: -84.36922}
+    - {x: -78.631454, y: 160.46597, z: -82.09059}
+    - {x: -84.098564, y: 160.65265, z: -79.81197}
+    - {x: -89.565674, y: 160.82872, z: -77.533356}
+    - {x: -95.03279, y: 161.01039, z: -75.25473}
+    - {x: -100.4999, y: 161.21152, z: -72.97611}
+    - {x: -105.96702, y: 161.41339, z: -70.69749}
+    - {x: -111.434135, y: 161.71976, z: -68.41887}
+    - {x: -116.90125, y: 162.03708, z: -66.14024}
+    - {x: -122.36836, y: 162.4107, z: -63.861626}
+    - {x: -127.835464, y: 162.7848, z: -61.583004}
+    - {x: -133.3026, y: 163.14043, z: -59.304382}
+    - {x: -138.76971, y: 163.51425, z: -57.025757}
+    - {x: -144.23682, y: 163.81366, z: -54.747143}
+    - {x: -149.70393, y: 164.07455, z: -52.46852}
+    - {x: -155.17105, y: 164.33116, z: -50.189896}
+    - {x: -160.63817, y: 164.58339, z: -47.911278}
+    - {x: -166.10529, y: 164.843, z: -45.632656}
+    - {x: -171.57239, y: 165.11952, z: -43.354034}
+    - {x: -177.03952, y: 165.38332, z: -41.075417}
+    - {x: -182.50662, y: 165.60445, z: -38.796795}
+    - {x: -187.97372, y: 165.84073, z: -36.518177}
+    - {x: -193.44086, y: 166.05954, z: -34.23955}
+    - {x: -198.90796, y: 166.29077, z: -31.960934}
+    - {x: -204.37506, y: 166.44907, z: -29.682308}
+    - {x: -209.8422, y: 166.64578, z: -27.40369}
+    - {x: -215.3093, y: 166.77736, z: -25.12507}
+    - {x: -220.77643, y: 166.88208, z: -22.846447}
+    - {x: -226.24353, y: 166.90923, z: -20.567825}
+    - {x: -231.71063, y: 166.9444, z: -18.28921}
+    - {x: -237.17776, y: 166.9471, z: -16.010584}
+    - {x: -242.64487, y: 166.91898, z: -13.731966}
+    - {x: -248.112, y: 166.90211, z: -11.453341}
+    - {x: -253.57909, y: 166.84149, z: -9.174723}
+    - {x: -259.0462, y: 166.76268, z: -6.8961034}
+    - {x: -264.51334, y: 166.62149, z: -4.617479}
+    - {x: -269.98044, y: 166.52971, z: -2.3388605}
+    - {x: -275.44754, y: 166.4717, z: -0.0602355}
+    - {x: -280.91467, y: 166.38142, z: 2.2183826}
+    - {x: -280.91467, y: 166.38142, z: 2.2183826}
+    - {x: -286.7088, y: 165.96071, z: 2.9615238}
+    - {x: -292.5029, y: 165.57306, z: 3.7046647}
+    - {x: -298.297, y: 165.26231, z: 4.447806}
+    - {x: -304.09113, y: 164.99557, z: 5.190947}
+    - {x: -304.09113, y: 164.99557, z: 5.190947}
+    - {x: -305.69824, y: 164.2112, z: 0.4489984}
+    - {x: -307.3054, y: 163.43645, z: -4.29295}
+    - {x: -308.9125, y: 162.67027, z: -9.034899}
+    - {x: -310.51965, y: 161.9274, z: -13.776848}
+    - {x: -312.12677, y: 161.1776, z: -18.518795}
+    - {x: -313.7339, y: 160.4468, z: -23.260744}
+    - {x: -313.7339, y: 160.4468, z: -23.260744}
+    - {x: -318.80902, y: 160.61142, z: -20.28818}
+    - {x: -323.88412, y: 160.78648, z: -17.315613}
+    - {x: -323.88412, y: 160.78648, z: -17.315613}
+    - {x: -326.39355, y: 160.01834, z: -22.41144}
+    - {x: -328.9029, y: 159.25323, z: -27.507267}
+    - {x: -331.41226, y: 158.50096, z: -32.60309}
+    - {x: -333.92163, y: 157.79182, z: -37.698914}
+    - {x: -336.43097, y: 157.1038, z: -42.79474}
+    - {x: -338.94037, y: 156.43715, z: -47.890564}
+    - {x: -338.94037, y: 156.43715, z: -47.890564}
+    - {x: -342.1546, y: 156.23288, z: -49.164516}
+    - {x: -345.36887, y: 156.02316, z: -50.438477}
+    - {x: -345.36887, y: 156.02316, z: -50.438477}
+    - {x: -347.85004, y: 155.52658, z: -54.54344}
+    - {x: -350.33124, y: 155.05293, z: -58.64842}
+    - {x: -352.8124, y: 154.56874, z: -62.753384}
+  - label: Theatre of Messene
+    source: https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3
+    evidence: plan_estimate
+    points:
+    - {x: -220.35144, y: 142.20258, z: -144.71124}
+    - {x: -220.35144, y: 142.7608, z: -140.88937}
+    - {x: -220.35144, y: 142.7608, z: -140.88937}
+    - {x: -220.68977, y: 143.25021, z: -137.49216}
+    - {x: -220.68977, y: 143.25021, z: -137.49216}
+    - {x: -221.36646, y: 143.73389, z: -134.09494}
+    - {x: -221.36646, y: 143.73389, z: -134.09494}
+    - {x: -222.04315, y: 144.21756, z: -130.69772}
+    - {x: -222.04315, y: 144.21756, z: -130.69772}
+    - {x: -223.05817, y: 144.7035, z: -127.30051}
+    - {x: -223.05817, y: 144.7035, z: -127.30051}
+    - {x: -224.41154, y: 145.12862, z: -124.32794}
+    - {x: -224.41154, y: 145.12862, z: -124.32794}
+    - {x: -225.7649, y: 145.61739, z: -120.930725}
+    - {x: -225.7649, y: 145.61739, z: -120.930725}
+    - {x: -227.45663, y: 146.03741, z: -117.95816}
+    - {x: -227.45663, y: 146.03741, z: -117.95816}
+    - {x: -229.3175, y: 146.50278, z: -114.985596}
+    - {x: -229.3175, y: 146.50278, z: -114.985596}
+    - {x: -231.34756, y: 146.98236, z: -112.01303}
+    - {x: -231.34756, y: 146.98236, z: -112.01303}
+    - {x: -233.54678, y: 147.38652, z: -109.46512}
+    - {x: -233.54678, y: 147.38652, z: -109.46512}
+    - {x: -235.91518, y: 147.79622, z: -106.917206}
+    - {x: -235.91518, y: 147.79622, z: -106.917206}
+    - {x: -238.45274, y: 148.20927, z: -104.36929}
+    - {x: -238.45274, y: 148.20927, z: -104.36929}
+    - {x: -241.15948, y: 148.54843, z: -102.24603}
+    - {x: -241.15948, y: 148.54843, z: -102.24603}
+    - {x: -244.03539, y: 148.88591, z: -100.12277}
+    - {x: -244.03539, y: 148.88591, z: -100.12277}
+    - {x: -247.08047, y: 149.15471, z: -98.424164}
+    - {x: -247.08047, y: 149.15471, z: -98.424164}
+    - {x: -250.12555, y: 149.43625, z: -96.725555}
+    - {x: -250.12555, y: 149.43625, z: -96.725555}
+    - {x: -253.3398, y: 149.64406, z: -95.45159}
+    - {x: -253.3398, y: 149.64406, z: -95.45159}
+    - {x: -256.55405, y: 149.85185, z: -94.17764}
+    - {x: -256.55405, y: 149.85185, z: -94.17764}
+    - {x: -259.93747, y: 150.05965, z: -92.90369}
+    - {x: -259.93747, y: 150.05965, z: -92.90369}
+    - {x: -263.3209, y: 150.19495, z: -92.05438}
+    - {x: -263.3209, y: 150.19495, z: -92.05438}
+    - {x: -266.7043, y: 150.25734, z: -91.62973}
+    - {x: -266.7043, y: 150.25734, z: -91.62973}
+    - {x: -270.2569, y: 150.31833, z: -91.20508}
+    - {x: -270.2569, y: 150.31833, z: -91.20508}
+    - {x: -273.64032, y: 150.31331, z: -91.20508}
+    - {x: -273.64032, y: 150.31331, z: -91.20508}
+    - {x: -277.19293, y: 150.31967, z: -91.20508}
+    - {x: -277.19293, y: 150.31967, z: -91.20508}
+    - {x: -280.74554, y: 150.25569, z: -91.62974}
+    - {x: -280.74554, y: 150.25569, z: -91.62974}
+    - {x: -284.12894, y: 150.18109, z: -92.05438}
+    - {x: -284.12894, y: 150.18109, z: -92.05438}
+    - {x: -287.51233, y: 150.05167, z: -92.90369}
+    - {x: -287.51233, y: 150.05167, z: -92.90369}
+    - {x: -290.89578, y: 149.85661, z: -94.17765}
+    - {x: -290.89578, y: 149.85661, z: -94.17765}
+    - {x: -294.11002, y: 149.70988, z: -95.4516}
+    - {x: -294.11002, y: 149.70988, z: -95.4516}
+    - {x: -297.32428, y: 149.59729, z: -96.725555}
+    - {x: -297.32428, y: 149.59729, z: -96.725555}
+    - {x: -300.36935, y: 149.42328, z: -98.424164}
+    - {x: -300.36935, y: 149.42328, z: -98.424164}
+    - {x: -303.41443, y: 149.27562, z: -100.12277}
+    - {x: -303.41443, y: 149.27562, z: -100.12277}
+    - {x: -306.29034, y: 149.06068, z: -102.24603}
+    - {x: -306.29034, y: 149.06068, z: -102.24603}
+    - {x: -308.9971, y: 148.85353, z: -104.36929}
+    - {x: -308.9971, y: 148.85353, z: -104.36929}
+    - {x: -311.53467, y: 148.587, z: -106.917206}
+    - {x: -311.53467, y: 148.587, z: -106.917206}
+    - {x: -313.90305, y: 148.3176, z: -109.46512}
+    - {x: -313.90305, y: 148.3176, z: -109.46512}
+    - {x: -316.10226, y: 148.05948, z: -112.01303}
+    - {x: -316.10226, y: 148.05948, z: -112.01303}
+    - {x: -318.13232, y: 147.72285, z: -114.985596}
+    - {x: -318.13232, y: 147.72285, z: -114.985596}
+    - {x: -319.9932, y: 147.4145, z: -117.95816}
+    - {x: -319.9932, y: 147.4145, z: -117.95816}
+    - {x: -321.6849, y: 147.09009, z: -120.930725}
+    - {x: -321.6849, y: 147.09009, z: -120.930725}
+    - {x: -323.03833, y: 146.71852, z: -124.32794}
+    - {x: -323.03833, y: 146.71852, z: -124.32794}
+    - {x: -324.22247, y: 146.4144, z: -127.30051}
+    - {x: -324.22247, y: 146.4144, z: -127.30051}
+    - {x: -325.23752, y: 146.03778, z: -130.69772}
+    - {x: -325.23752, y: 146.03778, z: -130.69772}
+    - {x: -326.08337, y: 145.66844, z: -134.09494}
+    - {x: -326.08337, y: 145.66844, z: -134.09494}
+    - {x: -326.59088, y: 145.29163, z: -137.49216}
+    - {x: -326.59088, y: 145.29163, z: -137.49216}
+    - {x: -327.0984, y: 144.91144, z: -140.88937}
+    - {x: -327.0984, y: 144.91144, z: -140.88937}
+    - {x: -327.0984, y: 144.42905, z: -144.71124}
+    - {x: -327.0984, y: 144.42905, z: -144.71124}
+    - {x: -321.168, y: 144.1099, z: -144.71124}
+    - {x: -315.2376, y: 143.8117, z: -144.71124}
+    - {x: -309.30722, y: 143.5278, z: -144.71124}
+    - {x: -303.37683, y: 143.2509, z: -144.71124}
+    - {x: -297.44647, y: 142.97975, z: -144.71124}
+    - {x: -291.51608, y: 142.73404, z: -144.71124}
+    - {x: -285.5857, y: 142.54948, z: -144.71124}
+    - {x: -279.6553, y: 142.36577, z: -144.71124}
+    - {x: -273.7249, y: 142.18134, z: -144.71124}
+    - {x: -267.79453, y: 142.04716, z: -144.71124}
+    - {x: -261.86414, y: 142.02974, z: -144.71124}
+    - {x: -255.93376, y: 142.01797, z: -144.71124}
+    - {x: -250.00337, y: 142.01796, z: -144.71124}
+    - {x: -244.07298, y: 142.02637, z: -144.71124}
+    - {x: -238.14258, y: 142.05981, z: -144.71124}
+    - {x: -232.21222, y: 142.09714, z: -144.71124}
+    - {x: -226.28183, y: 142.14636, z: -144.71124}
+    - {x: -220.35144, y: 142.20258, z: -144.71124}
+  - label: Theatre of Messene
+    source: https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3
+    evidence: plan_estimate
+    points:
+    - {x: -261.96753, y: 142.03004, z: -144.71124}
+    - {x: -262.1367, y: 142.32327, z: -142.58798}
+    - {x: -262.1367, y: 142.32327, z: -142.58798}
+    - {x: -262.6442, y: 142.6178, z: -140.46472}
+    - {x: -262.6442, y: 142.6178, z: -140.46472}
+    - {x: -263.49005, y: 142.85751, z: -138.76611}
+    - {x: -263.49005, y: 142.85751, z: -138.76611}
+    - {x: -264.67426, y: 143.09824, z: -137.0675}
+    - {x: -264.67426, y: 143.09824, z: -137.0675}
+    - {x: -266.1968, y: 143.33994, z: -135.3689}
+    - {x: -266.1968, y: 143.33994, z: -135.3689}
+    - {x: -267.88852, y: 143.46347, z: -134.51959}
+    - {x: -267.88852, y: 143.46347, z: -134.51959}
+    - {x: -269.7494, y: 143.5936, z: -133.67029}
+    - {x: -269.7494, y: 143.5936, z: -133.67029}
+    - {x: -271.6103, y: 143.76947, z: -132.82098}
+    - {x: -271.6103, y: 143.76947, z: -132.82098}
+    - {x: -273.64032, y: 143.83191, z: -132.82098}
+    - {x: -273.64032, y: 143.83191, z: -132.82098}
+    - {x: -275.83954, y: 143.89955, z: -132.82098}
+    - {x: -275.83954, y: 143.89955, z: -132.82098}
+    - {x: -277.70044, y: 143.83815, z: -133.67029}
+    - {x: -277.70044, y: 143.83815, z: -133.67029}
+    - {x: -279.5613, y: 143.77675, z: -134.51959}
+    - {x: -279.5613, y: 143.77675, z: -134.51959}
+    - {x: -281.25302, y: 143.71014, z: -135.3689}
+    - {x: -281.25302, y: 143.71014, z: -135.3689}
+    - {x: -282.77557, y: 143.51971, z: -137.0675}
+    - {x: -282.77557, y: 143.51971, z: -137.0675}
+    - {x: -283.95978, y: 143.31886, z: -138.76611}
+    - {x: -283.95978, y: 143.31886, z: -138.76611}
+    - {x: -284.80563, y: 143.10762, z: -140.46472}
+    - {x: -284.80563, y: 143.10762, z: -140.46472}
+    - {x: -285.31314, y: 142.83194, z: -142.58798}
+    - {x: -285.31314, y: 142.83194, z: -142.58798}
+    - {x: -285.4823, y: 142.5463, z: -144.71124}
+    - {x: -285.4823, y: 142.5463, z: -144.71124}
+    - {x: -285.3131, y: 142.25024, z: -146.8345}
+    - {x: -285.3131, y: 142.25024, z: -146.8345}
+    - {x: -284.80563, y: 142.00195, z: -148.53311}
+    - {x: -284.80563, y: 142.00195, z: -148.53311}
+    - {x: -283.95978, y: 141.68593, z: -150.65637}
+    - {x: -283.95978, y: 141.68593, z: -150.65637}
+    - {x: -282.77557, y: 141.41727, z: -152.35498}
+    - {x: -282.77557, y: 141.41727, z: -152.35498}
+    - {x: -281.25302, y: 141.19824, z: -153.62894}
+    - {x: -281.25302, y: 141.19824, z: -153.62894}
+    - {x: -279.5613, y: 140.97105, z: -154.9029}
+    - {x: -279.5613, y: 140.97105, z: -154.9029}
+    - {x: -277.70044, y: 140.7955, z: -155.7522}
+    - {x: -277.70044, y: 140.7955, z: -155.7522}
+    - {x: -275.83954, y: 140.67905, z: -156.17685}
+    - {x: -275.83954, y: 140.67905, z: -156.17685}
+    - {x: -273.64032, y: 140.6096, z: -156.17685}
+    - {x: -273.64032, y: 140.6096, z: -156.17685}
+    - {x: -271.6103, y: 140.54553, z: -156.17685}
+    - {x: -271.6103, y: 140.54553, z: -156.17685}
+    - {x: -269.7494, y: 140.54445, z: -155.7522}
+    - {x: -269.7494, y: 140.54445, z: -155.7522}
+    - {x: -267.88852, y: 140.6478, z: -154.9029}
+    - {x: -267.88852, y: 140.6478, z: -154.9029}
+    - {x: -266.1968, y: 140.81587, z: -153.62894}
+    - {x: -266.1968, y: 140.81587, z: -153.62894}
+    - {x: -264.67426, y: 140.98459, z: -152.35498}
+    - {x: -264.67426, y: 140.98459, z: -152.35498}
+    - {x: -263.49005, y: 141.2151, z: -150.65637}
+    - {x: -263.49005, y: 141.2151, z: -150.65637}
+    - {x: -262.6442, y: 141.50516, z: -148.53311}
+    - {x: -262.6442, y: 141.50516, z: -148.53311}
+    - {x: -262.1367, y: 141.7378, z: -146.8345}
+    - {x: -262.1367, y: 141.7378, z: -146.8345}
+    - {x: -261.96753, y: 142.03004, z: -144.71124}
+  - label: Agora of Messene
+    source: https://www.odap.gr/wp-content/uploads/demo_products/131_ARXAIA_MESSHNH_ENG.pdf#page=3
+    evidence: plan_estimate
+    points:
+    - {x: -188.88562, y: 145.88626, z: -126.02655}
+    - {x: -183.2102, y: 145.79216, z: -127.86214}
+    - {x: -177.53479, y: 145.69847, z: -129.69774}
+    - {x: -171.85938, y: 145.6058, z: -131.53333}
+    - {x: -166.18394, y: 145.5124, z: -133.36893}
+    - {x: -160.50853, y: 145.4158, z: -135.20451}
+    - {x: -154.83313, y: 145.30641, z: -137.0401}
+    - {x: -149.1577, y: 145.20142, z: -138.8757}
+    - {x: -143.48227, y: 145.12236, z: -140.71129}
+    - {x: -137.80687, y: 145.0914, z: -142.54689}
+    - {x: -132.13145, y: 145.08691, z: -144.38248}
+    - {x: -126.45603, y: 145.07962, z: -146.21808}
+    - {x: -120.78061, y: 145.07094, z: -148.05365}
+    - {x: -115.105194, y: 145.07425, z: -149.88925}
+    - {x: -109.42978, y: 145.08008, z: -151.72485}
+    - {x: -103.754364, y: 145.09178, z: -153.56044}
+    - {x: -98.07894, y: 145.1152, z: -155.39604}
+    - {x: -92.40352, y: 145.14168, z: -157.23163}
+    - {x: -86.72812, y: 145.17838, z: -159.06723}
+    - {x: -81.05269, y: 145.22815, z: -160.90282}
+    - {x: -75.37727, y: 145.31577, z: -162.7384}
+    - {x: -69.70185, y: 145.40805, z: -164.57402}
+    - {x: -64.026436, y: 145.51598, z: -166.40959}
+    - {x: -58.351017, y: 145.62512, z: -168.2452}
+    - {x: -52.675606, y: 145.76187, z: -170.08078}
+    - {x: -47.000183, y: 145.90059, z: -171.91638}
+    - {x: -41.32477, y: 146.03644, z: -173.75195}
+    - {x: -35.649345, y: 146.17221, z: -175.58755}
+    - {x: -29.973938, y: 146.34547, z: -177.42316}
+    - {x: -24.298515, y: 146.52391, z: -179.25874}
+    - {x: -18.6231, y: 146.7398, z: -181.09433}
+    - {x: -12.947678, y: 146.93472, z: -182.92992}
+    - {x: -12.947678, y: 146.93472, z: -182.92992}
+    - {x: -14.959606, y: 146.28378, z: -188.42007}
+    - {x: -16.971535, y: 145.64297, z: -193.91022}
+    - {x: -18.983461, y: 144.94247, z: -199.40036}
+    - {x: -20.99539, y: 144.29895, z: -204.89052}
+    - {x: -23.007315, y: 143.6561, z: -210.38065}
+    - {x: -25.019245, y: 143.02249, z: -215.87082}
+    - {x: -27.03117, y: 142.39313, z: -221.36093}
+    - {x: -29.043102, y: 141.77467, z: -226.8511}
+    - {x: -31.055027, y: 141.17636, z: -232.34125}
+    - {x: -33.066956, y: 140.5869, z: -237.83139}
+    - {x: -35.078884, y: 140.02649, z: -243.32153}
+    - {x: -37.090813, y: 139.47565, z: -248.81168}
+    - {x: -39.102737, y: 138.94252, z: -254.3018}
+    - {x: -41.11467, y: 138.4881, z: -259.79196}
+    - {x: -43.126595, y: 138.09653, z: -265.2821}
+    - {x: -45.138523, y: 137.71758, z: -270.77225}
+    - {x: -47.15045, y: 137.35098, z: -276.2624}
+    - {x: -49.162376, y: 136.9887, z: -281.75253}
+    - {x: -51.174305, y: 136.61667, z: -287.24268}
+    - {x: -53.186234, y: 136.28372, z: -292.73285}
+    - {x: -55.198162, y: 135.9373, z: -298.22296}
+    - {x: -57.21009, y: 135.62671, z: -303.71313}
+    - {x: -59.222015, y: 135.22209, z: -309.20328}
+    - {x: -61.233948, y: 134.75342, z: -314.69345}
+    - {x: -63.245872, y: 134.24011, z: -320.18356}
+    - {x: -65.2578, y: 133.71545, z: -325.6737}
+    - {x: -67.26974, y: 133.18385, z: -331.16385}
+    - {x: -69.281654, y: 132.65268, z: -336.654}
+    - {x: -69.281654, y: 132.65268, z: -336.654}
+    - {x: -74.785355, y: 132.36778, z: -334.6015}
+    - {x: -80.289055, y: 132.08195, z: -332.549}
+    - {x: -85.792755, y: 131.80687, z: -330.49652}
+    - {x: -91.29645, y: 131.53586, z: -328.44403}
+    - {x: -96.800156, y: 131.25482, z: -326.39157}
+    - {x: -102.30385, y: 130.9773, z: -324.33905}
+    - {x: -107.807556, y: 130.70773, z: -322.28662}
+    - {x: -113.31125, y: 130.44893, z: -320.2341}
+    - {x: -118.81494, y: 130.21283, z: -318.1816}
+    - {x: -124.31865, y: 129.9974, z: -316.12915}
+    - {x: -129.82236, y: 129.77531, z: -314.07666}
+    - {x: -135.32605, y: 129.56723, z: -312.02417}
+    - {x: -140.82974, y: 129.3677, z: -309.97168}
+    - {x: -146.33347, y: 129.26184, z: -307.9192}
+    - {x: -151.83714, y: 129.15819, z: -305.8667}
+    - {x: -157.34085, y: 129.04611, z: -303.81424}
+    - {x: -162.84454, y: 128.93088, z: -301.76175}
+    - {x: -168.34825, y: 128.89151, z: -299.70926}
+    - {x: -173.85194, y: 128.87839, z: -297.65677}
+    - {x: -179.35565, y: 128.86249, z: -295.60428}
+    - {x: -184.85934, y: 128.84442, z: -293.55182}
+    - {x: -190.36304, y: 128.84558, z: -291.49933}
+    - {x: -195.86676, y: 128.86414, z: -289.44684}
+    - {x: -201.37045, y: 128.89081, z: -287.39435}
+    - {x: -206.87415, y: 128.93011, z: -285.34186}
+    - {x: -212.37784, y: 128.96317, z: -283.28937}
+    - {x: -217.88153, y: 128.99477, z: -281.2369}
+    - {x: -223.38524, y: 129.04955, z: -279.18442}
+    - {x: -228.88895, y: 129.10016, z: -277.13196}
+    - {x: -234.39264, y: 129.1486, z: -275.07944}
+    - {x: -234.39264, y: 129.1486, z: -275.07944}
+    - {x: -232.64236, y: 129.47513, z: -269.34662}
+    - {x: -230.89212, y: 129.80167, z: -263.61383}
+    - {x: -229.14183, y: 130.11966, z: -257.881}
+    - {x: -227.39154, y: 130.49368, z: -252.14822}
+    - {x: -225.6413, y: 130.88338, z: -246.41544}
+    - {x: -223.89102, y: 131.28656, z: -240.68262}
+    - {x: -222.14075, y: 131.69806, z: -234.94981}
+    - {x: -220.39046, y: 132.17554, z: -229.217}
+    - {x: -218.64021, y: 132.66664, z: -223.4842}
+    - {x: -216.88992, y: 133.22507, z: -217.7514}
+    - {x: -215.13965, y: 133.80373, z: -212.0186}
+    - {x: -213.3894, y: 134.39671, z: -206.2858}
+    - {x: -211.63913, y: 134.99504, z: -200.553}
+    - {x: -209.88885, y: 135.66534, z: -194.82018}
+    - {x: -208.13861, y: 136.35287, z: -189.08739}
+    - {x: -206.38832, y: 137.03333, z: -183.35457}
+    - {x: -204.63805, y: 137.7043, z: -177.62178}
+    - {x: -202.88777, y: 138.47165, z: -171.88898}
+    - {x: -201.13751, y: 139.30495, z: -166.15617}
+    - {x: -199.38725, y: 140.1597, z: -160.42337}
+    - {x: -197.63698, y: 141.0401, z: -154.69057}
+    - {x: -195.8867, y: 141.95122, z: -148.95776}
+    - {x: -194.13643, y: 142.88698, z: -143.22496}
+    - {x: -192.38615, y: 143.8524, z: -137.49216}
+    - {x: -190.6359, y: 144.86528, z: -131.75935}
+    - {x: -188.88562, y: 145.88626, z: -126.02655}
+  streetCenter: {x: -63.456367, y: 128.96735, z: -381.20105}
+  streetDirection: {x: -0.31976816, y: 0, z: -0.9474958}
+  streetWidth: 3.2
+  streetLength: 75.38667
+--- !u!4 &1481613343
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481613338}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1259985232}
+  - {fileID: 1632765111}
+  - {fileID: 549943119}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1552341634
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1552341635}
+  m_Layer: 0
+  m_Name: Asklepieion of Messene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1552341635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552341634}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -125.61562, y: 125.71359, z: -382.51642}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1577777972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1577777973}
+  m_Layer: 0
+  m_Name: Messene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1577777973
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577777972}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -138.47263, y: 124.86415, z: -390.5848}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1590047135
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1590047136}
+  - component: {fileID: 1590047139}
+  - component: {fileID: 1590047138}
+  - component: {fileID: 1590047137}
+  m_Layer: 0
+  m_Name: MesseneContextEast
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1590047136
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590047135}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1259985232}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &1590047137
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590047135}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: a97fb66331d754c45b7b03145f4786c3, type: 2}
+--- !u!23 &1590047138
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590047135}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 6561dce0f688e2e439b88984a7f00c61, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1590047139
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590047135}
+  m_Mesh: {fileID: 4300000, guid: a97fb66331d754c45b7b03145f4786c3, type: 2}
+--- !u!1 &1632765110
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1632765111}
+  m_Layer: 0
+  m_Name: Archaeological references - not reconstructed buildings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1632765111
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632765110}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1258284634}
+  - {fileID: 1134917187}
+  - {fileID: 866255086}
+  - {fileID: 1552341635}
+  - {fileID: 1577777973}
+  - {fileID: 466446173}
+  - {fileID: 718844518}
+  - {fileID: 1668033604}
+  - {fileID: 317386013}
+  - {fileID: 931189895}
+  - {fileID: 1862590261}
+  m_Father: {fileID: 1481613343}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1668033603
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1668033604}
+  m_Layer: 0
+  m_Name: North Stoa of Messene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1668033604
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668033603}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -104.1309, y: 142.78876, z: -167.64246}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1807667103
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1807667104}
+  - component: {fileID: 1807667107}
+  - component: {fileID: 1807667106}
+  - component: {fileID: 1807667105}
+  m_Layer: 0
+  m_Name: MesseneContextSouth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1807667104
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807667103}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1259985232}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &1807667105
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807667103}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: cd0f2197af39e5c4ea56e07d76b338be, type: 2}
+--- !u!23 &1807667106
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807667103}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 6561dce0f688e2e439b88984a7f00c61, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1807667107
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807667103}
+  m_Mesh: {fileID: 4300000, guid: cd0f2197af39e5c4ea56e07d76b338be, type: 2}
+--- !u!1 &1862590260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1862590261}
+  m_Layer: 0
+  m_Name: Sanctuary of Isis and Sarapis
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1862590261
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1862590260}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -300.53854, y: 136.89049, z: -190.14902}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1632765111}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1481613343}
+  - {fileID: 470325898}
