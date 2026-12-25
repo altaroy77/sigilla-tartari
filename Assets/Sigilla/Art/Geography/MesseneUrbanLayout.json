@@ -1,0 +1,323 @@
+{
+  "originLongitude": 21.922,
+  "originLatitude": 37.179,
+  "metresPerLongitudeDegree": 88694.37271279164,
+  "metresPerLatitudeDegree": 111320,
+  "source": "https://tidsskrift.dk/pdia/en/article/download/24133/21171/55838#page=4",
+  "sourceInterpretation": "Approximate town-scale layout georeferenced from published archaeological figure. Not surveyed exact wall or house alignment. Core civic sites separately use closer source data. Ancient grid block sizes vary; domestic buildings are reconstructed using Greek courtyard houses as typological references.",
+  "scaleMetersPerPixel": 3.7120922140988846,
+  "stadiumControlResidualMeters": 77.40502336938398,
+  "fortificationApproxLengthMeters": 7818.2453340675165,
+  "urbanGridApproxAreaSquareMeters": 961170.8797434998,
+  "wall": [
+    {
+      "x": -770.733,
+      "z": 857.702
+    },
+    {
+      "x": -897.006,
+      "z": 757.554
+    },
+    {
+      "x": -1386.988,
+      "z": 780.129
+    },
+    {
+      "x": -1453.861,
+      "z": 691.08
+    },
+    {
+      "x": -1416.807,
+      "z": 583.406
+    },
+    {
+      "x": -1368.616,
+      "z": 475.726
+    },
+    {
+      "x": -1338.995,
+      "z": 353.208
+    },
+    {
+      "x": -1324.256,
+      "z": 175.019
+    },
+    {
+      "x": -1220.448,
+      "z": -36.635
+    },
+    {
+      "x": -1112.857,
+      "z": -133.215
+    },
+    {
+      "x": -1012.756,
+      "z": -337.442
+    },
+    {
+      "x": -905.17,
+      "z": -441.447
+    },
+    {
+      "x": -804.994,
+      "z": -523.175
+    },
+    {
+      "x": -812.569,
+      "z": -768.168
+    },
+    {
+      "x": -760.623,
+      "z": -805.321
+    },
+    {
+      "x": -697.643,
+      "z": -1009.525
+    },
+    {
+      "x": -575.181,
+      "z": -1068.994
+    },
+    {
+      "x": -456.332,
+      "z": -968.841
+    },
+    {
+      "x": -352.311,
+      "z": -835.27
+    },
+    {
+      "x": -211.222,
+      "z": -787.1
+    },
+    {
+      "x": -14.485,
+      "z": -794.645
+    },
+    {
+      "x": 82.013,
+      "z": -820.689
+    },
+    {
+      "x": 185.997,
+      "z": -746.512
+    },
+    {
+      "x": 267.689,
+      "z": -705.729
+    },
+    {
+      "x": 479.269,
+      "z": -720.708
+    },
+    {
+      "x": 646.384,
+      "z": -605.736
+    },
+    {
+      "x": 746.734,
+      "z": -405.345
+    },
+    {
+      "x": 913.847,
+      "z": -294.085
+    },
+    {
+      "x": 1077.215,
+      "z": -234.793
+    },
+    {
+      "x": 1270.288,
+      "z": -164.382
+    },
+    {
+      "x": 1296.334,
+      "z": -64.171
+    },
+    {
+      "x": 1236.986,
+      "z": 10.107
+    },
+    {
+      "x": 1162.799,
+      "z": 99.243
+    },
+    {
+      "x": 1147.979,
+      "z": 143.797
+    },
+    {
+      "x": 1014.469,
+      "z": 348.045
+    },
+    {
+      "x": 877.2,
+      "z": 474.34
+    },
+    {
+      "x": 743.631,
+      "z": 582.074
+    },
+    {
+      "x": 680.507,
+      "z": 552.416
+    },
+    {
+      "x": 450.421,
+      "z": 656.496
+    },
+    {
+      "x": 327.938,
+      "z": 682.556
+    },
+    {
+      "x": 175.763,
+      "z": 716.059
+    },
+    {
+      "x": 60.72,
+      "z": 768.099
+    },
+    {
+      "x": 16.253,
+      "z": 894.338
+    },
+    {
+      "x": -43.085,
+      "z": 983.465
+    },
+    {
+      "x": -87.594,
+      "z": 1042.886
+    },
+    {
+      "x": -191.512,
+      "z": 1076.359
+    },
+    {
+      "x": -365.973,
+      "z": 1087.603
+    },
+    {
+      "x": -521.918,
+      "z": 1028.305
+    },
+    {
+      "x": -629.614,
+      "z": 954.13
+    },
+    {
+      "x": -733.585,
+      "z": 902.225
+    },
+    {
+      "x": -770.733,
+      "z": 857.702
+    }
+  ],
+  "urban": [
+    {
+      "x": -659.613,
+      "z": 464.152
+    },
+    {
+      "x": -429.516,
+      "z": 378.632
+    },
+    {
+      "x": -485.287,
+      "z": 233.895
+    },
+    {
+      "x": -377.668,
+      "z": 181.859
+    },
+    {
+      "x": -422.284,
+      "z": 66.812
+    },
+    {
+      "x": -147.649,
+      "z": -29.872
+    },
+    {
+      "x": 743.056,
+      "z": -349.661
+    },
+    {
+      "x": 646.388,
+      "z": -598.312
+    },
+    {
+      "x": 516.422,
+      "z": -668.762
+    },
+    {
+      "x": 63.457,
+      "z": -813.254
+    },
+    {
+      "x": -114.689,
+      "z": -757.463
+    },
+    {
+      "x": -226.01,
+      "z": -690.576
+    },
+    {
+      "x": -381.879,
+      "z": -627.375
+    },
+    {
+      "x": -778.947,
+      "z": -422.965
+    },
+    {
+      "x": -730.592,
+      "z": -263.374
+    },
+    {
+      "x": -849.328,
+      "z": -181.635
+    },
+    {
+      "x": -752.635,
+      "z": 107.849
+    },
+    {
+      "x": -659.613,
+      "z": 464.152
+    }
+  ],
+  "gates": [
+    {
+      "label": "Arcadian Gate",
+      "point": {
+        "x": -770.733,
+        "z": 857.702
+      },
+      "evidence": "Pleiades precise control"
+    },
+    {
+      "label": "Laconian Gate",
+      "point": {
+        "x": 1296.272,
+        "z": -164.398
+      },
+      "evidence": "fortification-plan estimate"
+    },
+    {
+      "label": "South Gate",
+      "point": {
+        "x": 185.997,
+        "z": -746.512
+      },
+      "evidence": "fortification-plan estimate"
+    }
+  ],
+  "gridAngleDegrees": 20,
+  "gridSource": "https://www.ancientmessene.gr/en/history-of-messenia/",
+  "domesticSource": "https://sites.lsa.umich.edu/olynthos-project/olynthian-houses/",
+  "blockSource": "https://journals.openedition.org/paysage/pdf/15694#page=11",
+  "blockRule": "14 houses, 7 by 2, variable insula sizes; precise domestic plot plans are not known for all sites."
+}

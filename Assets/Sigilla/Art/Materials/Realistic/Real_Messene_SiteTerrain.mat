@@ -75,16 +75,22 @@ Material:
         m_Texture: {fileID: 2800000, guid: 6d96509c72c9d5b429b323ed5c4f6e86, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SiteRoadMap:
+        m_Texture: {fileID: 2800000, guid: d8c3dce6e743807468e277325d7e452e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Cutoff: 0.5
     - _NormalStrength: 0.78
     - _Region: 7
+    - _SiteRoadMapStrength: 1
     - _SiteTrail: 1
     - _SiteTrailWidth: 3.2
     - _TrailStrength: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _SiteRoadRect: {r: -1500, g: -1500, b: 3000, a: 3000}
     - _SiteTrailEnds: {r: -51.40324, g: -345.48676, b: -75.5095, a: -416.9153}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

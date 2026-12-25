@@ -6,7 +6,7 @@ Shader "Sigilla/Realistic Terrain" {
   _Grass("Sparse grass",2D)="white"{} _GrassN("Grass normal",2D)="bump"{} _GrassR("Grass roughness",2D)="white"{}
   _Rock("Rock",2D)="white"{} _RockN("Rock normal",2D)="bump"{} _RockR("Rock roughness",2D)="white"{}
   _Sand("Sand",2D)="white"{} _SandN("Sand normal",2D)="bump"{} _SandR("Sand roughness",2D)="white"{}
-  _NormalStrength("Normal strength",Range(0,2))=.8 _TrailStrength("Worn earth trail",Range(0,1))=0 _SiteTrail("Site terrain trail",Range(0,1))=0 _SiteTrailEnds("Native-scale trail endpoints XZ",Vector)=(0,0,0,0) _SiteTrailWidth("Native-scale trail width",Float)=3.2
+  _NormalStrength("Normal strength",Range(0,2))=.8 _TrailStrength("Worn earth trail",Range(0,1))=0 _SiteTrail("Site terrain trail",Range(0,1))=0 _SiteTrailEnds("Native-scale trail endpoints XZ",Vector)=(0,0,0,0) _SiteTrailWidth("Native-scale trail width",Float)=3.2 _SiteRoadMap("Native-scale urban roads",2D)="black"{} _SiteRoadRect("Road map local bounds",Vector)=(-1500,-1500,3000,3000) _SiteRoadMapStrength("Urban road mask",Range(0,1))=0
  }
  SubShader {
  Tags{"RenderType"="Opaque" "RenderPipeline"="UniversalPipeline"}
@@ -25,13 +25,13 @@ Shader "Sigilla/Realistic Terrain" {
  #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
  #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
  #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
- TEXTURE2D(_Earth); SAMPLER(sampler_Earth);
+ TEXTURE2D(_Earth); SAMPLER(sampler_Earth); TEXTURE2D(_SiteRoadMap);SAMPLER(sampler_SiteRoadMap);
  TEXTURE2D(_EarthN);TEXTURE2D(_EarthR);TEXTURE2D(_Grass);TEXTURE2D(_GrassN);TEXTURE2D(_GrassR);
  TEXTURE2D(_Rock);TEXTURE2D(_RockN);TEXTURE2D(_RockR);TEXTURE2D(_Sand);TEXTURE2D(_SandN);TEXTURE2D(_SandR);
- CBUFFER_START(UnityPerMaterial) float _Region,_NormalStrength,_TrailStrength,_SiteTrail,_SiteTrailWidth;float4 _BaseColor,_SiteTrailEnds; CBUFFER_END
+ CBUFFER_START(UnityPerMaterial) float _Region,_NormalStrength,_TrailStrength,_SiteTrail,_SiteTrailWidth,_SiteRoadMapStrength;float4 _BaseColor,_SiteTrailEnds,_SiteRoadRect; CBUFFER_END
  struct A{float4 p:POSITION;float3 n:NORMAL;float4 c:COLOR;};
- struct V{float4 p:SV_POSITION;float3 world:TEXCOORD0;half3 n:TEXCOORD1;float4 col:TEXCOORD2;half fog:TEXCOORD3;};
- V vert(A v){V o;VertexPositionInputs p=GetVertexPositionInputs(v.p.xyz);o.p=p.positionCS;o.world=p.positionWS;o.n=TransformObjectToWorldNormal(v.n);o.col=v.c;o.fog=ComputeFogFactor(o.p.z);return o;}
+ struct V{float4 p:SV_POSITION;float3 world:TEXCOORD0;half3 n:TEXCOORD1;float4 col:TEXCOORD2;half fog:TEXCOORD3;float3 local:TEXCOORD4;};
+ V vert(A v){V o;VertexPositionInputs p=GetVertexPositionInputs(v.p.xyz);o.p=p.positionCS;o.world=p.positionWS;o.n=TransformObjectToWorldNormal(v.n);o.col=v.c;o.local=v.p.xyz;o.fog=ComputeFogFactor(o.p.z);return o;}
  half3 RockMix(float3 p,float3 w){return SAMPLE_TEXTURE2D(_Rock,sampler_Earth,p.zy*.28).rgb*w.x+SAMPLE_TEXTURE2D(_Rock,sampler_Earth,p.xz*.28).rgb*w.y+SAMPLE_TEXTURE2D(_Rock,sampler_Earth,p.xy*.28).rgb*w.z;}
  half RockRough(float3 p,float3 w){return SAMPLE_TEXTURE2D(_RockR,sampler_Earth,p.zy*.28).r*w.x+SAMPLE_TEXTURE2D(_RockR,sampler_Earth,p.xz*.28).r*w.y+SAMPLE_TEXTURE2D(_RockR,sampler_Earth,p.xy*.28).r*w.z;}
  half3 RockPerturb(float3 p,float3 w){half3 a=UnpackNormalScale(SAMPLE_TEXTURE2D(_RockN,sampler_Earth,p.zy*.28),_NormalStrength);half3 b=UnpackNormalScale(SAMPLE_TEXTURE2D(_RockN,sampler_Earth,p.xz*.28),_NormalStrength);half3 c=UnpackNormalScale(SAMPLE_TEXTURE2D(_RockN,sampler_Earth,p.xy*.28),_NormalStrength);return half3(0,a.y,a.x)*w.x+half3(b.x,0,b.y)*w.y+half3(c.x,c.y,0)*w.z;}
@@ -56,7 +56,7 @@ Shader "Sigilla/Realistic Terrain" {
   sand=lerp(half3(.227,.174,.110),sand,detail);
   if(_Region<2.5){earth*=lerp(half3(.63,.62,.56),half3(1.09,1.08,1.06),macro);rock*=lerp(half3(.70,.71,.72),half3(1.17,1.15,1.11),stratum);meadow*=lerp(.68,1.12,macro);}
   if(_Region>6.5){earth*=lerp(half3(.76,.76,.72),half3(1.11,1.08,1.03),macro);rock*=lerp(half3(.78,.79,.80),half3(1.19,1.13,1.07),stratum);meadow*=lerp(.78,1.12,macro);}
-  float2 ta=_SiteTrailEnds.xy,tb=_SiteTrailEnds.zw,td=tb-ta;float tt=saturate(dot(p.xz-ta,td)/max(dot(td,td),.0001));float siteTrail=(1-smoothstep(_SiteTrailWidth*.32,_SiteTrailWidth*.5,length(p.xz-(ta+td*tt))))*_SiteTrail;float trail=max(saturate(_TrailStrength*i.col.b),siteTrail)*lerp(.65,1,macro);grass*=1-trail*.94;steep*=1-trail*.46;earth*=lerp(half3(1,1,1),half3(.84,.80,.76),trail);
+  float2 ta=_SiteTrailEnds.xy,tb=_SiteTrailEnds.zw,td=tb-ta;float tt=saturate(dot(i.local.xz-ta,td)/max(dot(td,td),.0001));float siteTrail=(1-smoothstep(_SiteTrailWidth*.32,_SiteTrailWidth*.5,length(i.local.xz-(ta+td*tt))))*_SiteTrail;float2 ru=(i.local.xz-_SiteRoadRect.xy)/_SiteRoadRect.zw;float urbanRoad=0;if(_SiteRoadMapStrength>.001&&min(ru.x,ru.y)>=0&&max(ru.x,ru.y)<=1)urbanRoad=SAMPLE_TEXTURE2D(_SiteRoadMap,sampler_SiteRoadMap,ru).r*_SiteRoadMapStrength;float trail=max(max(saturate(_TrailStrength*i.col.b),siteTrail),urbanRoad)*lerp(.65,1,macro);grass*=1-trail*.94;steep*=1-trail*.46;earth*=lerp(half3(1,1,1),half3(.84,.80,.76),trail);
   half3 albedo=lerp(lerp(earth,meadow,grass),rock,steep);albedo=lerp(albedo,sand,beach);albedo=lerp(albedo,rock*half3(.33,.37,.45),cave*.88);
   half re=SAMPLE_TEXTURE2D(_EarthR,sampler_Earth,uvE).r,rg=SAMPLE_TEXTURE2D(_GrassR,sampler_Earth,uvG).r,rs=SAMPLE_TEXTURE2D(_SandR,sampler_Earth,uvS).r;
   half rough=lerp(lerp(re,rg,grass),RockRough(p,w),steep);rough=lerp(rough,rs,beach);
