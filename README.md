@@ -29,7 +29,7 @@ The game uses local profile data and does not require game cloud services.
 - [Temple of Poseidon, Visit Greece](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/temple-of-poseidon) — placement on elevated rocky terrain.
 - [Delos, Hellenic Heritage](https://www.hh.gr/en/destinations/delos/) — coastal settlement and architecture.
 
-These references inform original, stylized assets. The fictional sanctuary island is hand-authored. The mainland uses real national and regional elevation grids from the Mapzen Terrarium collection, with authored terrain adaptation for gameplay. Source and attribution are recorded in `Assets/Sigilla/Art/Geography/provenance.json`.
+These references inform original, stylized assets. The fictional sanctuary is built on a scaled, adapted actual Agios Georgios landform with authored access terraces. The mainland uses real national and regional elevation grids from the Mapzen Terrarium collection, with authored terrain adaptation for gameplay. Source and attribution are recorded in `Assets/Sigilla/Art/Geography/provenance.json`.
 
 ## Asset provenance
 

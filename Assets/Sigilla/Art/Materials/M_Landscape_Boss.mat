@@ -28,21 +28,26 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ForestTex:
-        m_Texture: {fileID: 2800000, guid: bb7e445dd4ba9484cb434059616eab59, type: 3}
+        m_Texture: {fileID: 2800000, guid: 150e8ba451e4c974e9d4331daffd5948, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _GroundTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 089be7175c288f74f974ec04c8c79542, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RockTex:
-        m_Texture: {fileID: 2800000, guid: a087cc6a18c68344ca7632aa7bbb11d8, type: 3}
+        m_Texture: {fileID: 2800000, guid: c3a72a31cd13c464da39d7eff6c0ac24, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SandTex:
+        m_Texture: {fileID: 2800000, guid: a3a712cdc6c9b0746ad8a6e78234a065, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Biome: 0
     - _Cutoff: 0.5
+    - _DetailStrength: 0.9
     - _Region: 6
     - _Style: 0
     m_Colors:

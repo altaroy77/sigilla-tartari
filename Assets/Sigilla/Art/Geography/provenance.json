@@ -366,7 +366,27 @@
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/295/204.png": "22ff05b75b7f314fb20df6271043392bd584c72a0981b35c16c487ae3c9fab7e",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/296/204.png": "23e6f6b97f73768ac1c9fac71d71dd2e39b99d03d8da545c2b877fa12f4e9836",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/297/204.png": "22901e0dbf26a9d5e9ad917fc8f68de2d1d90345c2e2710ba325ef20e7c5c0fa",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/298/204.png": "d7e7e910db726c608abf7350f25d31e3cd7cf61006d986d7c81a1a17efbc5b96"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/298/204.png": "d7e7e910db726c608abf7350f25d31e3cd7cf61006d986d7c81a1a17efbc5b96",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9279/6348.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9280/6348.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9281/6348.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9282/6348.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9279/6349.png": "19c5abfaedbbe88b73df978215ac1d9a881dc8955b960d1a5b2df06f11ba890d",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9280/6349.png": "173798e01bb1920291eff517a5a98812702857484b401e22bdfe3d84a873041e",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9281/6349.png": "8592cb33093a594208bf66d16aac4b41d6b51d8cfb21dac6df5d1689a83376a1",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9282/6349.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9279/6350.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9280/6350.png": "af24d94f7c09a82324cba7b26fdd230f58f60cef51423dc14d437db55509fd6d",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9281/6350.png": "ab68affbaf99f7433c07fa38888933c99fe6006997e1a108a6ad954e9281489a",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9282/6350.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9279/6351.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9280/6351.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9281/6351.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9282/6351.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9278/6348.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9278/6349.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9278/6350.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9278/6351.png": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc"
   },
   "notes": "Elevation sampled in WGS84 geographic coordinates from decoded Web Mercator Terrarium tiles. National atlas is a geographic reference; playable region is geographically compressed, and authored terraces are retained for actual game movement.",
   "countryDetail": {
@@ -402,5 +422,16 @@
       }
     ],
     "note": "Filtered to geographic canvas; artificial reservoirs and canals excluded; national-scale geographic features, not ancient shoreline reconstruction. Named known modern reservoirs excluded; unnamed lakes accepted only in the Ohrid/Prespa cluster. Residual geographic uncertainty remains."
+  },
+  "campaignScope": {
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+    "license": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "usage": "Modern Greek geographical extent only to mark campaign planning territory versus neighboring context. The game terrain has no modern political walls; historical political boundaries are not asserted."
+  },
+  "havenReference": {
+    "name": "Agios Georgios / Belbina, (37.47389 N, 23.92611 E), Saronic Gulf",
+    "source": "https://www.emena.gr/wp-content/uploads/2025/03/4.%CE%91%CE%BD%CE%B4%CF%81%CE%AD%CE%B1%CF%82-%CE%9A%CE%B1%CF%80%CE%AD%CF%84%CE%B1%CE%BD%CE%B9%CE%BF%CF%82-%CE%9C%CE%B1%CF%81%CE%AF%CE%B1-%CE%9C%CE%AD%CE%BE%CE%B7-%CE%A3%CE%B1%CE%BD-%CE%A4%CE%B6%CF%8E%CF%81%CF%84%CE%B6%CE%B9%CE%BF-%CE%9D%CF%84-%CE%86%CF%81%CE%BC%CF%80%CE%BF%CF%81%CE%B1-%CE%9C%CE%AF%CE%B1-%CF%80%CF%81%CF%8E%CF%84%CE%B7-%CE%B1%CF%81%CF%87%CE%B1%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CE%B9%CE%BA%CE%AE-%CE%BC%CE%B1%CF%84%CE%B9%CE%AC.pdf",
+    "note": "Adapted actual coastline and central ridge into game scale; settlement and sheltered fabricated landing are fictional; no modern wind farm or modern buildings copied."
   }
 }

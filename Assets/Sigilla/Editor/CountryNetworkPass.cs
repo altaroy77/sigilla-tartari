@@ -21,14 +21,14 @@ namespace Sigilla.EditorTools {
  static bool Ground(Vector2 p,out Vector3 q,bool obstacles=true){
   q=new Vector3(p.x,0,p.y);if(!world.TryGround(q,out var hit)||hit.point.y<-.50f||hit.normal.y<.65f)return false;q=hit.point;
   if(world.countryLakes!=null)foreach(var lake in world.countryLakes)if(lake.Contains(q))return false;
-  if(obstacles&&Core(p)){int count=Physics.OverlapCapsuleNonAlloc(q+Vector3.up*.39f,q+Vector3.up*1.52f,.34f,hits,~0,QueryTriggerInteraction.Ignore);for(int i=0;i<count;i++){var c=hits[i];if(c&&c!=world.ground&&!(c is CharacterController)&&c.bounds.max.y>q.y+.23f)return false;}}
+  if(obstacles&&Core(p)){int count=Physics.OverlapCapsuleNonAlloc(q+Vector3.up*.39f,q+Vector3.up*1.52f,.34f,hits,~0,QueryTriggerInteraction.Ignore);for(int i=0;i<count;i++){var c=hits[i];if(c&&c!=world.ground&&!(c is CharacterController)&&c.bounds.max.y>q.y+.35f)return false;}}
   return true;
  }
  static bool Cell(Vector2Int p,out Vector3 v){if(!cache.TryGetValue(p,out var c)){bool ok=Ground(p,out var q);c=(ok,q);cache.Add(p,c);}v=c.pos;return c.ok;}
  static Vector2Int? Snap(Vector2 p,int radius=9){var k=Key(p);if(Cell(k,out _))return k;float d=float.MaxValue;Vector2Int? found=null;for(int z=-radius;z<=radius;z++)for(int x=-radius;x<=radius;x++){var c=k+new Vector2Int(x,z);if(!Cell(c,out _))continue;float t=(c-p).sqrMagnitude;if(t<d){d=t;found=c;}}return found;}
  static bool Direct(Vector3 a,Vector3 b,List<Vector3> samples){
   int n=Mathf.Max(1,Mathf.CeilToInt(Vector2.Distance(XZ(a),XZ(b))/.52f));var tmp=new List<Vector3>();Vector3 prev=a;
-  for(int j=1;j<=n;j++){var p=Vector2.Lerp(XZ(a),XZ(b),j/(float)n);if(!Ground(p,out var y)||Mathf.Abs(y.y-prev.y)>.75f)return false;tmp.Add(y);prev=y;}
+  for(int j=1;j<=n;j++){var p=Vector2.Lerp(XZ(a),XZ(b),j/(float)n);if(!Ground(p,out var y)||Mathf.Abs(y.y-prev.y)>.75f||!world.CanWalk(prev,y,null))return false;tmp.Add(y);prev=y;}
   samples.AddRange(tmp);return true;
  }
  static bool Edge(Vector2Int a,Vector2Int b){
@@ -47,6 +47,16 @@ namespace Sigilla.EditorTools {
   }return null;
  }
  static bool Connect(Vector2Int a,Vector2Int b,List<Vector3> points){Cell(a,out var src);Cell(b,out var dst);if(Direct(src,dst,points))return true;var route=LocalAStar(a,b,13)??LocalAStar(a,b,35)??LocalAStar(a,b,60);if(route==null)return false;var tmp=new List<Vector3>();for(int i=1;i<route.Count;i++)if(!Direct(route[i-1],route[i],tmp))return false;points.AddRange(tmp);return true;}
+ public static List<Vector3> FindLocalWalkablePath(MainlandWorld target,Vector3 start,Vector3 end){
+  world=target;cache.Clear();edges.Clear();Physics.SyncTransforms();
+  var a=Snap(XZ(start),9);var b=Snap(XZ(end),9);if(!a.HasValue||!b.HasValue)return null;
+  var nodes=LocalAStar(a.Value,b.Value,35)??LocalAStar(a.Value,b.Value,60);if(nodes==null)return null;
+  var path=new List<Vector3>{nodes[0]};
+  for(int i=0;i<nodes.Count-1;){bool ok=false;
+   for(int j=Mathf.Min(nodes.Count-1,i+9);j>i;j--){var tmp=new List<Vector3>();if(Vector2.Distance(XZ(nodes[i]),XZ(nodes[j]))>8.5f||!Direct(nodes[i],nodes[j],tmp))continue;path.AddRange(tmp);i=j;ok=true;break;}
+   if(!ok)return null;
+  }return path;
+ }
  static Mesh Save(string name,Mesh mesh){string p=Dir+"/"+name+".asset";var previous=AssetDatabase.LoadAssetAtPath<Mesh>(p);if(previous){EditorUtility.CopySerialized(mesh,previous);UnityEngine.Object.DestroyImmediate(mesh);return previous;}AssetDatabase.CreateAsset(mesh,p);return mesh;}
  static void Render(string name,List<Vector3> path){
   if(path.Count<2)return;const int columns=5;var v=new Vector3[path.Count*columns];var uv=new Vector2[v.Length];float[] offsets={-.72f,-.37f,0,.37f,.72f};
@@ -71,7 +81,7 @@ namespace Sigilla.EditorTools {
     if(j<Mathf.Min(keys.Count,i+5)){i=j;continue;}failures.Add(name+" at "+keys[i-1]+" to "+keys[i]);ok=false;break;}if(!ok)continue;
    Render("Country_road_"+name,path);routes.Add(new CountryMap.Route{origin=route.origin,destination=route.destination,centerline=path.ToArray()});land++;
   }
-  map.regions=sites.ToArray();map.routes=routes.ToArray();EditorUtility.SetDirty(map);AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+  map.regions=sites.ToArray();map.routes=routes.ToArray();map.zoneRaster=AssetDatabase.LoadAssetAtPath<TextAsset>(Art+"Geography/GreeceRegionZones.bytes");EditorUtility.SetDirty(map);AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
   return $"{sites.Count} regional anchors; {land} continuous physical land routes, {sea} future maritime connections. Unresolved: {string.Join("; ",failures)}";
  }
  }

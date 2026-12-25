@@ -26,7 +26,7 @@ namespace Sigilla.EditorTools {
   }if(!ear)break;}return tri;
  }
  static Mesh Save(string name,Vector3[] v,List<int> ix){
-  string path=Dir+"/"+name+".asset";var m=new Mesh{name=name,vertices=v,triangles=ix.ToArray(),indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};m.RecalculateNormals();m.RecalculateBounds();var existing=AssetDatabase.LoadAssetAtPath<Mesh>(path);if(existing){EditorUtility.CopySerialized(m,existing);UnityEngine.Object.DestroyImmediate(m);return existing;}AssetDatabase.CreateAsset(m,path);return m;
+  string path=Dir+"/"+name+".asset";var m=new Mesh{name=name,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32,vertices=v,triangles=ix.ToArray()};m.RecalculateNormals();m.RecalculateBounds();var existing=AssetDatabase.LoadAssetAtPath<Mesh>(path);if(existing){EditorUtility.CopySerialized(m,existing);UnityEngine.Object.DestroyImmediate(m);return existing;}AssetDatabase.CreateAsset(m,path);return m;
  }
  static void Render(string name,Vector3[] v,List<int> ix){if(ix.Count<3)return;var go=new GameObject(name);go.transform.SetParent(root,false);go.AddComponent<MeshFilter>().sharedMesh=Save(name,v,ix);var mr=go.AddComponent<MeshRenderer>();mr.sharedMaterial=water;mr.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
  static Material Mat(){string path=Art+"Materials/M_Inland_Freshwater.mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);if(!m){m=new Material(Shader.Find("Sigilla/Aegean Water"));AssetDatabase.CreateAsset(m,path);}m.SetColor("_BaseColor",new Color(.065f,.26f,.29f));m.SetColor("_ShallowColor",new Color(.21f,.45f,.39f));m.SetFloat("_WaveHeight",.014f);m.SetTexture("_DepthMap",Texture2D.whiteTexture);m.SetVector("_MapRect",new Vector4(9000,9000,1,1));EditorUtility.SetDirty(m);return m;}

@@ -9,7 +9,8 @@ namespace Sigilla{
     static bool Within(Bounds b,Vector3 p)=>p.x>=b.min.x-.01f&&p.x<=b.max.x+.01f&&p.z>=b.min.z-.01f&&p.z<=b.max.z+.01f;
   static bool GroundRay(MeshCollider c,Vector3 p,out RaycastHit hit){
    hit=default;if(!c||!Within(c.bounds,p))return false;
-   var top=Mathf.Max(c.bounds.max.y+3,p.y+5);
+   // The same X/Z must select the same physical surface regardless of query height.
+   var top=c.bounds.max.y+5;
    return c.Raycast(new Ray(new Vector3(p.x,top,p.z),Vector3.down),out hit,top-c.bounds.min.y+5);
   }
   public bool TryGround(Vector3 p,out RaycastHit hit){
