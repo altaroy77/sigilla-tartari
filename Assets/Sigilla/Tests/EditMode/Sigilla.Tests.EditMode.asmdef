@@ -1,0 +1,8 @@
+{
+  "name": "Sigilla.Tests.EditMode",
+  "rootNamespace": "Sigilla.Tests",
+  "references": ["Sigilla.Runtime"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

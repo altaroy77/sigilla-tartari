@@ -1,0 +1,6 @@
+{
+  "name": "Sigilla.Runtime",
+  "rootNamespace": "Sigilla",
+  "references": [],
+  "autoReferenced": true
+}

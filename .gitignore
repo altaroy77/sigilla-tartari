@@ -30,3 +30,6 @@ sysinfo.txt
 /Assets/TutorialInfo.meta
 /Assets/Readme.asset
 /Assets/Readme.asset.meta
+
+# Local editor/agent skills - not game assets
+/.agents/
