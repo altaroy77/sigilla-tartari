@@ -9,23 +9,8 @@ EditorBuildSettings:
     path: Assets/Sigilla/Scenes/Haven.unity
     guid: 9dc1bb8103553c540953035e0158edb7
   - enabled: 1
-    path: Assets/Sigilla/Scenes/Coast.unity
-    guid: c042659a947dfd64599179eb9418420c
-  - enabled: 1
-    path: Assets/Sigilla/Scenes/CityRuins.unity
-    guid: cb811b13097772a4190ed5ecd7c49d65
-  - enabled: 1
-    path: Assets/Sigilla/Scenes/RockyCoast.unity
-    guid: 14374d887e9e809498ffc5d28ffbb462
-  - enabled: 1
-    path: Assets/Sigilla/Scenes/Cave.unity
-    guid: a53ddbe5e5925b64d8e3443fd375a021
-  - enabled: 1
-    path: Assets/Sigilla/Scenes/Sanctuary.unity
-    guid: 09f2442bb71caaf478b914ddde53e10b
-  - enabled: 1
-    path: Assets/Sigilla/Scenes/BossTemple.unity
-    guid: 3a5e773ccb51e8243869404ae7565b49
+    path: Assets/Sigilla/Scenes/Mainland.unity
+    guid: 19e58a0cf51b1c248ad0b94bae71dc13
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

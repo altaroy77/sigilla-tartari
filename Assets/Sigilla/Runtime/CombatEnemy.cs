@@ -24,7 +24,7 @@ namespace Sigilla
             game=owner;type=kind;cc=GetComponent<CharacterController>();art=transform.Find("Art");
             MaxHP=kind==Kind.Cyclops?310:kind==Kind.Shade?36:54;MaxHP*=difficulty;HP=MaxHP;
             cc.height=kind==Kind.Cyclops?3.9f:1.9f;cc.radius=kind==Kind.Cyclops?.72f:.29f;cc.center=Vector3.up*cc.height*.5f;cc.skinWidth=.045f;cc.stepOffset=.32f;cc.slopeLimit=50;
-            motion=GetComponentInChildren<CharacterMotion>();renderers=GetComponentsInChildren<Renderer>();foreach(var rr in renderers){var colors=new Color[rr.sharedMaterials.Length];for(int i=0;i<colors.Length;i++)colors[i]=rr.sharedMaterials[i]?rr.sharedMaterials[i].color:Color.white;baseColors.Add(colors);}
+            motion=GetComponentInChildren<CharacterMotion>();renderers=GetComponentsInChildren<Renderer>();foreach(var rr in renderers){var colors=new Color[rr.sharedMaterials.Length];for(int i=0;i<colors.Length;i++){var mat=rr.sharedMaterials[i];colors[i]=mat?(mat.HasProperty("_BaseColor")?mat.GetColor("_BaseColor"):mat.HasProperty("_Color")?mat.GetColor("_Color"):Color.white):Color.white;}baseColors.Add(colors);}
             attackTimer=Random.Range(.4f,1.3f);
         }
         public void Wet(float duration){WetSeconds=Mathf.Max(WetSeconds,duration);}

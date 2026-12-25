@@ -8,7 +8,7 @@ An offline, single-player 3D action roguelike set in a mythological ancient Gree
 
 **Early development prototype, not the finished demo.** Unity 6.3.31f1 LTS, Universal Render Pipeline, Windows target.
 
-The first expedition connects an island sanctuary settlement with ruined and restored buildings and boat landing to a fixed harbor, ruined city streets or rocky coastline, a cave challenge or sacred grove, and the Cyclops temple. The player can choose temporary blessings, combine combat effects, rescue a priest, and unlock a single starting relic for subsequent runs. Animated characters, original music, ambient sounds, local saves, and a Russian interface are implemented. Art direction and combat balance remain in development.
+The first expedition begins at the island sanctuary, crosses by boat to a fixed harbor, and continues on foot across one continuous Messenian landscape through ruined city streets or rocky coastline, a cave challenge or sacred grove, and the Cyclops temple. The national relief of Greece is represented physically in the scene, with natural geographic features and planned region connections. The first authored expedition is a compressed Messenian section of the Peloponnese; the remaining country has not yet been populated with playable encounters and quests. The player can choose temporary blessings, combine combat effects, rescue a priest, and unlock a single starting relic for subsequent runs. Animated characters, original music, ambient sounds, local saves, and a Russian interface are implemented. Art direction and combat balance remain in development.
 
 ## Open the project
 
@@ -29,8 +29,9 @@ The game uses local profile data and does not require game cloud services.
 - [Temple of Poseidon, Visit Greece](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/temple-of-poseidon) — placement on elevated rocky terrain.
 - [Delos, Hellenic Heritage](https://www.hh.gr/en/destinations/delos/) — coastal settlement and architecture.
 
-These references inform original, stylized assets. The island terrain is hand-authored rather than a surveyed reconstruction.
+These references inform original, stylized assets. The fictional sanctuary island is hand-authored. The mainland uses real national and regional elevation grids from the Mapzen Terrarium collection, with authored terrain adaptation for gameplay. Source and attribution are recorded in `Assets/Sigilla/Art/Geography/provenance.json`.
 
 ## Asset provenance
 
-Original environment and character adaptations, geometric mosaic and music were created for this project. The game uses CC0 Poly Haven textures, CC0 Quaternius character and animation assets, CC0 individual sound samples and OFL typefaces. Exact sources and licenses are included with the assets under Art/Models/Characters, Art/Textures/CC0, Resources/Audio, and Resources/Fonts inside Assets/Sigilla. The music is an original composition rendered from the credited individual samples.
+Original environment and character adaptations, painted material artwork, geometric mosaic and music were created for this project. The game uses CC0 Poly Haven textures, CC0 Quaternius character and animation assets, CC0 individual sound samples and OFL typefaces. Exact sources and licenses are included with the assets under Art/Models/Characters, Art/Textures/CC0, Resources/Audio, and Resources/Fonts inside Assets/Sigilla. The music is an original composition rendered from the credited individual samples.
+

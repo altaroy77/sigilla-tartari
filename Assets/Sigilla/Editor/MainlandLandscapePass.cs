@@ -1,0 +1,25 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+using System.Linq;
+namespace Sigilla.EditorTools{
+ public static class MainlandLandscapePass{
+  const string Art="Assets/Sigilla/Art/";static Vector3[] routes,centers;static MainlandWorld world;
+  static float Dist(Vector3 p,Vector3[] points){float d=99999;foreach(var q in points){float x=p.x-q.x,z=p.z-q.z;d=Mathf.Min(d,x*x+z*z);}return Mathf.Sqrt(d);}
+  static Material Pigment(string name){string path=Art+"Materials/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);if(!m){m=new Material(Shader.Find(name.Contains("Bark")?"Sigilla/Painted Surface":"Sigilla/Foliage"));AssetDatabase.CreateAsset(m,path);}Color c=name switch{"Greece_Pine_Bark"=>new(.35f,.23f,.16f),"Greece_Pine_Shadow"=>new(.23f,.38f,.26f),"Greece_Pine_Middle"=>new(.39f,.50f,.31f),"Greece_Pine_Sun"=>new(.60f,.66f,.38f),"Greece_Scrub_Dry"=>new(.56f,.55f,.34f),"Greece_Scrub_Flower"=>new(.75f,.63f,.35f),_=>new(.42f,.52f,.30f)};m.SetColor("_BaseColor",c);if(m.HasProperty("_Brush"))m.SetFloat("_Brush",.50f);if(m.HasProperty("_Wind"))m.SetFloat("_Wind",.11f);EditorUtility.SetDirty(m);return m;}
+  static GameObject Spawn(GameObject prefab,Transform root,Vector3 p,float scale,float angle,bool tree){var o=(GameObject)PrefabUtility.InstantiatePrefab(prefab,root);o.transform.position=p;o.transform.rotation=Quaternion.Euler(0,angle,0);o.transform.localScale=Vector3.one*scale;foreach(var rr in o.GetComponentsInChildren<Renderer>()){var a=rr.sharedMaterials;for(int i=0;i<a.Length;i++){if(a[i].name.StartsWith("Greece_"))a[i]=Pigment(a[i].name);else {var m=AssetDatabase.LoadAssetAtPath<Material>(Art+"Materials/"+a[i].name+".mat");if(m)a[i]=m;}}rr.sharedMaterials=a;}
+   if(tree){var wind=o.AddComponent<TreeWind>();wind.amplitude=.6f+scale*.30f;var c=o.AddComponent<CapsuleCollider>();c.center=new(0,.82f,0);c.height=1.64f;c.radius=.20f;var lod=o.AddComponent<LODGroup>();lod.SetLODs(new[]{new LOD(.004f,o.GetComponentsInChildren<Renderer>())});lod.RecalculateBounds();}
+   return o;
+  }
+  static bool Land(Vector3 p,out RaycastHit hit){return world.TryGround(p,out hit)&&hit.point.y>.32f&&hit.normal.y>.65f;}
+  public static string Apply(){if(EditorApplication.isPlaying)return "Exit play mode";var scene=EditorSceneManager.OpenScene("Assets/Sigilla/Scenes/Mainland.unity");world=Object.FindFirstObjectByType<MainlandWorld>();var existing=GameObject.Find("Ecology - pine hills and Mediterranean scrub");if(existing)Object.DestroyImmediate(existing);var root=new GameObject("Ecology - pine hills and Mediterranean scrub").transform;
+   var list=new List<GameObject>();for(int i=1;i<=4;i++){string p=Art+"Models/Aegean_StonePine_0"+i+".fbx";AssetDatabase.ImportAsset(p,ImportAssetOptions.ForceSynchronousImport);list.Add(AssetDatabase.LoadAssetAtPath<GameObject>(p));}var scrub=new List<GameObject>();for(int i=1;i<=3;i++){string p=Art+"Models/Aegean_Scrub_0"+i+".fbx";AssetDatabase.ImportAsset(p,ImportAssetOptions.ForceSynchronousImport);scrub.Add(AssetDatabase.LoadAssetAtPath<GameObject>(p));}list.Add(AssetDatabase.LoadAssetAtPath<GameObject>(Art+"Models/Aegean_Olive_01.fbx"));list.Add(AssetDatabase.LoadAssetAtPath<GameObject>(Art+"Models/Aegean_Olive_02.fbx"));
+   var roadRoot=GameObject.Find("Continuous overland paths").transform;var roadPoints=new List<Vector3>();foreach(var mf in roadRoot.GetComponentsInChildren<MeshFilter>()){var v=mf.sharedMesh.vertices;for(int i=3;i<v.Length;i+=21)roadPoints.Add(mf.transform.TransformPoint(v[i]));}routes=roadPoints.ToArray();centers=new[]{world.harbor.position,world.city.position,world.shore.position,world.grove.position,world.cave.position,world.boss.position};var rng=new System.Random(12204);var placed=new List<Vector3>();int trees=0,shrubs=0;
+   for(int z=-56;z<=176;z+=5)for(int x=-82;x<=82;x+=5){var sample=new Vector3(x+(float)rng.NextDouble()*4,0,z+(float)rng.NextDouble()*4);if(!Land(sample,out var h))continue;var p=h.point;if(Dist(p,centers)<21||Dist(p,routes)<3.15f||Dist(p,placed.ToArray())<4.2f)continue;float forest=Mathf.PerlinNoise(p.x*.035f+19,p.z*.036f+2);float chance=(forest>.49f?.22f:.06f)*(p.y>4?1.15f:.80f);if(rng.NextDouble()>chance||trees>=190)continue;int i=p.y<2.8f?4+rng.Next(2):rng.Next(4);Spawn(list[i],root,p,.72f+(float)rng.NextDouble()*.68f,(float)rng.NextDouble()*360,true);placed.Add(p);trees++;}
+   for(int z=-58;z<=178;z+=3)for(int x=-83;x<=83;x+=3){var sample=new Vector3(x+(float)rng.NextDouble()*2.6f,0,z+(float)rng.NextDouble()*2.6f);if(!Land(sample,out var h))continue;var p=h.point;if(Dist(p,centers)<16||Dist(p,routes)<1.55f||rng.NextDouble()>.086f||shrubs>=290)continue;Spawn(scrub[rng.Next(scrub.Count)],root,p,.64f+(float)rng.NextDouble()*.65f,(float)rng.NextDouble()*360,false);shrubs++;}
+   EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();return $"Plausible ecology: {trees} individually varied pines and olives, {shrubs} Mediterranean shrub clusters, all away from walking paths.";
+  }
+ }
+}

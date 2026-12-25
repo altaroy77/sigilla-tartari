@@ -17,9 +17,9 @@ Shader "Sigilla/Aegean Terrain"
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
    CBUFFER_START(UnityPerMaterial) float _Biome,_Region,_Style;float4 _BaseColor; CBUFFER_END
-   struct Attributes {float4 positionOS:POSITION;float3 normalOS:NORMAL;};
-   struct Varyings {float4 positionCS:SV_POSITION;float3 positionWS:TEXCOORD0;half3 normalWS:TEXCOORD1;half fog:TEXCOORD2;float4 shadowCoord:TEXCOORD3;};
-   Varyings vert(Attributes i){Varyings o;VertexPositionInputs vp=GetVertexPositionInputs(i.positionOS.xyz);o.positionWS=vp.positionWS;o.positionCS=vp.positionCS;o.shadowCoord=GetShadowCoord(vp);o.normalWS=TransformObjectToWorldNormal(i.normalOS);o.fog=ComputeFogFactor(o.positionCS.z);return o;}
+   struct Attributes {float4 positionOS:POSITION;float3 normalOS:NORMAL;float4 paint:COLOR;};
+   struct Varyings {float4 positionCS:SV_POSITION;float3 positionWS:TEXCOORD0;half3 normalWS:TEXCOORD1;half fog:TEXCOORD2;float4 shadowCoord:TEXCOORD3;float4 paint:TEXCOORD4;};
+   Varyings vert(Attributes i){Varyings o;VertexPositionInputs vp=GetVertexPositionInputs(i.positionOS.xyz);o.positionWS=vp.positionWS;o.positionCS=vp.positionCS;o.shadowCoord=GetShadowCoord(vp);o.normalWS=TransformObjectToWorldNormal(i.normalOS);o.paint=i.paint;o.fog=ComputeFogFactor(o.positionCS.z);return o;}
    float Hash(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}
    float Noise(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(Hash(i),Hash(i+float2(1,0)),f.x),lerp(Hash(i+float2(0,1)),Hash(i+1),f.x),f.y);}
    half4 frag(Varyings i):SV_Target {
@@ -30,7 +30,7 @@ Shader "Sigilla/Aegean Terrain"
     float strata=Noise(float2(p.x*.44+p.z*.32,p.y*2.7+Noise(p.xz*.32)*1.5));
     float band=smoothstep(.36,.43,strata)*.55+smoothstep(.66,.73,strata)*.45;
     half3 earth=lerp(half3(.40,.27,.15),half3(.48,.34,.19),patch)*(.95+.10*stroke);
-    half3 lawn=lerp(half3(.32,.33,.15),half3(.40,.41,.20),patch)*(.95+.09*stroke);
+    half3 lawn=lerp(half3(.27,.34,.15),half3(.36,.43,.20),patch)*(.95+.09*stroke);
     half3 stone=lerp(half3(.34,.32,.30),half3(.50,.45,.35),band)*(.95+.10*stroke);
     float grass=(1-steep)*smoothstep(2.5,8.5,p.y)*.34;
     if(_Region<.5){float court=1-smoothstep(0,2.4,max(abs(p.x)-8.0,abs(p.z-3.2)-14.3));grass*=1-court;}
@@ -41,6 +41,12 @@ Shader "Sigilla/Aegean Terrain"
     if(_Region<.5){float beach=(1-smoothstep(-.5,1.3,p.y))*(1-steep*.55);col=lerp(col,half3(.63,.47,.27)*(.91+.12*stroke),beach);}
     if(_Region>.5&&_Region<1.5){float edge=-14.4+1.35*sin(p.x*.16)+.55*sin(p.x*.46);float beach=(1-smoothstep(0,3.8,p.z-edge))*(1-steep*.6);col=lerp(col,half3(.66,.50,.29),beach);}
     if(_Region>2.5&&_Region<3.5){float edge=-14.3+2.4*sin(p.z*.15)+1.2*sin(p.z*.34);float beach=(1-smoothstep(0,4.0,p.x-edge))*(1-steep*.6);col=lerp(col,half3(.62,.48,.28),beach);}
+    if(_Region>6.5){
+     float woodland=saturate(i.paint.g);float cavern=saturate(i.paint.r);float detail=saturate(i.paint.b);steep*=lerp(.30,1,detail);float upland=smoothstep(.35,6.0,p.y);float naturalGrass=(1-steep)*saturate(.23+upland*.40+woodland*.40)*smoothstep(.15,1.8,p.y);
+     col=lerp(lerp(earth,lawn,naturalGrass),stone,steep);
+     half3 caveFloor=lerp(half3(.055,.058,.09),half3(.125,.12,.16),patch);half3 rocky=lerp(half3(.045,.054,.10),half3(.16,.14,.19),band);col=lerp(col,lerp(caveFloor,rocky,steep),cavern);
+     float beach=(1-smoothstep(-.7,1.15,p.y))*(1-steep*.55);col=lerp(col,half3(.60,.46,.27),beach);
+    }
     Light l=GetMainLight(TransformWorldToShadowCoord(p));half ndl=saturate(dot(n,l.direction))*l.shadowAttenuation;
     half tone0=smoothstep(.18,.36,ndl),tone1=smoothstep(.66,.79,ndl);
     half3 cool=lerp(half3(.39,.48,.67),half3(.53,.58,.67),_Style);
@@ -57,3 +63,4 @@ Shader "Sigilla/Aegean Terrain"
   UsePass "Universal Render Pipeline/Lit/DepthOnly"
  }
 }
+

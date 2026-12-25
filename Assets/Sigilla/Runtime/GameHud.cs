@@ -12,7 +12,7 @@ namespace Sigilla
         Font font,displayFont,boldFont;Texture2D meanderTexture;Image bossFill;Text bossLabel;GameObject bossHealth;
         Text hp,currency,phase,notice,dash,boons,power;
         Image healthFill,dashFill;
-        GameObject departurePanel,cityPanel,coastPanel,priestPanel,merchantPanel,bossPanel; Image screenFade;
+        GameObject departurePanel,cityPanel,coastPanel,priestPanel,merchantPanel,bossPanel,routeSanctuaryPanel,routeChallengePanel,routeBossPanel;Text direction; Image screenFade;
         bool currentMenu,currentPaused;
         readonly Color dark=new(.045f,.075f,.090f,.95f),border=new(.75f,.57f,.31f,1),cream=new(.99f,.94f,.83f,1), soft=new(.78f,.81f,.78f,1);
         public void Setup(GameFlow g){
@@ -58,7 +58,7 @@ namespace Sigilla
             if(!canvas)return;
             if(root){root.gameObject.SetActive(false);Destroy(root.gameObject);}
             root=Full("Current interface",canvas.transform);
-            currentMenu=menu;currentPaused=paused;hp=currency=phase=notice=dash=boons=bossLabel=power=null;healthFill=dashFill=bossFill=null;bossHealth=null;departurePanel=cityPanel=coastPanel=priestPanel=merchantPanel=bossPanel=null;
+            currentMenu=menu;currentPaused=paused;hp=currency=phase=notice=dash=boons=bossLabel=power=null;healthFill=dashFill=bossFill=null;bossHealth=null;departurePanel=cityPanel=coastPanel=priestPanel=merchantPanel=bossPanel=routeSanctuaryPanel=routeChallengePanel=routeBossPanel=null;direction=null;
             if(menu){Title();return;}
             if(loading){return;}
             Hud();if(game.Run.Phase==RunPhase.Arrival)EntryPrompts();
@@ -66,17 +66,18 @@ namespace Sigilla
             switch(game.Run.Phase){
                 case RunPhase.Hub: if(game.SanctuaryDialog=="hub-priest")HubPriest();break;
                 case RunPhase.Reward: Reward();break;
-                case RunPhase.RouteChoice:Route();break;
-                case RunPhase.Sanctuary:if(game.SanctuaryDialog.Length>0)Sanctuary();else SanctuaryPrompts();break;
+                case RunPhase.RouteChoice:if(game.OnMainland)OverlandRoutePrompts();else Route();break;
+                case RunPhase.Sanctuary:if(game.SanctuaryDialog.Length>0)Sanctuary();else if(!game.LandTransit)SanctuaryPrompts();break;
                 case RunPhase.Won:Result(true);break;
                 case RunPhase.Lost:Result(false);break;
             }
         }
         void Title(){
             var veil=Full("Title atmosphere",root);ImageOn(veil,new(.05f,.08f,.10f,.22f),true);
-            var menu=Rect("Title panel",root,new(0,.5f),new(343,0),new(686,890));ImageOn(menu,new(.037f,.065f,.080f,.94f),true);
+            var menu=Rect("Title panel",root,new(0,.5f),new(343,0),new(686,890));ImageOn(menu,new(.037f,.065f,.080f,.94f),true);Canvas.ForceUpdateCanvases();float titleScale=Mathf.Min(1,root.rect.height/900f);menu.localScale=Vector3.one*titleScale;menu.anchoredPosition=new Vector2(343*titleScale,0);
             Ornament(menu,new(.5f,1),new(0,-29),new(568,21));
-            Label("Title",menu,new(.5f,1),new(0,-168),new(620,172),"SIGILLA\nTARTARI",91,cream,TextAnchor.MiddleCenter);
+            Label("Title SIGILLA",menu,new(.5f,1),new(0,-112),new(620,110),"SIGILLA",82,cream,TextAnchor.MiddleCenter);
+            Label("Title TARTARI",menu,new(.5f,1),new(0,-201),new(620,106),"TARTARI",82,cream,TextAnchor.MiddleCenter);
             Label("Subtitle",menu,new(.5f,1),new(0,-283),new(590,45),"ПЕЧАТИ ТАРТАРА",30,border,TextAnchor.MiddleCenter,FontStyle.Bold);
             Label("Premise",menu,new(.5f,1),new(0,-365),new(530,115),"Врата Тартара расколоты. Аид вернул тебя к жизни, чтобы ты восстановил печати и остановил чудовищ.",24,cream);
             ButtonAt(menu,"ВОССТАТЬ",new(0,-25),new(445,66),game.BeginGame);
@@ -112,7 +113,7 @@ namespace Sigilla
             power=Label("Power cooldown",root,new(0,1),new(228,-132),new(416,31),"",20,border,TextAnchor.MiddleLeft,FontStyle.Bold);
             phase=Label("Phase",root,new(.5f,1),new(0,-42),new(490,44),"",29,cream,TextAnchor.MiddleCenter,FontStyle.Bold);var boss=Rect("Boss health",root,new(.5f,1),new(0,-93),new(620,55));bossHealth=boss.gameObject;ImageOn(boss,dark);bossLabel=Label("Boss name",boss,new(.5f,1),new(0,-14),new(580,27),"ЦИКЛОП",21,border,TextAnchor.MiddleCenter,FontStyle.Bold);var bar=Rect("Boss health track",boss,new(.5f,0),new(0,13),new(580,16));ImageOn(bar,new(.18f,.12f,.15f,1));bossFill=ImageOn(Rect("Boss fill",bar,new(.5f,.5f),Vector2.zero,new(580,16)),new(.64f,.19f,.17f,1));bossHealth.SetActive(false);
             currency=Label("Currency",root,new(1,1),new(-198,-43),new(365,57),"",23,cream,TextAnchor.MiddleRight,FontStyle.Bold);
-            notice=Label("Notification",root,new(.5f,.82f),Vector2.zero,new(920,50),"",26,cream,TextAnchor.MiddleCenter,FontStyle.Bold);
+            notice=Label("Notification",root,new(.5f,.82f),Vector2.zero,new(920,50),"",26,cream,TextAnchor.MiddleCenter,FontStyle.Bold);direction=Label("Travel direction",root,new(.5f,1),new(0,-95),new(56,56),"↑",42,border,TextAnchor.MiddleCenter,FontStyle.Bold);
             boons=Label("Boons",root,new(0,0),new(250,46),new(460,72),"",19,cream,TextAnchor.MiddleLeft);
             dash=Label("Controls",root,new(1,0),new(-256,35),new(480,50),"",18,cream,TextAnchor.MiddleRight);
             if(game.Run.Phase==RunPhase.Hub){
@@ -155,6 +156,11 @@ namespace Sigilla
             var choices=game.AvailableBoons().OrderBy(x=>((int)x+game.Run.ClearedEncounters*3)%7).Take(3).ToArray();
             for(int i=0;i<choices.Length;i++){var b=choices[i];var card=Rect("Boon "+b,p,new(.5f,.5f),new((i-1)*365,-36),new(340,270));ImageOn(card,new(.13f,.18f,.2f,1));Label("Name",card,new(.5f,1),new(0,-48),new(300,56),Boon(b),28,border,TextAnchor.MiddleCenter,FontStyle.Bold);Label("Description",card,new(.5f,.5f),new(0,8),new(296,106),Explanation(b),22,cream);ButtonAt(card,"Принять",new(0,-98),new(265,52),()=>game.ChooseBoon(b));}
         }
+        void OverlandRoutePrompts(){
+            GameObject Prompt(string name,string label,Action callback){var p=Rect(name,root,new(.5f,.23f),Vector2.zero,new(490,76));ImageOn(p,dark,true);ButtonAt(p,label,Vector2.zero,new(460,56),callback);return p.gameObject;}
+            if(game.Run.Route==RouteId.Challenge)routeBossPanel=Prompt("Cave exit prompt","E   К храму циклопа",game.EnterBoss);
+            else {routeSanctuaryPanel=Prompt("Grove road prompt","E   Священная роща",()=>game.ChooseRoute(RouteId.Sanctuary));routeChallengePanel=Prompt("Cavern road prompt","E   Пещера испытаний",()=>game.ChooseRoute(RouteId.Challenge));}
+        }
         void Route(){
             var bg=Shade();var p=Panel("Routes",bg,new(860,430));Label("Title",p,new(.5f,1),new(0,-48),new(810,58),"Путь вперёд",38,cream,TextAnchor.MiddleCenter,FontStyle.Bold);
             if(game.Run.Route==RouteId.Challenge){Label("Boss",p,new(.5f,.5f),new(0,40),new(740,76),"Пустынный двор за воротами. Там слышится рёв.",25,cream);ButtonAt(p,"К циклопу",new(0,-84),new(410,62),game.EnterBoss);}
@@ -195,11 +201,12 @@ namespace Sigilla
             currency.text="Оболы "+run.Obols+"    Угли "+run.Profile.embers;
             phase.text=run.Phase==RunPhase.Hub?"Остров возвращённых":run.Phase==RunPhase.Arrival?"Прибрежный город":run.Phase==RunPhase.Boss?"Циклоп":run.Phase==RunPhase.Encounter?"Волна "+game.Wave:"";
             var boss=game.Enemies.FirstOrDefault(e=>e&&e.type==CombatEnemy.Kind.Cyclops);if(bossHealth)bossHealth.SetActive(boss!=null&&run.Phase==RunPhase.Boss);if(boss){phase.text="Святилище Тартара";float fraction=boss.HP/boss.MaxHP;bossFill.rectTransform.sizeDelta=new(580*fraction,16);bossFill.rectTransform.anchoredPosition=new(-290*(1-fraction),0);bossLabel.text="ЦИКЛОП   "+Mathf.CeilToInt(boss.HP)+" / "+Mathf.CeilToInt(boss.MaxHP);}
-            notice.text=game.SaveError.Length>0?game.SaveError:game.Notice;
+            notice.text=game.SaveError.Length>0?game.SaveError:game.Notice.Length>0?game.Notice:game.LandObjective;
+            if(game.LandTransit)phase.text="Путь по Элладе";if(direction){var target=game.ObjectiveMarker;direction.gameObject.SetActive(target&&game.Hero);if(target&&game.Hero&&Camera.main){var a=Camera.main.WorldToScreenPoint(game.Hero.transform.position);var b=Camera.main.WorldToScreenPoint(target.position);var d=b-a;direction.rectTransform.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(-d.x,d.y)*Mathf.Rad2Deg);}}
             boons.text="Снаряжение: "+Relic(run.Phase==RunPhase.Hub?run.SelectedRelic:run.StartingRelic)+"\n"+string.Join(" • ",run.Boons.Select(Boon));
             dash.text="WASD  •  ЛКМ удар  •  ПКМ особый удар  •  Space рывок";
             if(power)power.text=run.IsCombat?(run.StartingRelic==RelicId.PoseidonTrident?"Волна Посейдона":"Круговой удар")+(game.PowerRemaining>0?"  "+game.PowerRemaining.ToString("0.0")+" с":"  ГОТОВ"):"";
-            if(departurePanel)departurePanel.SetActive(game.AtDeparture&&!currentMenu&&!currentPaused);if(cityPanel)cityPanel.SetActive(game.AtCityGate&&!currentPaused);if(coastPanel)coastPanel.SetActive(game.AtCoastGate&&!currentPaused);if(priestPanel)priestPanel.SetActive(game.AtPriest&&!currentPaused);if(merchantPanel)merchantPanel.SetActive(game.AtMerchant&&!currentPaused);if(bossPanel)bossPanel.SetActive(game.AtBossGate&&!currentPaused);
+            if(departurePanel)departurePanel.SetActive(game.AtDeparture&&!currentMenu&&!currentPaused);if(cityPanel)cityPanel.SetActive(game.AtCityGate&&!currentPaused);if(coastPanel)coastPanel.SetActive(game.AtCoastGate&&!currentPaused);if(priestPanel)priestPanel.SetActive(game.AtPriest&&!currentPaused);if(merchantPanel)merchantPanel.SetActive(game.AtMerchant&&!currentPaused);if(bossPanel)bossPanel.SetActive(game.AtBossGate&&!currentPaused);if(routeSanctuaryPanel)routeSanctuaryPanel.SetActive(game.AtSanctuaryRoute&&!currentPaused);if(routeChallengePanel)routeChallengePanel.SetActive(game.AtChallengeRoute&&!currentPaused);if(routeBossPanel)routeBossPanel.SetActive(game.AtBossGate&&!currentPaused);
         }
     }
 }

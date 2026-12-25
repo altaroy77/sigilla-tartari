@@ -33,3 +33,10 @@ sysinfo.txt
 
 # Local editor/agent skills - not game assets
 /.agents/
+
+# Local source downloads and regenerable test/import artifacts
+/ArtSource/CC0/
+__pycache__/
+*.blend1
+/Assets/InitTestScene*.unity
+/Assets/InitTestScene*.unity.meta

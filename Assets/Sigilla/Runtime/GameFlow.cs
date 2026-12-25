@@ -13,7 +13,11 @@ namespace Sigilla
         public List<CombatEnemy> Enemies {get;}=new();
         public RunSession Run {get;private set;}
         public HealthPool Health {get;private set;}
-        public bool CombatRunning=>Run!=null&&Run.IsCombat&&!paused&&!menu&&!loading;
+        public bool CombatRunning=>Run!=null&&Run.IsCombat&&!paused&&!menu&&!loading&&!LandTransit;
+        public MainlandWorld Mainland{get;private set;} public bool OnMainland=>Mainland!=null;public bool LandTransit=>landTarget!=null; Transform landTarget,combatCenter;string travelTitle="",ambienceRegion="";float ambienceCheck;
+        public Transform ObjectiveMarker=>LandTransit?landTarget:Run==null||!OnMainland?null:Run.Phase==RunPhase.RouteChoice?(Run.Route==RouteId.Challenge?zone.challengeExit:Nearer(zone.sanctuaryRouteGate,zone.challengeRouteGate)):Run.Phase==RunPhase.Sanctuary?zone.bossGate:null;
+        public string LandObjective=>LandTransit?travelTitle+"  •  "+Mathf.RoundToInt(Vector3.Distance(Hero.transform.position,landTarget.position))+" м":OnMainland&&Run.Phase==RunPhase.RouteChoice?(Run.Route==RouteId.Challenge?"Следуй к выходу из пещеры":"Следуй к развилке дорог"):"";
+        Transform Nearer(Transform a,Transform b)=>!a?b:!b?a:Vector3.Distance(Hero.transform.position,a.position)<Vector3.Distance(Hero.transform.position,b.position)?a:b;
         public int Wave {get;private set;} public string SanctuaryDialog {get;private set;}="" ;
         public string Notice {get;private set;}="";
         public string SaveError {get;private set;}="";
@@ -42,12 +46,12 @@ namespace Sigilla
         }
         void Start(){BindZone();Refresh();}
         void OnDestroy(){if(Instance==this){SceneManager.sceneLoaded-=Loaded;Time.timeScale=1;Instance=null;}}
-        void Loaded(Scene s,LoadSceneMode mode){BindZone();if(s.name=="Coast"&&Run.Phase==RunPhase.Arrival&&zone.arrival)Hero.SetSpawn(zone.arrival.position);Refresh();}
+        void Loaded(Scene s,LoadSceneMode mode){landTarget=null;combatCenter=null;BindZone();if(s.name=="Mainland"&&Run.Phase==RunPhase.Arrival&&zone.arrival)Hero.SetSpawn(zone.arrival.position);Refresh();}
         void BindZone(){
-            zone=FindFirstObjectByType<ZoneBindings>();
+            zone=FindFirstObjectByType<ZoneBindings>();Mainland=zone?zone.GetComponent<MainlandWorld>():null;
             if(!zone||!zone.hero)return;if(zone.rescuedPriest)zone.rescuedPriest.SetActive(Run.Profile.priestRescued);FindFirstObjectByType<HavenRestoration>()?.Apply(Run.Profile);
             zone.hero.Dashed+=Dash;zone.hero.Attacked+=Attack;zone.hero.PowerAttacked+=Power;zone.hero.AcceptInput=!menu&&!paused;zone.hero.GetComponentInChildren<CharacterMotion>()?.Equip(Run.Phase==RunPhase.Hub?Run.SelectedRelic:Run.StartingRelic);
-            audioDriver.SetAmbience(SceneManager.GetActiveScene().name);var follow=Camera.main?Camera.main.GetComponent<IsometricFollow>():null;if(follow)follow.enabled=!menu;
+            ambienceRegion=OnMainland?"Coast":SceneManager.GetActiveScene().name;audioDriver.SetAmbience(ambienceRegion);var follow=Camera.main?Camera.main.GetComponent<IsometricFollow>():null;if(follow)follow.enabled=!menu;
         }
         public void BeginGame(){menu=false;paused=false;var follow=Camera.main?Camera.main.GetComponent<IsometricFollow>():null;if(follow)follow.enabled=true;Refresh();}
         public void TogglePause(){if(menu||loading)return;paused=!paused;Time.timeScale=paused?0:1;Refresh();}
@@ -60,26 +64,32 @@ namespace Sigilla
         public bool AtCityGate=>Run.Phase==RunPhase.Arrival&&zone&&zone.cityGate&&Hero&&Vector3.Distance(Hero.transform.position,zone.cityGate.position)<2.7f;
         public bool AtPriest=>zone&&zone.priest&&Hero&&Vector3.Distance(Hero.transform.position,zone.priest.position)<2.6f;
         public bool AtMerchant=>zone&&zone.merchant&&Hero&&Vector3.Distance(Hero.transform.position,zone.merchant.position)<2.8f;
-        public bool AtBossGate=>zone&&zone.bossGate&&Hero&&Vector3.Distance(Hero.transform.position,zone.bossGate.position)<2.7f;
-        public void OpenSanctuaryDialog(string kind){if(Run.Phase!=RunPhase.Sanctuary||loading||paused)return;if((kind=="priest"&&AtPriest)||(kind=="merchant"&&AtMerchant)){SanctuaryDialog=kind;Refresh();}}
+        bool NearGate(Transform t,float d=2.7f)=>t&&Hero&&Flat(Hero.transform.position-t.position).sqrMagnitude<d*d;
+        public bool AtBossGate=>zone&&!LandTransit&&NearGate(Run.Route==RouteId.Challenge?zone.challengeExit:zone.bossGate);
+        public bool AtSanctuaryRoute=>OnMainland&&Run.Phase==RunPhase.RouteChoice&&Run.Route==RouteId.None&&NearGate(zone.sanctuaryRouteGate);
+        public bool AtChallengeRoute=>OnMainland&&Run.Phase==RunPhase.RouteChoice&&Run.Route==RouteId.None&&NearGate(zone.challengeRouteGate);
+        readonly RaycastHit[] moveHits=new RaycastHit[12];public bool CanMoveOnLand(Vector3 current,Vector3 candidate){if(OnMainland)return Mainland.CanWalk(current,candidate,CombatRunning&&combatCenter?combatCenter.position:(Vector3?)null);if(Run!=null&&Run.Phase==RunPhase.Hub){var point=new Vector3(candidate.x,current.y+2.3f,candidate.z);int count=Physics.RaycastNonAlloc(point,Vector3.down,moveHits,5.5f,~0,QueryTriggerInteraction.Ignore);float best=float.MaxValue,y=-99;for(int i=0;i<count;i++){var h=moveHits[i];if(!h.collider||h.collider is CharacterController||h.distance>=best)continue;best=h.distance;y=h.point.y;}return y>=-1.10f&&Mathf.Abs(y-current.y)<1.9f;}return true;}
+        public void OpenSanctuaryDialog(string kind){if(Run.Phase!=RunPhase.Sanctuary||loading||paused||LandTransit)return;if((kind=="priest"&&AtPriest)||(kind=="merchant"&&AtMerchant)){SanctuaryDialog=kind;Refresh();}}
         public void CloseSanctuaryDialog(){SanctuaryDialog="";Refresh();}
         public void OpenHubPriestDialog(){if(Run.Phase!=RunPhase.Hub||loading||paused||!Run.Profile.priestRescued||!AtPriest)return;SanctuaryDialog="hub-priest";Refresh();}
         public bool AtCoastGate=>Run.Phase==RunPhase.Arrival&&zone&&zone.coastGate&&Hero&&Vector3.Distance(Hero.transform.position,zone.coastGate.position)<2.7f;
         public void EnterFirstRoute(EntryRouteId route){
             if(loading||paused||!((route==EntryRouteId.CityRuins&&AtCityGate)||(route==EntryRouteId.RockyCoast&&AtCoastGate)))return;
-            if(Run.ChooseEntry(route)){loading=true;Refresh();StartCoroutine(Travel(route==EntryRouteId.CityRuins?"CityRuins":"RockyCoast"));}
+            if(Run.ChooseEntry(route)){BeginLand(route==EntryRouteId.CityRuins?zone.encounter:zone.coastalEncounter,route==EntryRouteId.CityRuins?"Следуй в разрушенный квартал":"Следуй вдоль скал");}
         }
+        void BeginLand(Transform target,string objective){landTarget=target;travelTitle=objective;combatCenter=null;Refresh();}
+        void UpdateLand(){if(!OnMainland||!Hero||menu||paused||loading)return;ambienceCheck-=Time.deltaTime;if(ambienceCheck<=0){ambienceCheck=.65f;var region=Mainland.RegionName(Hero.transform.position);if(region!=ambienceRegion){ambienceRegion=region;audioDriver.SetAmbience(region);}}if(!landTarget||!NearGate(landTarget,4.0f))return;landTarget=null;travelTitle="";if(Run.Phase==RunPhase.Encounter)StartEncounter(Run.Route==RouteId.Challenge);else if(Run.Phase==RunPhase.Sanctuary){Health.Heal(25);Notify("Священная роща - передышка");Refresh();}else if(Run.Phase==RunPhase.Boss)BeginBossRoom();}
         IEnumerator Travel(string scene){
             for(float t=0;t<.68f;t+=Time.unscaledDeltaTime){hud.SetFade(Mathf.SmoothStep(0,1,t/.68f));yield return null;}hud.SetFade(1);
             var operation=SceneManager.LoadSceneAsync(scene);while(!operation.isDone)yield return null;
             // Bind/position the player before revealing the new location.
             yield return null;
             for(float t=0;t<.72f;t+=Time.unscaledDeltaTime){hud.SetFade(1-Mathf.SmoothStep(0,1,t/.72f));yield return null;}
-            hud.SetFade(0);loading=false;if(Run.Phase==RunPhase.Encounter)StartEncounter(Run.Route==RouteId.Challenge);else if(Run.Phase==RunPhase.Boss)BeginBossRoom();else if(Run.Phase==RunPhase.Sanctuary)Notify("Священная роща - передышка");Refresh();
+            hud.SetFade(0);loading=false;Refresh();
         }
         public void Depart(){
             if(loading||menu||paused||!AtDeparture||!Run.Begin())return;
-            Health=new HealthPool(Run.Profile.StartingHealth,1.7f,3.8f);nextPower=0;menu=false;loading=true;Refresh();Sfx("depart");StartCoroutine(Travel("Coast"));
+            Health=new HealthPool(Run.Profile.StartingHealth,1.7f,3.8f);nextPower=0;menu=false;loading=true;Refresh();Sfx("depart");StartCoroutine(Travel("Mainland"));
         }
         void Update(){
             if(Run==null)return;
@@ -88,14 +98,14 @@ namespace Sigilla
                         if(!menu&&!paused&&!loading&&k!=null&&k.eKey.wasPressedThisFrame){
                 if(Run.Phase==RunPhase.Hub){if(SanctuaryDialog.Length>0)CloseSanctuaryDialog();else if(AtDeparture)Depart();else if(Run.Profile.priestRescued&&AtPriest)OpenHubPriestDialog();}
                 else if(AtCityGate)EnterFirstRoute(EntryRouteId.CityRuins);
-                else if(AtCoastGate)EnterFirstRoute(EntryRouteId.RockyCoast);else if(Run.Phase==RunPhase.Sanctuary){if(SanctuaryDialog.Length>0)CloseSanctuaryDialog();else if(AtPriest)OpenSanctuaryDialog("priest");else if(AtMerchant)OpenSanctuaryDialog("merchant");else if(AtBossGate)EnterBoss();}
+                else if(AtCoastGate)EnterFirstRoute(EntryRouteId.RockyCoast);else if(Run.Phase==RunPhase.RouteChoice){if(AtSanctuaryRoute)ChooseRoute(RouteId.Sanctuary);else if(AtChallengeRoute)ChooseRoute(RouteId.Challenge);else if(Run.Route==RouteId.Challenge&&AtBossGate)EnterBoss();}else if(Run.Phase==RunPhase.Sanctuary&&!LandTransit){if(SanctuaryDialog.Length>0)CloseSanctuaryDialog();else if(AtPriest)OpenSanctuaryDialog("priest");else if(AtMerchant)OpenSanctuaryDialog("merchant");else if(AtBossGate)EnterBoss();}
             }
-            if(CombatRunning){Health.Tick(Time.deltaTime);Hero.dashCooldown=CombatRules.DashCooldown(Run);Hero.attackCooldown=CombatRules.WeaponCooldown(Run);}
+            UpdateLand();if(CombatRunning){Health.Tick(Time.deltaTime);Hero.dashCooldown=CombatRules.DashCooldown(Run);Hero.attackCooldown=CombatRules.WeaponCooldown(Run);}
             if(noticeTime>0){noticeTime-=Time.deltaTime;if(noticeTime<=0)Notice="";}
             hud.UpdateHud();
         }
         void Refresh(){
-            if(Hero)Hero.AcceptInput=!paused&&!menu&&!loading&&SanctuaryDialog.Length==0&&(Run.Phase==RunPhase.Hub||Run.Phase==RunPhase.Arrival||Run.IsCombat||Run.Phase==RunPhase.Sanctuary);
+            if(Hero)Hero.AcceptInput=!paused&&!menu&&!loading&&SanctuaryDialog.Length==0&&(Run.Phase==RunPhase.Hub||Run.Phase==RunPhase.Arrival||Run.IsCombat||Run.Phase==RunPhase.Sanctuary||Run.Phase==RunPhase.RouteChoice);
             if(audioDriver)audioDriver.SetPaused(paused||menu);
             if(hud)hud.Rebuild(menu,paused,loading);
         }
@@ -104,7 +114,7 @@ namespace Sigilla
         void StartEncounter(bool challenge){
             if(!zone||!Hero)return;
             Enemies.Clear();Wave=0;targetWaves=challenge?2:3;waveScheduled=false;
-            var center=challenge?zone.challenge:Run.EntryRoute==EntryRouteId.RockyCoast?zone.coastalEncounter:zone.encounter;Hero.SetSpawn(center.position);SpawnWave();Refresh();
+            var center=challenge?zone.challenge:Run.EntryRoute==EntryRouteId.RockyCoast?zone.coastalEncounter:zone.encounter;combatCenter=center;Hero.SetCheckpoint(center.position);SpawnWave();Refresh();
         }
         void SpawnWave(){
             if(!CombatRunning)return;Wave++;waveScheduled=false;
@@ -136,19 +146,19 @@ namespace Sigilla
         void AddBoonHealth(BoonId b){if(b==BoonId.Vitality)Health.IncreaseMaximum(25);}
         public void ChooseBoon(BoonId b){if(Run.ChooseBoon(b)){AddBoonHealth(b);Sfx("blessing");Refresh();}}
         public void ChooseRoute(RouteId route){
-            if(!Run.ChooseRoute(route))return;
-            loading=true;if(route==RouteId.Sanctuary)Health.Heal(25);Refresh();StartCoroutine(Travel(route==RouteId.Sanctuary?"Sanctuary":"Cave"));
+            if(!OnMainland||!((route==RouteId.Sanctuary&&AtSanctuaryRoute)||(route==RouteId.Challenge&&AtChallengeRoute))||!Run.ChooseRoute(route))return;
+            BeginLand(route==RouteId.Sanctuary?zone.sanctuary:zone.challenge,route==RouteId.Sanctuary?"Дойди до священной рощи":"Дойди до пещеры");
         }
         public void Buy(BoonId b){if(Run.Purchase(b,5)){AddBoonHealth(b);Sfx("blessing");Refresh();}}
         bool receivedBlessing;
         public void Bless(BoonId b){if(receivedBlessing)return;if(Run.ReceiveBlessing(b)){receivedBlessing=true;AddBoonHealth(b);Sfx("blessing");Refresh();}}
         public bool CanBless=>!receivedBlessing;
         public void EnterBoss(){
-            if(Run.Phase==RunPhase.Sanctuary&&!AtBossGate&&SanctuaryDialog.Length==0)return;if(!Run.EnterBoss())return;SanctuaryDialog="";loading=true;Refresh();StartCoroutine(Travel("BossTemple")); } void BeginBossRoom(){ Hero.SetSpawn(zone.boss.position+new Vector3(0,0,-6));SpawnEnemy(CombatEnemy.Kind.Cyclops,zone.boss.position+new Vector3(0,0,4),1);Notify("Циклоп");Sfx("wave");Refresh();
+            if(!OnMainland||!AtBossGate||!Run.EnterBoss())return;SanctuaryDialog="";BeginLand(zone.boss,"Дойди до святилища циклопа"); } void BeginBossRoom(){ combatCenter=zone.boss;Hero.SetCheckpoint(zone.boss.position);SpawnEnemy(CombatEnemy.Kind.Cyclops,zone.boss.position+new Vector3(0,0,4),1);Notify("Циклоп");Sfx("wave");Refresh();
         }
         public void ReturnToHaven(){
             if(!Run.ReturnToHub())return;
-            receivedBlessing=false;SanctuaryDialog="";Enemies.Clear();loading=true;Health=new HealthPool(Run.Profile.StartingHealth,1.7f,3.8f);Refresh();StartCoroutine(Travel("Haven"));
+            receivedBlessing=false;SanctuaryDialog="";landTarget=null;combatCenter=null;Enemies.Clear();loading=true;Health=new HealthPool(Run.Profile.StartingHealth,1.7f,3.8f);Refresh();StartCoroutine(Travel("Haven"));
         }
         void Attack(Vector3 aim){
             if(!CombatRunning){Sfx("slash");return;}if(Time.time<nextAttack)return;

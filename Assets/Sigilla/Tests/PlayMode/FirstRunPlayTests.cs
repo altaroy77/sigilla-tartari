@@ -17,10 +17,10 @@ namespace Sigilla.Tests
             var data=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
             Assert.IsTrue(ExecuteEvents.Execute(o,data,ExecuteEvents.pointerClickHandler),n+" did not handle click");
         }
-        IEnumerator WaitFor(System.Func<bool> condition,float timeout=8){
+        IEnumerator WaitFor(System.Func<bool> condition,float timeout=8,[System.Runtime.CompilerServices.CallerLineNumber]int line=0){
             float end=Time.realtimeSinceStartup+timeout;
             while(!condition()&&Time.realtimeSinceStartup<end)yield return null;
-            Assert.IsTrue(condition(),"Timed out");
+            Assert.IsTrue(condition(),"Timed out at test line "+line+"; phase="+(Flow?Flow.Run.Phase.ToString():"none")+"; hero="+(Flow&&Flow.Hero?Flow.Hero.transform.position.ToString():"none")+"; enemy count="+(Flow?Flow.Enemies.Count:0));
         }
         [UnitySetUp]public IEnumerator SetUp(){
             System.Environment.SetEnvironmentVariable("SIGILLA_QA_PROFILE",QaPath);
@@ -38,7 +38,7 @@ namespace Sigilla.Tests
             var zone=Object.FindFirstObjectByType<ZoneBindings>();
             Flow.Hero.Warp(zone.departure.position+Vector3.up*.15f);
             Assert.IsTrue(Flow.AtDeparture);Flow.Depart();
-            yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Coast"&&Flow.Hero&&Flow.Hero.AcceptInput);Assert.AreEqual(RunPhase.Arrival,Flow.Run.Phase);Assert.AreEqual(0,Flow.Enemies.Count);var coast=Object.FindFirstObjectByType<ZoneBindings>();Flow.Hero.Warp((entry==EntryRouteId.CityRuins?coast.cityGate:coast.coastGate).position);Flow.EnterFirstRoute(entry);yield return WaitFor(()=>Flow.Enemies.Count>0);
+            yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Mainland"&&Flow.Hero&&Flow.Hero.AcceptInput);Assert.AreEqual(RunPhase.Arrival,Flow.Run.Phase);Assert.AreEqual(0,Flow.Enemies.Count);var coast=Object.FindFirstObjectByType<ZoneBindings>();var hero=Flow.Hero;Flow.Hero.Warp((entry==EntryRouteId.CityRuins?coast.cityGate:coast.coastGate).position);Flow.EnterFirstRoute(entry);Assert.IsTrue(Flow.LandTransit);Assert.AreEqual(0,Flow.Enemies.Count);Flow.Hero.Warp((entry==EntryRouteId.CityRuins?coast.encounter:coast.coastalEncounter).position+Vector3.up*.15f);yield return WaitFor(()=>Flow.Enemies.Count>0);Assert.AreSame(hero,Flow.Hero);Assert.AreEqual("Mainland",SceneManager.GetActiveScene().name);
             Assert.AreEqual(RunPhase.Encounter,Flow.Run.Phase);
         }
         IEnumerator ClearWaves(){
@@ -54,21 +54,63 @@ namespace Sigilla.Tests
             // The first actual player strike has the expected cooldown and reduces a real enemy.
             var e=Flow.Enemies.First(x=>x.type==CombatEnemy.Kind.Soldier);
             Flow.Hero.Warp(e.transform.position+Vector3.forward*1.35f);
-            float before=e.HP;var mouse=InputSystem.AddDevice<Mouse>("SigillaAttackTest");try{var aim=Camera.main.WorldToScreenPoint(new Vector3(e.transform.position.x,Flow.Hero.transform.position.y,e.transform.position.z));var input=new MouseState{position=new Vector2(aim.x,aim.y)};InputSystem.QueueStateEvent(mouse,input.WithButton(MouseButton.Left));yield return WaitFor(()=>e.HP<before,2);InputSystem.QueueStateEvent(mouse,input);yield return null;}finally{if(mouse.added)InputSystem.RemoveDevice(mouse);}
+            yield return WaitFor(()=>Vector3.Distance(Camera.main.transform.position,Flow.Hero.transform.position+Camera.main.GetComponent<IsometricFollow>().offset)<.65f,3);yield return null;float before=e.HP;var mouse=InputSystem.AddDevice<Mouse>("SigillaAttackTest");try{var aim=Camera.main.WorldToScreenPoint(new Vector3(e.transform.position.x,Flow.Hero.transform.position.y,e.transform.position.z));Assert.IsTrue(aim.x>=0&&aim.x<Screen.width&&aim.y>=0&&aim.y<Screen.height,"Enemy must be in the actual game view");var input=new MouseState{position=new Vector2(aim.x,aim.y)};InputSystem.QueueStateEvent(mouse,input);yield return null;InputSystem.QueueStateEvent(mouse,input.WithButton(MouseButton.Left));yield return WaitFor(()=>e.HP<before,2);InputSystem.QueueStateEvent(mouse,input);yield return null;}finally{if(mouse.added)InputSystem.RemoveDevice(mouse);}
             float after=e.HP;Flow.Hero.Attacked.Invoke(Vector3.back);Assert.AreEqual(after,e.HP);
-            yield return new WaitForSeconds(.51f);Flow.Hero.Warp(e.transform.position+Vector3.forward*1.35f);var special=InputSystem.AddDevice<Mouse>("SigillaPowerTest");try{var aim=Camera.main.WorldToScreenPoint(e.transform.position);var input=new MouseState{position=new Vector2(aim.x,aim.y)};InputSystem.QueueStateEvent(special,input.WithButton(MouseButton.Right));yield return WaitFor(()=>e.HP<after&&Flow.PowerRemaining>0,2);float powerHp=e.HP;InputSystem.QueueStateEvent(special,input);yield return null;InputSystem.QueueStateEvent(special,input.WithButton(MouseButton.Right));yield return new WaitForSeconds(.25f);Assert.AreEqual(powerHp,e.HP);Assert.Greater(Flow.PowerRemaining,0);}finally{if(special.added)InputSystem.RemoveDevice(special);}
+            yield return new WaitForSeconds(.51f);Flow.Hero.Warp(e.transform.position+Vector3.forward*1.35f);yield return WaitFor(()=>Vector3.Distance(Camera.main.transform.position,Flow.Hero.transform.position+Camera.main.GetComponent<IsometricFollow>().offset)<.65f,3);var special=InputSystem.AddDevice<Mouse>("SigillaPowerTest");try{var aim=Camera.main.WorldToScreenPoint(new Vector3(e.transform.position.x,Flow.Hero.transform.position.y,e.transform.position.z));var input=new MouseState{position=new Vector2(aim.x,aim.y)};InputSystem.QueueStateEvent(special,input);yield return null;InputSystem.QueueStateEvent(special,input.WithButton(MouseButton.Right));yield return WaitFor(()=>e.HP<after&&Flow.PowerRemaining>0,2);float powerHp=e.HP;InputSystem.QueueStateEvent(special,input);yield return null;InputSystem.QueueStateEvent(special,input.WithButton(MouseButton.Right));yield return new WaitForSeconds(.25f);Assert.AreEqual(powerHp,e.HP);Assert.Greater(Flow.PowerRemaining,0);}finally{if(special.added)InputSystem.RemoveDevice(special);}
             Flow.TogglePause();Assert.AreEqual(0,Time.timeScale);yield return new WaitForSecondsRealtime(.1f);Flow.TogglePause();Assert.AreEqual(1,Time.timeScale);
             yield return ClearWaves();Flow.ChooseBoon(BoonId.TidalStrike);Assert.AreEqual(RunPhase.RouteChoice,Flow.Run.Phase);
-            Flow.ChooseRoute(RouteId.Sanctuary);yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Sanctuary"&&Flow.Hero&&Flow.Hero.AcceptInput);Assert.AreEqual(RunPhase.Sanctuary,Flow.Run.Phase);var priest=GameObject.Find("Grove priest").GetComponentInChildren<CharacterMotion>();Assert.IsTrue(priest.animator.avatar.isValid);yield return WaitFor(()=>priest.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"),2);
+            var region=Object.FindFirstObjectByType<ZoneBindings>();Flow.Hero.Warp(region.sanctuaryRouteGate.position+Vector3.up*.1f);Flow.ChooseRoute(RouteId.Sanctuary);Assert.IsTrue(Flow.LandTransit);Flow.Hero.Warp(region.sanctuary.position+Vector3.up*.1f);yield return WaitFor(()=>!Flow.LandTransit&&Flow.Hero&&Flow.Hero.AcceptInput);Assert.AreEqual("Mainland",SceneManager.GetActiveScene().name);Assert.AreEqual(RunPhase.Sanctuary,Flow.Run.Phase);var priest=GameObject.Find("Grove priest").GetComponentInChildren<CharacterMotion>();Assert.IsTrue(priest.animator.avatar.isValid);yield return WaitFor(()=>priest.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"),2);
             Flow.Bless(BoonId.ChainLightning);Assert.IsTrue(Flow.Run.HasBoon(BoonId.ChainLightning));
             int obols=Flow.Run.Obols;Flow.Buy(BoonId.Vitality);Assert.AreEqual(obols-5,Flow.Run.Obols);Assert.AreEqual(125,Flow.Health.MaxHealth);
-            var safe=Object.FindFirstObjectByType<ZoneBindings>();Flow.Hero.Warp(safe.bossGate.position);Flow.EnterBoss();yield return WaitFor(()=>Flow.Enemies.Count==1&&SceneManager.GetActiveScene().name=="BossTemple");Assert.AreEqual(RunPhase.Boss,Flow.Run.Phase);Assert.AreEqual(1,Flow.Enemies.Count);Assert.IsTrue(Flow.Enemies[0].GetComponentInChildren<CharacterMotion>().animator.avatar.isValid);
+            var safe=Object.FindFirstObjectByType<ZoneBindings>();Flow.Hero.Warp(safe.bossGate.position);Flow.EnterBoss();Assert.IsTrue(Flow.LandTransit);Flow.Hero.Warp(Object.FindFirstObjectByType<ZoneBindings>().boss.position+Vector3.back*3);yield return WaitFor(()=>Flow.Enemies.Count==1&&SceneManager.GetActiveScene().name=="Mainland");Assert.AreEqual(RunPhase.Boss,Flow.Run.Phase);Assert.AreEqual(1,Flow.Enemies.Count);Assert.IsTrue(Flow.Enemies[0].GetComponentInChildren<CharacterMotion>().animator.avatar.isValid);
             Flow.Enemies[0].Hit(1000,Flow.Hero.transform.position);Assert.AreEqual(RunPhase.Won,Flow.Run.Phase);
             Assert.IsTrue(Flow.Run.Profile.IsUnlocked(RelicId.PoseidonTrident));
             Flow.ReturnToHaven();yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Haven"&&Flow.Hero!=null);
             Assert.AreEqual(RunPhase.Hub,Flow.Run.Phase);Assert.IsFalse(Flow.Run.HasBoon(BoonId.ChainLightning));
             var store=new ProfileStore(QaPath);Assert.IsTrue(store.TryLoad(out var data,out var message),message);
             Assert.IsTrue(data.IsUnlocked(RelicId.PoseidonTrident));Assert.IsTrue(data.priestRescued);Assert.GreaterOrEqual(data.embers,4);
+        }
+        IEnumerator WalkToward(Keyboard k,Vector3 target,float tolerance=.67f,float timeout=8){
+            float end=Time.realtimeSinceStartup+timeout;while(Time.realtimeSinceStartup<end){var p=Flow.Hero.transform.position;var d=target-p;d.y=0;if(d.magnitude<tolerance)break;d.Normalize();var cam=Camera.main.transform;var forward=cam.forward;forward.y=0;forward.Normalize();var right=cam.right;right.y=0;right.Normalize();var x=Vector3.Dot(d,right);var y=Vector3.Dot(d,forward);var keys=new System.Collections.Generic.List<Key>();if(Mathf.Abs(x)>.38f)keys.Add(x>0?Key.D:Key.A);if(Mathf.Abs(y)>.38f)keys.Add(y>0?Key.W:Key.S);InputSystem.QueueStateEvent(k,new KeyboardState(keys.ToArray()));yield return null;}
+            InputSystem.QueueStateEvent(k,new KeyboardState());var final=target-Flow.Hero.transform.position;final.y=0;Assert.Less(final.magnitude,tolerance+.15f,"Walk failed toward "+target+" from "+Flow.Hero.transform.position);yield return null;
+        }
+        [UnityTest]public IEnumerator WalkFromIslandToFirstEncounterWithoutMainlandReload(){
+            Click("ВОССТАТЬ");var k=InputSystem.AddDevice<Keyboard>("SigillaRouteWalkTest");try{
+             InputSystem.QueueStateEvent(k,new KeyboardState(Key.S,Key.A));yield return WaitFor(()=>Flow.AtDeparture,6);InputSystem.QueueStateEvent(k,new KeyboardState());yield return null;InputSystem.QueueStateEvent(k,new KeyboardState(Key.E));yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Mainland"&&Flow.Hero.AcceptInput,10);InputSystem.QueueStateEvent(k,new KeyboardState());yield return null;
+             var hero=Flow.Hero;var z=Object.FindFirstObjectByType<ZoneBindings>();Assert.IsFalse(Flow.CanMoveOnLand(hero.transform.position,new Vector3(0,0,-22)),"The sea should not be walkable");
+             yield return WalkToward(k,new Vector3(0,0,-6));yield return WalkToward(k,new Vector3(-2,0,-1));yield return WalkToward(k,z.cityGate.position,1.3f);Assert.IsTrue(Flow.AtCityGate);InputSystem.QueueStateEvent(k,new KeyboardState(Key.E));yield return WaitFor(()=>Flow.LandTransit);InputSystem.QueueStateEvent(k,new KeyboardState());yield return null;
+             var road=GameObject.Find("Mainland_Port_to_City");Assert.IsNotNull(road);var v=road.GetComponent<MeshFilter>().sharedMesh.vertices;for(int row=0;row<v.Length/7;row+=5){if(!Flow.LandTransit)break;var point=road.transform.TransformPoint(v[row*7+3]);yield return WalkToward(k,point,.8f,5);}yield return WaitFor(()=>!Flow.LandTransit&&Flow.Enemies.Count>0,5);Assert.AreSame(hero,Flow.Hero);Assert.AreEqual("Mainland",SceneManager.GetActiveScene().name);Assert.IsFalse(Flow.CanMoveOnLand(z.encounter.position,z.encounter.position+Vector3.right*16));
+            }finally{if(k.added)InputSystem.RemoveDevice(k);}
+        }
+        [UnityTest]public IEnumerator NationalGeographyAndPhysicalCountryRoutes(){
+            Click("ВОССТАТЬ");var z=Object.FindFirstObjectByType<ZoneBindings>();Flow.Hero.Warp(z.departure.position+Vector3.up*.15f);Flow.Depart();
+            yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Mainland"&&Flow.Hero.AcceptInput,10);
+            var world=Flow.Mainland;var map=Object.FindFirstObjectByType<CountryMap>();Assert.IsNotNull(map);
+            Assert.GreaterOrEqual(world.countryTerrain.Length,100);Assert.AreEqual(30,map.regions.Length);
+            Assert.AreEqual(16,map.routes.Count(r=>!r.bySea));Assert.AreEqual(17,map.routes.Count(r=>r.bySea));
+            foreach(var region in map.regions){Assert.IsTrue(world.TryGround(region.anchor.position,out var hit),region.label);Assert.Greater(hit.point.y,-.54f,region.label);}
+            var sea=new Vector3((25.10f-22.112f)/.00314f,0,(38.20f-37.027f)/.0025f);
+            Assert.IsFalse(world.CanWalk(world.harbor.position,sea,null),"Open Aegean sea must not be walkable");
+            int tested=0;foreach(var route in map.routes.Where(r=>!r.bySea)){var path=route.centerline;Assert.Greater(path.Length,2,route.origin);
+                for(int i=1;i<path.Length;i++){Assert.Less(Vector3.Distance(path[i],path[i-1]),2.3f,route.origin+" gap "+i);Assert.IsTrue(world.CanWalk(path[i-1],path[i],null),route.origin+" to "+route.destination+" step "+i);tested++;}
+                yield return null;
+            }Assert.Greater(tested,10000);
+            Assert.GreaterOrEqual(world.countryLakes.Length,15);
+            foreach(var lake in world.countryLakes){bool checkedLake=false;float x0=lake.outline.Min(v=>v.x),x1=lake.outline.Max(v=>v.x),z0=lake.outline.Min(v=>v.y),z1=lake.outline.Max(v=>v.y);
+                for(int i=0;i<8&&!checkedLake;i++)for(int j=0;j<8&&!checkedLake;j++){var p=new Vector3(Mathf.Lerp(x0,x1,(i+.5f)/8),lake.waterLevel,Mathf.Lerp(z0,z1,(j+.5f)/8));if(lake.Contains(p)){Assert.IsFalse(world.CanWalk(p,p,null),lake.label);checkedLake=true;}}
+                Assert.IsTrue(checkedLake,lake.label);
+            }
+            var water=GameObject.Find("Greek natural inland water");Assert.IsNotNull(water);foreach(var f in water.GetComponentsInChildren<MeshFilter>())Assert.Greater(f.sharedMesh.GetIndexCount(0),0u,f.name+" water surface");
+            // Compare all four local-to-national land joins, without ignoring elevation discontinuities.
+            int seams=0;for(int e=0;e<4;e++)for(int i=0;i<65;i++){float t=i/64f;Vector3 p,q;if(e<2){float x=e==0?-95:95,zp=Mathf.Lerp(-70,190,t);p=new Vector3(x-.01f,0,zp);q=new Vector3(x+.01f,0,zp);}else{float x=Mathf.Lerp(-95,95,t),zp=e==2?-70:190;p=new Vector3(x,0,zp-.01f);q=new Vector3(x,0,zp+.01f);}
+                if(world.TryGround(p,out var a)&&world.TryGround(q,out var b)&&a.point.y>-.54f&&b.point.y>-.54f){Assert.Less(Mathf.Abs(a.point.y-b.point.y),.15f,"map seam "+p);seams++;}}
+            Assert.Greater(seams,80);
+            // Real walking across the Messenian regional boundary and back into the named national landscape.
+            var cross=map.routes.First(r=>r.origin=="Messenia"&&r.destination=="Laconia").centerline;
+            int edge=System.Array.FindIndex(cross,p=>p.x>95.2f);Assert.Greater(edge,8);Flow.Hero.Warp(cross[edge-8]+Vector3.up*.1f);
+            var kb=InputSystem.AddDevice<Keyboard>("NationalWalkTest");try{for(int i=edge-6;i<Mathf.Min(cross.Length,edge+12);i+=2)yield return WalkToward(kb,cross[i],.7f,5);}finally{if(kb.added)InputSystem.RemoveDevice(kb);}
+            Assert.Greater(Flow.Hero.transform.position.x,95);Assert.AreEqual("Mainland",SceneManager.GetActiveScene().name);
+            var cave=Object.FindFirstObjectByType<CaveCutaway>();Assert.IsNotNull(cave);Flow.Hero.Warp(world.cave.position+Vector3.up*.1f);yield return WaitFor(()=>!cave.roof.enabled,2);Flow.Hero.Warp(world.harbor.position+Vector3.up*.1f);yield return WaitFor(()=>cave.roof.enabled,2);
         }
         [UnityTest]public IEnumerator HavenBuildingsReflectPersistentResidents(){
             var state=Object.FindFirstObjectByType<HavenRestoration>();Assert.IsNotNull(state);
@@ -99,15 +141,17 @@ namespace Sigilla.Tests
             }finally{if(keyboard.added)InputSystem.RemoveDevice(keyboard);}
         }
         [UnityTest]public IEnumerator ChallengeBranchAndDefeat(){
-            yield return Depart(EntryRouteId.RockyCoast);yield return ClearWaves();Flow.ChooseBoon(BoonId.QuickStep);Flow.ChooseRoute(RouteId.Challenge);
-            Assert.AreEqual(RouteId.Challenge,Flow.Run.Route);yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Cave"&&Flow.Enemies.Count>0);yield return ClearWaves();
-            Flow.ChooseBoon(BoonId.DashWave);Flow.EnterBoss();yield return WaitFor(()=>Flow.Enemies.Count==1&&SceneManager.GetActiveScene().name=="BossTemple");Assert.AreEqual(RunPhase.Boss,Flow.Run.Phase);
+            yield return Depart(EntryRouteId.RockyCoast);yield return ClearWaves();Flow.ChooseBoon(BoonId.QuickStep);var region=Object.FindFirstObjectByType<ZoneBindings>();Flow.Hero.Warp(region.challengeRouteGate.position+Vector3.up*.1f);Flow.ChooseRoute(RouteId.Challenge);Assert.IsTrue(Flow.LandTransit);Flow.Hero.Warp(region.challenge.position+Vector3.up*.1f);
+            Assert.AreEqual(RouteId.Challenge,Flow.Run.Route);yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Mainland"&&Flow.Enemies.Count>0);yield return ClearWaves();
+            Flow.ChooseBoon(BoonId.DashWave);Flow.Hero.Warp(region.challengeExit.position+Vector3.up*.1f);Flow.EnterBoss();Assert.IsTrue(Flow.LandTransit);Flow.Hero.Warp(Object.FindFirstObjectByType<ZoneBindings>().boss.position+Vector3.back*3);yield return WaitFor(()=>Flow.Enemies.Count==1&&SceneManager.GetActiveScene().name=="Mainland");Assert.AreEqual(RunPhase.Boss,Flow.Run.Phase);
             Flow.MonsterStrike(Flow.Hero.transform.position,2,10000);Assert.AreEqual(RunPhase.Lost,Flow.Run.Phase);
             Flow.ReturnToHaven();yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Haven");
             Assert.AreEqual(RunPhase.Hub,Flow.Run.Phase);Assert.IsFalse(Flow.Run.Profile.IsUnlocked(RelicId.PoseidonTrident));Assert.AreEqual(0,Flow.Run.Boons.Count);
         }
     }
 }
+
+
 
 
 

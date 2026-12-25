@@ -13,3 +13,11 @@ A coherent original painted 3D language, rather than realistic photographs on si
 ## Acceptance
 
 Compare full scenes at the ordinary player-camera size, not only isolated models. Inspect the temple exterior and nave, boat transition, both first roads, the sacred grove and cave, and the large boss. Preserve visible attack warning contrast, player recognition and readable HUD. Check physical placement, walking, collision, animated travel, frame rate and both permanent and temporary progression. A working executable with placeholder art is not the final demo.
+
+## Geographic world
+
+The main expedition is a single connected landmass, not a series of fenced or isolated islands. The national relief covers mainland Greece, the Peloponnese and the Aegean archipelago, while the first playable region adapts the real Messenian Gulf and inland hills. The national terrain is built from a physically connected terrain mesh atlas. Only the first Messenian expedition has authored encounters, quest progression, and detailed location content; the remaining regions are territorial foundations for later content. Preserve the geography as further regions are authored. Source data, bounds and checksums are recorded under Assets/Sigilla/Art/Geography/provenance.json. The distinct temple island is fictional and remains the home base; the small sanctuary boat and the separate working harbor cargo boat have independent geometry and layouts.
+
+## Painted surfaces
+
+The original four-material painted atlas uses generated brushwork for plaster, limestone, cedar and terracotta, not photographs or copied game art. The source is ArtSource/Environment/PaintedMaterialAtlas.png; prepare_painted_atlas.py creates tileable pigment maps, and PaintedMaterialPass assigns them to the intended architectural materials while retaining their separate palette.

@@ -1,0 +1,11 @@
+{
+  "width": 800,
+  "height": 640,
+  "lonMin": 18.9,
+  "lonMax": 29.8,
+  "latMin": 34.15,
+  "latMax": 42.15,
+  "units": "decimetres little endian int32; row 0 south, columns east",
+  "dataset": "Mapzen Terrain Tiles Terrarium z9",
+  "sha256": "782b8cf9ff53f66c92ff3ab08b3d7dc5919a43cbab2a1dba6ddbcb355d2ed613"
+}

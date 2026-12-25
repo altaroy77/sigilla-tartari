@@ -30,6 +30,7 @@ namespace Sigilla
             controller.height=1.86f;controller.radius=.30f;controller.center=new(0,.94f,0);controller.stepOffset=.42f;controller.slopeLimit=50;controller.skinWidth=.045f;controller.minMoveDistance=0;
         }
         public void SetSpawn(Vector3 p){spawnPosition=p;Warp(p);}
+        public void SetCheckpoint(Vector3 p){spawnPosition=p;}
         public void Warp(Vector3 p){controller.enabled=false;transform.position=p;controller.enabled=true;verticalVelocity=0;dashTime=0;pendingStrike=-1;pendingPower=false;}
         Vector3 LocalToWorld(Vector2 move) {
             if(!view)view=Camera.main;
@@ -57,7 +58,8 @@ namespace Sigilla
             }
             if(pendingStrike>=0&&Time.time>=pendingStrike){if(AcceptInput&&!IsDashing){if(pendingPower)PowerAttacked?.Invoke(strikeDirection);else Attacked?.Invoke(strikeDirection);}pendingStrike=-1;pendingPower=false;}if(controller.isGrounded&&verticalVelocity<0)verticalVelocity=-2;else verticalVelocity-=22*Time.deltaTime;
             if(IsDashing){movement=dashDir*dashSpeed;dashTime-=Time.deltaTime;}else movement*=speed;
-            controller.Move((movement+Vector3.up*verticalVelocity)*Time.deltaTime);
+            var horizontal=movement*Time.deltaTime;var game=GameFlow.Instance;if(game&&horizontal.sqrMagnitude>.000001f){var p=transform.position;if(!game.CanMoveOnLand(p,p+horizontal)){var x=new Vector3(horizontal.x,0,0);var z=new Vector3(0,0,horizontal.z);horizontal=game.CanMoveOnLand(p,p+x)?x:game.CanMoveOnLand(p,p+z)?z:Vector3.zero;}}
+            controller.Move(horizontal+Vector3.up*verticalVelocity*Time.deltaTime);
             if(transform.position.y < -3)Warp(spawnPosition);
             if(art){
                 var actual=controller.velocity;actual.y=0;bool moving=actual.sqrMagnitude>.12f&&!IsDashing;motion?.Move(moving);if(moving&&AcceptInput){stepTravel+=actual.magnitude*Time.deltaTime;if(stepTravel>=1.55f){stepTravel-=1.55f;GameFlow.Instance?.Sfx("step");}}else stepTravel=0;Quaternion target=Quaternion.LookRotation(facing,Vector3.up);
