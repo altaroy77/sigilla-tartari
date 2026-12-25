@@ -1,0 +1,15 @@
+# Art direction - illustrated Aegean
+
+A coherent original painted 3D language, rather than realistic photographs on simplified objects. Greek history and imagery establish architecture, material and motif; they are not a template for copying another game's finished art. The camera, route clarity and human scale stay unchanged.
+
+## Visual roles
+
+- Pale warm mineral pigment, terracotta, wood and desaturated olive leaves in daytime locations. The sea uses deep blue-green, shallow turquoise and foam tied to the actual shoreline. The underworld palette is cooler; menace and combat cues use a restricted violet/red accent.
+- Broad, readable architectural silhouettes, sculpted stone shapes, restrained geometric relief, softly stepped light and small brush marks. Avoid photographic details on stylized primitives and uniform procedural spots on terrain. Ground changes follow the actual terrain and ecology; scattered geometry establishes the plants.
+- The sanctuary island is a settlement around a real-scale temple. Keep its central footpath and landing fixed, and connect terraces to the ruined forge, market and priest's dwelling. Occupied variants appear only from saved resident state. The first expedition currently rescues the priest; dedicated merchant and smith recruitment belongs to later progression.
+- Ocean surface moves as a world-space swell; the boat samples the same wave, and shallow foam follows the sampled coastline. Trees flex from their anchored roots, with secondary leaf motion. Rain is not part of this first daytime slice unless it has an actual scene purpose.
+- Mythic symbol work should remain original: the temple relief depicts a fractured seal and olive/palmette ornament. Ancient Attic vase-painting at the Metropolitan Museum of Art demonstrates the relation of geometric ornament to the vessel silhouette (e.g. https://www.metmuseum.org/art/collection/search/250551). Do not reproduce protected game artwork.
+
+## Acceptance
+
+Compare full scenes at the ordinary player-camera size, not only isolated models. Inspect the temple exterior and nave, boat transition, both first roads, the sacred grove and cave, and the large boss. Preserve visible attack warning contrast, player recognition and readable HUD. Check physical placement, walking, collision, animated travel, frame rate and both permanent and temporary progression. A working executable with placeholder art is not the final demo.

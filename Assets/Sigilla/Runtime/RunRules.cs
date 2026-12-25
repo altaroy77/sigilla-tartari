@@ -17,6 +17,7 @@ namespace Sigilla
         public int relicMask;
         public int templeLevel;
         public bool priestRescued;
+        public bool merchantRecruited,smithRecruited;
         public bool IsUnlocked(RelicId id) => id == RelicId.None || (relicMask & (1 << (int)id)) != 0;
         public void Unlock(RelicId id) { if (id != RelicId.None) relicMask |= 1 << (int)id; }
         public bool UpgradeTemple(int cost)

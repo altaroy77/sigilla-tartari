@@ -22,7 +22,7 @@ namespace Sigilla
         GameHud hud;
         GameAudio audioDriver;
         bool paused,menu=true,loading,waveScheduled;
-        float nextAttack,noticeTime;
+        float nextAttack,noticeTime,nextPower;public float PowerRemaining=>Mathf.Max(0,nextPower-Time.time);
         int targetWaves;
         Material effects;
         void Awake(){
@@ -45,8 +45,8 @@ namespace Sigilla
         void Loaded(Scene s,LoadSceneMode mode){BindZone();if(s.name=="Coast"&&Run.Phase==RunPhase.Arrival&&zone.arrival)Hero.SetSpawn(zone.arrival.position);Refresh();}
         void BindZone(){
             zone=FindFirstObjectByType<ZoneBindings>();
-            if(!zone||!zone.hero)return;if(zone.rescuedPriest)zone.rescuedPriest.SetActive(Run.Profile.priestRescued);
-            zone.hero.Dashed+=Dash;zone.hero.Attacked+=Attack;zone.hero.AcceptInput=!menu&&!paused;zone.hero.GetComponentInChildren<CharacterMotion>()?.Equip(Run.Phase==RunPhase.Hub?Run.SelectedRelic:Run.StartingRelic);
+            if(!zone||!zone.hero)return;if(zone.rescuedPriest)zone.rescuedPriest.SetActive(Run.Profile.priestRescued);FindFirstObjectByType<HavenRestoration>()?.Apply(Run.Profile);
+            zone.hero.Dashed+=Dash;zone.hero.Attacked+=Attack;zone.hero.PowerAttacked+=Power;zone.hero.AcceptInput=!menu&&!paused;zone.hero.GetComponentInChildren<CharacterMotion>()?.Equip(Run.Phase==RunPhase.Hub?Run.SelectedRelic:Run.StartingRelic);
             audioDriver.SetAmbience(SceneManager.GetActiveScene().name);var follow=Camera.main?Camera.main.GetComponent<IsometricFollow>():null;if(follow)follow.enabled=!menu;
         }
         public void BeginGame(){menu=false;paused=false;var follow=Camera.main?Camera.main.GetComponent<IsometricFollow>():null;if(follow)follow.enabled=true;Refresh();}
@@ -63,6 +63,7 @@ namespace Sigilla
         public bool AtBossGate=>zone&&zone.bossGate&&Hero&&Vector3.Distance(Hero.transform.position,zone.bossGate.position)<2.7f;
         public void OpenSanctuaryDialog(string kind){if(Run.Phase!=RunPhase.Sanctuary||loading||paused)return;if((kind=="priest"&&AtPriest)||(kind=="merchant"&&AtMerchant)){SanctuaryDialog=kind;Refresh();}}
         public void CloseSanctuaryDialog(){SanctuaryDialog="";Refresh();}
+        public void OpenHubPriestDialog(){if(Run.Phase!=RunPhase.Hub||loading||paused||!Run.Profile.priestRescued||!AtPriest)return;SanctuaryDialog="hub-priest";Refresh();}
         public bool AtCoastGate=>Run.Phase==RunPhase.Arrival&&zone&&zone.coastGate&&Hero&&Vector3.Distance(Hero.transform.position,zone.coastGate.position)<2.7f;
         public void EnterFirstRoute(EntryRouteId route){
             if(loading||paused||!((route==EntryRouteId.CityRuins&&AtCityGate)||(route==EntryRouteId.RockyCoast&&AtCoastGate)))return;
@@ -78,14 +79,14 @@ namespace Sigilla
         }
         public void Depart(){
             if(loading||menu||paused||!AtDeparture||!Run.Begin())return;
-            Health=new HealthPool(Run.Profile.StartingHealth,1.7f,3.8f);menu=false;loading=true;Refresh();Sfx("depart");StartCoroutine(Travel("Coast"));
+            Health=new HealthPool(Run.Profile.StartingHealth,1.7f,3.8f);nextPower=0;menu=false;loading=true;Refresh();Sfx("depart");StartCoroutine(Travel("Coast"));
         }
         void Update(){
             if(Run==null)return;
             var k=Keyboard.current;
             if(k!=null&&k.escapeKey.wasPressedThisFrame)TogglePause();
                         if(!menu&&!paused&&!loading&&k!=null&&k.eKey.wasPressedThisFrame){
-                if(Run.Phase==RunPhase.Hub&&AtDeparture)Depart();
+                if(Run.Phase==RunPhase.Hub){if(SanctuaryDialog.Length>0)CloseSanctuaryDialog();else if(AtDeparture)Depart();else if(Run.Profile.priestRescued&&AtPriest)OpenHubPriestDialog();}
                 else if(AtCityGate)EnterFirstRoute(EntryRouteId.CityRuins);
                 else if(AtCoastGate)EnterFirstRoute(EntryRouteId.RockyCoast);else if(Run.Phase==RunPhase.Sanctuary){if(SanctuaryDialog.Length>0)CloseSanctuaryDialog();else if(AtPriest)OpenSanctuaryDialog("priest");else if(AtMerchant)OpenSanctuaryDialog("merchant");else if(AtBossGate)EnterBoss();}
             }
@@ -156,6 +157,13 @@ namespace Sigilla
             var struck=Enemies.Where(e=>e&&!e.IsDead&&(e.transform.position-origin).sqrMagnitude<reach*reach&&Vector3.Dot(aim,Flat(e.transform.position-origin).normalized)>.20f).ToArray();
             foreach(var e in struck)ApplyHit(e,CombatRules.WeaponDamage(Run),HitOrigin.Weapon,origin);
             SwingArc(origin,aim,reach);
+        }
+        void Power(Vector3 aim){
+            if(!CombatRunning||PowerRemaining>0)return;
+            nextPower=Time.time+CombatRules.PowerCooldown(Run);var origin=Hero.transform.position;float reach=CombatRules.PowerRange(Run);bool tidal=Run.StartingRelic==RelicId.PoseidonTrident;
+            var struck=Enemies.Where(e=>e&&!e.IsDead&&Mathf.Abs(e.transform.position.y-origin.y)<2.7f&&Flat(e.transform.position-origin).sqrMagnitude<reach*reach&&(!tidal||Vector3.Dot(aim,Flat(e.transform.position-origin).normalized)>.26f)).ToArray();
+            foreach(var e in struck)ApplyHit(e,CombatRules.PowerDamage(Run),HitOrigin.Power,origin);
+            if(tidal){SwingArc(origin,aim,reach);Sfx("wave");}else{var effect=Telegraph(origin,reach,Palette.Gold);Destroy(effect,.25f);Sfx("slash");}
         }
         static Vector3 Flat(Vector3 p){p.y=0;return p;}
         void Dash(Vector3 dir){

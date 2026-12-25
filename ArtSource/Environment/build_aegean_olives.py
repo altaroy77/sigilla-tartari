@@ -37,17 +37,17 @@ def tree(variant):
    aa=a+(j-1.6)*.75;cl=tip+Vector((math.cos(aa)*(.32+rng.random()*.27),math.sin(aa)*(.30+rng.random()*.23),rng.uniform(-.12,.28)))
    twig([tip,tip.lerp(cl,.55),cl],[.030,.018,.009],6)
    # Hundreds of overlapping narrow olive leaves with visible depth and irregular clustered crown.
-   for i in range(56):
+   for i in range(79):
     while True:
      x,y,z=[rng.uniform(-1,1) for _ in range(3)]
      if x*x+y*y+z*z<1:break
-    center=cl+Vector((x*.55,y*.51,z*.36));length=rng.uniform(.09,.17);width=length*.44
+    center=cl+Vector((x*.49,y*.45,z*.31));length=rng.uniform(.17,.28);width=length*.55
     phi=rng.uniform(0,2*math.pi);theta=rng.uniform(-.95,.95)
     along=Vector((math.cos(phi)*math.cos(theta),math.sin(phi)*math.cos(theta),math.sin(theta)))
     across=along.cross(Vector((0,0,1)))
     if across.length<.05:across=Vector((1,0,0))
     across.normalize();bend=along.cross(across).normalized()
-    off=len(lv);lv.extend([center-along*length*.5,center+across*width*.5,center+along*length*.5,center-across*width*.5,center+bend*.018])
+    off=len(lv);lv.extend([center-along*length*.5,center+across*width*.5,center+along*length*.5,center-across*width*.5,center+bend*.032])
     mi=1 if rng.random()<.54 else 0 if rng.random()<.72 else 2
     for face in [(0,1,4),(1,2,4),(2,3,4),(3,0,4)]:lf.append(tuple(off+u for u in face));mids.append(mi)
  trunk=object_mesh('Olive_Trunk_'+str(variant),bv,bf,[bark],smooth=True)

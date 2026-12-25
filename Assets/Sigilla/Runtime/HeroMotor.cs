@@ -15,11 +15,11 @@ namespace Sigilla
         public float DashRemaining => Mathf.Max(0, nextDash - Time.time);
         public Vector3 Facing => facing;
         public System.Action<Vector3> Dashed;
-        public System.Action<Vector3> Attacked;
+        public System.Action<Vector3> Attacked,PowerAttacked;
         CharacterController controller;
         Transform art;
         Vector3 facing = Vector3.forward, dashDir, spawnPosition;
-        float dashTime, nextDash, verticalVelocity, swingTime, walkTime,nextMelee,pendingStrike=-1;Vector3 strikeDirection;
+        float dashTime, nextDash, verticalVelocity, swingTime, walkTime,nextMelee,pendingStrike=-1;bool pendingPower;Vector3 strikeDirection;
         Camera view;
         Quaternion artBaseRotation;CharacterMotion motion;float stepTravel;
         void Awake()
@@ -30,7 +30,7 @@ namespace Sigilla
             controller.height=1.86f;controller.radius=.30f;controller.center=new(0,.94f,0);controller.stepOffset=.42f;controller.slopeLimit=50;controller.skinWidth=.045f;controller.minMoveDistance=0;
         }
         public void SetSpawn(Vector3 p){spawnPosition=p;Warp(p);}
-        public void Warp(Vector3 p){controller.enabled=false;transform.position=p;controller.enabled=true;verticalVelocity=0;dashTime=0;}
+        public void Warp(Vector3 p){controller.enabled=false;transform.position=p;controller.enabled=true;verticalVelocity=0;dashTime=0;pendingStrike=-1;pendingPower=false;}
         Vector3 LocalToWorld(Vector2 move) {
             if(!view)view=Camera.main;
             if(!view)return new Vector3(move.x,0,move.y);
@@ -49,12 +49,13 @@ namespace Sigilla
             var movement=LocalToWorld(input);
             if(movement.sqrMagnitude>.02f&&!IsDashing&&pendingStrike<0)facing=movement.normalized;
             if(AcceptInput&&key!=null&&key.spaceKey.wasPressedThisFrame&&Time.time>=nextDash){
-                dashDir=movement.sqrMagnitude>.02f?movement.normalized:facing;dashTime=dashDuration;nextDash=Time.time+dashCooldown;pendingStrike=-1;motion?.Dash();Dashed?.Invoke(dashDir);
+                dashDir=movement.sqrMagnitude>.02f?movement.normalized:facing;dashTime=dashDuration;nextDash=Time.time+dashCooldown;pendingStrike=-1;pendingPower=false;motion?.Dash();Dashed?.Invoke(dashDir);
             }
-            if(AcceptInput&&Mouse.current!=null&&Mouse.current.leftButton.wasPressedThisFrame&&!IsDashing&&Time.time>=nextMelee){
-                facing=MouseDirection();strikeDirection=facing;nextMelee=Time.time+attackCooldown;pendingStrike=Time.time+.13f;motion?.Attack();swingTime=.23f;
+            if(AcceptInput&&!IsDashing&&pendingStrike<0&&Time.time>=nextMelee&&GameFlow.Instance&&GameFlow.Instance.CombatRunning&&GameFlow.Instance.PowerRemaining<=0&&((Mouse.current!=null&&Mouse.current.rightButton.wasPressedThisFrame)||(key!=null&&key.qKey.wasPressedThisFrame))){facing=MouseDirection();strikeDirection=facing;nextMelee=Time.time+.45f;pendingStrike=Time.time+.20f;pendingPower=true;motion?.Attack();}
+            else if(AcceptInput&&Mouse.current!=null&&Mouse.current.leftButton.wasPressedThisFrame&&!IsDashing&&pendingStrike<0&&Time.time>=nextMelee){
+                facing=MouseDirection();strikeDirection=facing;nextMelee=Time.time+attackCooldown;pendingStrike=Time.time+.13f;pendingPower=false;motion?.Attack();swingTime=.23f;
             }
-            if(pendingStrike>=0&&Time.time>=pendingStrike){if(AcceptInput&&!IsDashing)Attacked?.Invoke(strikeDirection);pendingStrike=-1;}if(controller.isGrounded&&verticalVelocity<0)verticalVelocity=-2;else verticalVelocity-=22*Time.deltaTime;
+            if(pendingStrike>=0&&Time.time>=pendingStrike){if(AcceptInput&&!IsDashing){if(pendingPower)PowerAttacked?.Invoke(strikeDirection);else Attacked?.Invoke(strikeDirection);}pendingStrike=-1;pendingPower=false;}if(controller.isGrounded&&verticalVelocity<0)verticalVelocity=-2;else verticalVelocity-=22*Time.deltaTime;
             if(IsDashing){movement=dashDir*dashSpeed;dashTime-=Time.deltaTime;}else movement*=speed;
             controller.Move((movement+Vector3.up*verticalVelocity)*Time.deltaTime);
             if(transform.position.y < -3)Warp(spawnPosition);

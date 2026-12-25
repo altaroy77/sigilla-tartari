@@ -8,7 +8,7 @@ An offline, single-player 3D action roguelike set in a mythological ancient Gree
 
 **Early development prototype, not the finished demo.** Unity 6.3.31f1 LTS, Universal Render Pipeline, Windows target.
 
-The first expedition connects an island temple and boat landing to a fixed harbor, ruined city streets or rocky coastline, a cave challenge or sacred grove, and the Cyclops temple. The player can choose temporary blessings, combine combat effects, rescue a priest, and unlock a single starting relic for subsequent runs. Animated characters, original music, ambient sounds, local saves, and a Russian interface are implemented. Art direction and combat balance remain in development.
+The first expedition connects an island sanctuary settlement with ruined and restored buildings and boat landing to a fixed harbor, ruined city streets or rocky coastline, a cave challenge or sacred grove, and the Cyclops temple. The player can choose temporary blessings, combine combat effects, rescue a priest, and unlock a single starting relic for subsequent runs. Animated characters, original music, ambient sounds, local saves, and a Russian interface are implemented. Art direction and combat balance remain in development.
 
 ## Open the project
 
@@ -16,6 +16,7 @@ Clone the repository and open its root in Unity Hub with Editor version 6000.3.3
 
 - WASD / arrow keys: move
 - Left mouse button: attack toward the cursor
+- Right mouse button / Q: special attack (sword sweep or Poseidon wave)
 - Space: dash
 - E: interact with the boat, route gates, priest, merchant, and boss gate
 - Escape: pause

@@ -1,54 +1,59 @@
 Shader "Sigilla/Aegean Terrain"
 {
- Properties { _BaseMap("Base",2D)="white"{} _BaseColor("Tint",Color)=(1,1,1,1) _Cutoff("Cutoff",Range(0,1))=.5 _Biome("Biome",Float)=0 _RockTex("Detail limestone",2D)="white"{} _GroundTex("Dry terrain",2D)="white"{} _ForestTex("Grove terrain",2D)="white"{} }
- SubShader
- {
+ Properties { _BaseMap("Base",2D)="white"{} _BaseColor("Tint",Color)=(1,1,1,1) _Cutoff("Cutoff",Range(0,1))=.5
+ _Biome("Biome",Float)=0 _Region("Region",Float)=0 _Style("Illustration palette",Range(0,1))=0
+ _RockTex("Legacy",2D)="white"{} _GroundTex("Legacy",2D)="white"{} _ForestTex("Legacy",2D)="white"{} }
+ SubShader {
   Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
-  Pass
-  {
-   Name "TerrainForward"
-   Tags { "LightMode"="UniversalForward" }
+  Pass {
+   Name "TerrainForward" Tags { "LightMode"="UniversalForward" }
    HLSLPROGRAM
    #pragma vertex vert
    #pragma fragment frag
    #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
-   #pragma multi_compile_fragment _ _SHADOWS_SOFT
+   #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+   #pragma multi_compile_fog
+   #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-   float _Biome; TEXTURE2D(_RockTex); SAMPLER(sampler_RockTex); TEXTURE2D(_GroundTex); SAMPLER(sampler_GroundTex); TEXTURE2D(_ForestTex); SAMPLER(sampler_ForestTex);
-   struct Attributes { float4 positionOS:POSITION; float3 normalOS:NORMAL; };
-   struct Varyings { float4 positionCS:SV_POSITION; float3 positionWS:TEXCOORD0; half3 normalWS:TEXCOORD1; };
-   Varyings vert(Attributes i){Varyings o;o.positionWS=TransformObjectToWorld(i.positionOS.xyz);o.positionCS=TransformWorldToHClip(o.positionWS);o.normalWS=TransformObjectToWorldNormal(i.normalOS);return o;}
+   CBUFFER_START(UnityPerMaterial) float _Biome,_Region,_Style;float4 _BaseColor; CBUFFER_END
+   struct Attributes {float4 positionOS:POSITION;float3 normalOS:NORMAL;};
+   struct Varyings {float4 positionCS:SV_POSITION;float3 positionWS:TEXCOORD0;half3 normalWS:TEXCOORD1;half fog:TEXCOORD2;float4 shadowCoord:TEXCOORD3;};
+   Varyings vert(Attributes i){Varyings o;VertexPositionInputs vp=GetVertexPositionInputs(i.positionOS.xyz);o.positionWS=vp.positionWS;o.positionCS=vp.positionCS;o.shadowCoord=GetShadowCoord(vp);o.normalWS=TransformObjectToWorldNormal(i.normalOS);o.fog=ComputeFogFactor(o.positionCS.z);return o;}
    float Hash(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}
-   float Noise(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(Hash(i),Hash(i+float2(1,0)),f.x),lerp(Hash(i+float2(0,1)),Hash(i+float2(1,1)),f.x),f.y);}
-   half4 frag(Varyings i):SV_Target
-   {
+   float Noise(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(Hash(i),Hash(i+float2(1,0)),f.x),lerp(Hash(i+float2(0,1)),Hash(i+1),f.x),f.y);}
+   half4 frag(Varyings i):SV_Target {
     float3 p=i.positionWS;half3 n=normalize(i.normalWS);
-    float broad=Noise(p.xz*.19)+.38*Noise(p.xz*.51+13);
-    float grain=Noise(p.xz*1.35+float2(p.y*.38,p.y*.24))*.62+.38*Noise(p.xz*3.1+p.y*.46);
-    float strata=sin(p.y*2.7 + Noise(p.xz*.22)*4 + p.x*.08 +p.z*.07);
-    float sharp=smoothstep(.24,.76,1-n.y);
-    float grass=smoothstep(.70,1.02,broad)*(1-sharp)*smoothstep(1,3,p.y);
-    // Dry courtyard occupies only the actual temple footprint and approach.
-    float inside=1-smoothstep(0,2.4,max(abs(p.x)-8.0,abs(p.z-3.2)-14.3));
-    grass*=1-inside;if(_Biome>.5&&_Biome<1.5)grass=max(grass,.49*(1-sharp));
-    half3 ochre=half3(.45,.32,.17)*(0.86+grain*.22);
-    half3 olive=lerp(half3(.22,.25,.10),half3(.32,.33,.14),grain);
-    half3 stone=lerp(half3(.29,.24,.18),half3(.53,.44,.30),smoothstep(.20,.80,grain*.65+strata*.12+.12));
-    half3 weights=abs(n);weights=pow(weights,3);weights/=max(.001,weights.x+weights.y+weights.z);half3 tex= SAMPLE_TEXTURE2D(_RockTex,sampler_RockTex,p.zy*.45).rgb*weights.x+ SAMPLE_TEXTURE2D(_RockTex,sampler_RockTex,p.xz*.45).rgb*weights.y+ SAMPLE_TEXTURE2D(_RockTex,sampler_RockTex,p.xy*.45).rgb*weights.z;half grainLum=dot(tex,half3(.299,.587,.114));stone*=lerp(.72,1.35,grainLum);half3 dirt= SAMPLE_TEXTURE2D(_GroundTex,sampler_GroundTex,p.xz*.72).rgb; half dirtLum=dot(dirt,half3(.299,.587,.114));ochre*=lerp(.69,1.22,dirtLum); half3 forest= SAMPLE_TEXTURE2D(_ForestTex,sampler_ForestTex,p.xz*.50).rgb;olive*=lerp(.69,1.26,dot(forest,half3(.299,.587,.114)));half3 col=lerp(lerp(ochre,olive,grass),stone,sharp);if(_Biome>1.5)col=lerp(half3(.24,.23,.27),half3(.37,.31,.39),grain)*(.85+.15*strata);
-    half3 sand=half3(.59,.48,.28)*(0.9+.12*grain);
-    col=lerp(col,sand,(1-smoothstep(-.5,1.0,p.y))*(1-sharp*.65));
-    col=lerp(col,half3(.20,.25,.22),1-smoothstep(-1.6,-.65,p.y));
-    Light light=GetMainLight(TransformWorldToShadowCoord(p));
-    half ndl=saturate(dot(n,light.direction));
-    half3 diffuse=col*(half3(.42,.45,.50)+light.color*ndl*light.shadowAttenuation*.72);
-    return half4(diffuse,1);
+    float wash=Noise(p.xz*.19)*.64+Noise(p.xz*.48+19)*.36;
+    float stroke=Noise(float2(p.x*3.2+p.z*.8,p.z*7.7+p.y*.8));
+    float patch=wash;float steep=smoothstep(.13,.62,1-n.y);
+    float strata=Noise(float2(p.x*.44+p.z*.32,p.y*2.7+Noise(p.xz*.32)*1.5));
+    float band=smoothstep(.36,.43,strata)*.55+smoothstep(.66,.73,strata)*.45;
+    half3 earth=lerp(half3(.40,.27,.15),half3(.48,.34,.19),patch)*(.95+.10*stroke);
+    half3 lawn=lerp(half3(.32,.33,.15),half3(.40,.41,.20),patch)*(.95+.09*stroke);
+    half3 stone=lerp(half3(.34,.32,.30),half3(.50,.45,.35),band)*(.95+.10*stroke);
+    float grass=(1-steep)*smoothstep(2.5,8.5,p.y)*.34;
+    if(_Region<.5){float court=1-smoothstep(0,2.4,max(abs(p.x)-8.0,abs(p.z-3.2)-14.3));grass*=1-court;}
+    if(_Region>3.5&&_Region<4.5)grass=max(grass,(.72+.12*wash)*(1-steep));
+    if(_Region>1.5&&_Region<2.5)grass*=.18;
+    half3 col=lerp(lerp(earth,lawn,grass),stone,steep);
+    if(_Region>4.5&&_Region<5.5){half3 caveFloor=lerp(half3(.055,.058,.09),half3(.125,.12,.16),patch);half3 rocky=lerp(half3(.045,.054,.10),half3(.16,.14,.19),band);col=lerp(caveFloor,rocky,steep)*(.9+.16*stroke);}
+    if(_Region<.5){float beach=(1-smoothstep(-.5,1.3,p.y))*(1-steep*.55);col=lerp(col,half3(.63,.47,.27)*(.91+.12*stroke),beach);}
+    if(_Region>.5&&_Region<1.5){float edge=-14.4+1.35*sin(p.x*.16)+.55*sin(p.x*.46);float beach=(1-smoothstep(0,3.8,p.z-edge))*(1-steep*.6);col=lerp(col,half3(.66,.50,.29),beach);}
+    if(_Region>2.5&&_Region<3.5){float edge=-14.3+2.4*sin(p.z*.15)+1.2*sin(p.z*.34);float beach=(1-smoothstep(0,4.0,p.x-edge))*(1-steep*.6);col=lerp(col,half3(.62,.48,.28),beach);}
+    Light l=GetMainLight(TransformWorldToShadowCoord(p));half ndl=saturate(dot(n,l.direction))*l.shadowAttenuation;
+    half tone0=smoothstep(.18,.36,ndl),tone1=smoothstep(.66,.79,ndl);
+    half3 cool=lerp(half3(.39,.48,.67),half3(.53,.58,.67),_Style);
+    half3 tone=lerp(lerp(cool,half3(.81,.81,.76),tone0),half3(1.11,1.03,.86),tone1);
+    half3 finalColor=col*tone;
+    #if defined(_ADDITIONAL_LIGHTS)
+    uint count=GetAdditionalLightsCount();for(uint j=0;j<count;j++){Light a=GetAdditionalLight(j,p);finalColor+=col*a.color*saturate(dot(n,a.direction))*(a.distanceAttenuation*a.shadowAttenuation)*.6;}
+    #endif
+    return half4(MixFog(finalColor,i.fog),1);
    }
    ENDHLSL
   }
   UsePass "Universal Render Pipeline/Lit/ShadowCaster"
+  UsePass "Universal Render Pipeline/Lit/DepthOnly"
  }
 }
-
-
-

@@ -10,7 +10,7 @@ namespace Sigilla
     {
         GameFlow game;Canvas canvas;RectTransform root;
         Font font,displayFont,boldFont;Texture2D meanderTexture;Image bossFill;Text bossLabel;GameObject bossHealth;
-        Text hp,currency,phase,notice,dash,boons;
+        Text hp,currency,phase,notice,dash,boons,power;
         Image healthFill,dashFill;
         GameObject departurePanel,cityPanel,coastPanel,priestPanel,merchantPanel,bossPanel; Image screenFade;
         bool currentMenu,currentPaused;
@@ -58,12 +58,13 @@ namespace Sigilla
             if(!canvas)return;
             if(root){root.gameObject.SetActive(false);Destroy(root.gameObject);}
             root=Full("Current interface",canvas.transform);
-            currentMenu=menu;currentPaused=paused;hp=currency=phase=notice=dash=boons=bossLabel=null;healthFill=dashFill=bossFill=null;bossHealth=null;departurePanel=cityPanel=coastPanel=priestPanel=merchantPanel=bossPanel=null;
+            currentMenu=menu;currentPaused=paused;hp=currency=phase=notice=dash=boons=bossLabel=power=null;healthFill=dashFill=bossFill=null;bossHealth=null;departurePanel=cityPanel=coastPanel=priestPanel=merchantPanel=bossPanel=null;
             if(menu){Title();return;}
             if(loading){return;}
             Hud();if(game.Run.Phase==RunPhase.Arrival)EntryPrompts();
             if(paused){Pause();return;}
             switch(game.Run.Phase){
+                case RunPhase.Hub: if(game.SanctuaryDialog=="hub-priest")HubPriest();break;
                 case RunPhase.Reward: Reward();break;
                 case RunPhase.RouteChoice:Route();break;
                 case RunPhase.Sanctuary:if(game.SanctuaryDialog.Length>0)Sanctuary();else SanctuaryPrompts();break;
@@ -81,7 +82,7 @@ namespace Sigilla
             ButtonAt(menu,"ВОССТАТЬ",new(0,-25),new(445,66),game.BeginGame);
             ButtonAt(menu,"Настройки",new(0,-106),new(445,59),TitleSettings);
             ButtonAt(menu,"Выход",new(0,-181),new(445,55),game.ExitGame);
-            Label("Controls",menu,new(.5f,0),new(0,142),new(580,97),"WASD - движение   •   ЛКМ - удар\nSpace - рывок   •   E - взаимодействие",22,soft);
+            Label("Controls",menu,new(.5f,0),new(0,142),new(580,97),"WASD - движение   •   ЛКМ / ПКМ - удары\nSpace - рывок   •   E - взаимодействие",22,soft);
             Ornament(menu,new(.5f,0),new(0,54),new(568,20));
             Label("Version",menu,new(.5f,0),new(0,20),new(580,34),"Первый поход • Одиночная игра",18,border);
         }
@@ -108,6 +109,7 @@ namespace Sigilla
             hp=Label("Health number",bg,new(.5f,.5f),Vector2.zero,new(360,25),"",18,cream,TextAnchor.MiddleCenter,FontStyle.Bold);
             var dashBg=Rect("Dash background",left,new(.5f,.5f),new(0,-34),new(380,10));ImageOn(dashBg,new(.16f,.18f,.18f,1));
             dashFill=ImageOn(Rect("Dash fill",dashBg,new(.5f,.5f),Vector2.zero,new(380,10)),new(.40f,.69f,.70f,1));dashFill.type=Image.Type.Filled;dashFill.fillMethod=Image.FillMethod.Horizontal;
+            power=Label("Power cooldown",root,new(0,1),new(228,-132),new(416,31),"",20,border,TextAnchor.MiddleLeft,FontStyle.Bold);
             phase=Label("Phase",root,new(.5f,1),new(0,-42),new(490,44),"",29,cream,TextAnchor.MiddleCenter,FontStyle.Bold);var boss=Rect("Boss health",root,new(.5f,1),new(0,-93),new(620,55));bossHealth=boss.gameObject;ImageOn(boss,dark);bossLabel=Label("Boss name",boss,new(.5f,1),new(0,-14),new(580,27),"ЦИКЛОП",21,border,TextAnchor.MiddleCenter,FontStyle.Bold);var bar=Rect("Boss health track",boss,new(.5f,0),new(0,13),new(580,16));ImageOn(bar,new(.18f,.12f,.15f,1));bossFill=ImageOn(Rect("Boss fill",bar,new(.5f,.5f),Vector2.zero,new(580,16)),new(.64f,.19f,.17f,1));bossHealth.SetActive(false);
             currency=Label("Currency",root,new(1,1),new(-198,-43),new(365,57),"",23,cream,TextAnchor.MiddleRight,FontStyle.Bold);
             notice=Label("Notification",root,new(.5f,.82f),Vector2.zero,new(920,50),"",26,cream,TextAnchor.MiddleCenter,FontStyle.Bold);
@@ -116,6 +118,7 @@ namespace Sigilla
             if(game.Run.Phase==RunPhase.Hub){
                 ButtonAt(root,"Реликвии храма",new(0,-362),new(230,49),Temple);
                 var panel=Rect("Departure",root,new(.5f,.23f),Vector2.zero,new(430,72));departurePanel=panel.gameObject;ImageOn(panel,dark,true);ButtonAt(panel,"E   Сесть в лодку",Vector2.zero,new(400,55),game.Depart);
+                if(game.Run.Profile.priestRescued && game.SanctuaryDialog.Length==0){var pt=Rect("Rescued priest prompt",root,new(.5f,.23f),Vector2.zero,new(490,76));priestPanel=pt.gameObject;ImageOn(pt,dark,true);ButtonAt(pt,"E   Поговорить со жрецом",Vector2.zero,new(460,56),game.OpenHubPriestDialog);}
             }
         }
         void EntryPrompts(){
@@ -127,8 +130,16 @@ namespace Sigilla
             var bg=Shade();var p=Panel("Temple collection",bg,new(660,500));Label("Title",p,new(.5f,1),new(0,-52),new(620,54),"Реликвии храма",35,cream,TextAnchor.MiddleCenter,FontStyle.Bold);
             Label("Explanation",p,new(.5f,1),new(0,-105),new(610,44),"Перед походом можно взять только одну реликвию.",20,soft);
             int i=0;foreach(RelicId r in Enum.GetValues(typeof(RelicId))){var local=r;bool unlocked=game.Run.Profile.IsUnlocked(r);ButtonAt(p,(game.Run.SelectedRelic==r?"✓  ":"")+Relic(r)+(unlocked?"":"  🔒"),new(0,93-i*58),new(540,49),()=>game.SelectRelic(local),unlocked);i++;}
-            ButtonAt(p,"Укрепить храм • 3 угля",new(0,-151),new(540,49),game.UpgradeTemple,game.Run.Profile.priestRescued&&game.Run.Profile.embers>=3&&game.Run.Profile.templeLevel<5);
+            
             ButtonAt(p,"Закрыть",new(0,-211),new(230,44),()=>Destroy(bg.gameObject));
+        }
+        void HubPriest(){
+            var bg=Shade();var p=Panel("Haven priest",bg,new(720,455));var profile=game.Run.Profile;
+            Label("Title",p,new(.5f,1),new(0,-50),new(680,70),"Жрец острова",42,cream);
+            Label("Dialogue",p,new(.5f,.5f),new(0,39),new(620,112),"Ты вернул мне дом, странник. Угли Тартара в храме теперь могут укрепить твоё тело перед следующим походом.",26,cream);
+            Label("Health",p,new(.5f,.5f),new(0,-47),new(620,44),"Начальное здоровье: "+profile.StartingHealth+"  •  Угли: "+profile.embers,23,border);
+            ButtonAt(p,"Укрепить жизнь (+10)  •  3 угля",new(0,-103),new(595,58),game.UpgradeTemple,profile.embers>=3&&profile.templeLevel<5);
+            ButtonAt(p,"Завершить разговор",new(0,-176),new(420,50),game.CloseSanctuaryDialog);
         }
         void Pause(){
             var bg=Shade();var p=Panel("Pause",bg,new(600,485));Label("Title",p,new(.5f,1),new(0,-52),new(520,60),"ПАУЗА",42,cream,TextAnchor.MiddleCenter,FontStyle.Bold);
@@ -186,7 +197,8 @@ namespace Sigilla
             var boss=game.Enemies.FirstOrDefault(e=>e&&e.type==CombatEnemy.Kind.Cyclops);if(bossHealth)bossHealth.SetActive(boss!=null&&run.Phase==RunPhase.Boss);if(boss){phase.text="Святилище Тартара";float fraction=boss.HP/boss.MaxHP;bossFill.rectTransform.sizeDelta=new(580*fraction,16);bossFill.rectTransform.anchoredPosition=new(-290*(1-fraction),0);bossLabel.text="ЦИКЛОП   "+Mathf.CeilToInt(boss.HP)+" / "+Mathf.CeilToInt(boss.MaxHP);}
             notice.text=game.SaveError.Length>0?game.SaveError:game.Notice;
             boons.text="Снаряжение: "+Relic(run.Phase==RunPhase.Hub?run.SelectedRelic:run.StartingRelic)+"\n"+string.Join(" • ",run.Boons.Select(Boon));
-            dash.text="WASD  •  ЛКМ удар  •  Space рывок  •  Esc";
+            dash.text="WASD  •  ЛКМ удар  •  ПКМ особый удар  •  Space рывок";
+            if(power)power.text=run.IsCombat?(run.StartingRelic==RelicId.PoseidonTrident?"Волна Посейдона":"Круговой удар")+(game.PowerRemaining>0?"  "+game.PowerRemaining.ToString("0.0")+" с":"  ГОТОВ"):"";
             if(departurePanel)departurePanel.SetActive(game.AtDeparture&&!currentMenu&&!currentPaused);if(cityPanel)cityPanel.SetActive(game.AtCityGate&&!currentPaused);if(coastPanel)coastPanel.SetActive(game.AtCoastGate&&!currentPaused);if(priestPanel)priestPanel.SetActive(game.AtPriest&&!currentPaused);if(merchantPanel)merchantPanel.SetActive(game.AtMerchant&&!currentPaused);if(bossPanel)bossPanel.SetActive(game.AtBossGate&&!currentPaused);
         }
     }

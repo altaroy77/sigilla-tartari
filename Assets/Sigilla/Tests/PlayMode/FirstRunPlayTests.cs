@@ -56,6 +56,7 @@ namespace Sigilla.Tests
             Flow.Hero.Warp(e.transform.position+Vector3.forward*1.35f);
             float before=e.HP;var mouse=InputSystem.AddDevice<Mouse>("SigillaAttackTest");try{var aim=Camera.main.WorldToScreenPoint(new Vector3(e.transform.position.x,Flow.Hero.transform.position.y,e.transform.position.z));var input=new MouseState{position=new Vector2(aim.x,aim.y)};InputSystem.QueueStateEvent(mouse,input.WithButton(MouseButton.Left));yield return WaitFor(()=>e.HP<before,2);InputSystem.QueueStateEvent(mouse,input);yield return null;}finally{if(mouse.added)InputSystem.RemoveDevice(mouse);}
             float after=e.HP;Flow.Hero.Attacked.Invoke(Vector3.back);Assert.AreEqual(after,e.HP);
+            yield return new WaitForSeconds(.51f);Flow.Hero.Warp(e.transform.position+Vector3.forward*1.35f);var special=InputSystem.AddDevice<Mouse>("SigillaPowerTest");try{var aim=Camera.main.WorldToScreenPoint(e.transform.position);var input=new MouseState{position=new Vector2(aim.x,aim.y)};InputSystem.QueueStateEvent(special,input.WithButton(MouseButton.Right));yield return WaitFor(()=>e.HP<after&&Flow.PowerRemaining>0,2);float powerHp=e.HP;InputSystem.QueueStateEvent(special,input);yield return null;InputSystem.QueueStateEvent(special,input.WithButton(MouseButton.Right));yield return new WaitForSeconds(.25f);Assert.AreEqual(powerHp,e.HP);Assert.Greater(Flow.PowerRemaining,0);}finally{if(special.added)InputSystem.RemoveDevice(special);}
             Flow.TogglePause();Assert.AreEqual(0,Time.timeScale);yield return new WaitForSecondsRealtime(.1f);Flow.TogglePause();Assert.AreEqual(1,Time.timeScale);
             yield return ClearWaves();Flow.ChooseBoon(BoonId.TidalStrike);Assert.AreEqual(RunPhase.RouteChoice,Flow.Run.Phase);
             Flow.ChooseRoute(RouteId.Sanctuary);yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Sanctuary"&&Flow.Hero&&Flow.Hero.AcceptInput);Assert.AreEqual(RunPhase.Sanctuary,Flow.Run.Phase);var priest=GameObject.Find("Grove priest").GetComponentInChildren<CharacterMotion>();Assert.IsTrue(priest.animator.avatar.isValid);yield return WaitFor(()=>priest.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"),2);
@@ -68,6 +69,16 @@ namespace Sigilla.Tests
             Assert.AreEqual(RunPhase.Hub,Flow.Run.Phase);Assert.IsFalse(Flow.Run.HasBoon(BoonId.ChainLightning));
             var store=new ProfileStore(QaPath);Assert.IsTrue(store.TryLoad(out var data,out var message),message);
             Assert.IsTrue(data.IsUnlocked(RelicId.PoseidonTrident));Assert.IsTrue(data.priestRescued);Assert.GreaterOrEqual(data.embers,4);
+        }
+        [UnityTest]public IEnumerator HavenBuildingsReflectPersistentResidents(){
+            var state=Object.FindFirstObjectByType<HavenRestoration>();Assert.IsNotNull(state);
+            Assert.IsTrue(state.priestRuin.activeSelf&&state.marketRuin.activeSelf&&state.forgeRuin.activeSelf);
+            Assert.IsFalse(state.priestOccupied.activeSelf||state.marketOccupied.activeSelf||state.forgeOccupied.activeSelf);
+            state.Apply(new PlayerProfile{priestRescued=true,merchantRecruited=true,smithRecruited=true});
+            Assert.IsTrue(state.priestOccupied.activeSelf&&state.marketOccupied.activeSelf&&state.forgeOccupied.activeSelf);
+            Assert.IsFalse(state.priestRuin.activeSelf||state.marketRuin.activeSelf||state.forgeRuin.activeSelf);
+            yield return null;
+            state.Apply(Flow.Run.Profile);
         }
         [UnityTest]public IEnumerator HeroAnimatorRestWalkAttackAndRoll(){
             Click("ВОССТАТЬ");

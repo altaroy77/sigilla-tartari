@@ -3,6 +3,10 @@ namespace Sigilla.Tests
 {
     public class RunRulesTests
     {
+        [Test] public void PoseidonPowerCombinesWithZeusBlessing(){
+            var p=new PlayerProfile();p.Unlock(RelicId.PoseidonTrident);var s=new RunSession(p);Assert.IsTrue(s.SelectRelic(RelicId.PoseidonTrident));s.Begin();s.ChooseEntry(EntryRouteId.CityRuins);s.EnterReward();s.ChooseBoon(BoonId.ChainLightning);
+            Assert.IsTrue(CombatRules.AppliesWet(s,HitOrigin.Power));Assert.AreEqual(3,CombatRules.LightningTargets(s,HitOrigin.Power,true));Assert.Greater(CombatRules.PowerDamage(s),CombatRules.WeaponDamage(s));Assert.Greater(CombatRules.PowerCooldown(s),CombatRules.WeaponCooldown(s));
+        }
         [Test] public void NewProfileCannotEquipUnopenedRelic()
         {
             var session = new RunSession(new PlayerProfile());

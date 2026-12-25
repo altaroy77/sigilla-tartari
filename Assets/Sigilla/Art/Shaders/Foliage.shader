@@ -1,6 +1,6 @@
 Shader "Sigilla/Foliage"
 {
- Properties { _BaseColor("Leaf tint",Color)=(.4,.5,.25,1) _BaseMap("Base",2D)="white"{} _Cutoff("Cutoff",Range(0,1))=.5 }
+ Properties { _BaseColor("Leaf pigment",Color)=(.4,.5,.25,1) _BaseMap("Base",2D)="white"{} _Cutoff("Cutoff",Range(0,1))=.5 _Wind("Canopy sway",Range(0,.4))=.18 }
  SubShader{
   Tags{"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque"}
   Pass{
@@ -8,13 +8,12 @@ Shader "Sigilla/Foliage"
    HLSLPROGRAM
    #pragma vertex vert
    #pragma fragment frag
-   #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-   CBUFFER_START(UnityPerMaterial) half4 _BaseColor; CBUFFER_END
+   CBUFFER_START(UnityPerMaterial) float4 _BaseColor;float _Wind;CBUFFER_END
    struct A{float4 pos:POSITION;float3 n:NORMAL;};struct V{float4 pos:SV_POSITION;float3 wp:TEXCOORD0;half3 n:TEXCOORD1;};
-   V vert(A v){V o;o.wp=TransformObjectToWorld(v.pos.xyz);o.pos=TransformWorldToHClip(o.wp);o.n=TransformObjectToWorldNormal(v.n);return o;}
-   half4 frag(V i):SV_Target{half3 n=normalize(i.n);Light l=GetMainLight(TransformWorldToShadowCoord(i.wp));half wrap=.38+.62*abs(dot(n,l.direction));half3 c=_BaseColor.rgb*(half3(.60,.66,.65)+l.color*wrap*lerp(.55,1,l.shadowAttenuation)*.62);return half4(c,1);}
+   V vert(A v){V o;o.wp=TransformObjectToWorld(v.pos.xyz);float t=_Time.y;float sway=(sin(o.wp.x*.37+o.wp.z*.15+t*1.4)+.43*sin(o.wp.z*.66-t*2.35))*_Wind;float strength=saturate(v.pos.y*.56);o.wp.x+=sway*strength;o.wp.z+=sway*.46*strength;o.pos=TransformWorldToHClip(o.wp);o.n=TransformObjectToWorldNormal(v.n);return o;}
+   half4 frag(V i):SV_Target{half3 n=normalize(i.n);Light l=GetMainLight();float f=abs(dot(n,l.direction));float band=smoothstep(.31,.52,f);float high=smoothstep(.72,.86,f);half3 col=_BaseColor.rgb*lerp(lerp(half3(.43,.58,.68),half3(.86,.88,.68),band),half3(1.13,1.05,.75),high);return half4(col,1);}
    ENDHLSL
   }
   UsePass "Universal Render Pipeline/Lit/ShadowCaster"
