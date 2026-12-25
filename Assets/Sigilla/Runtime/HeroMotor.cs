@@ -1,0 +1,71 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+namespace Sigilla
+{
+    // One world-space controller for the hub and all combat rooms.
+    [RequireComponent(typeof(CharacterController))]
+    public sealed class HeroMotor : MonoBehaviour
+    {
+        public float speed = 5.2f;
+        public float dashSpeed = 16f;
+        public float dashDuration = .17f;
+        public float dashCooldown = 1.45f;
+        public bool AcceptInput = true;
+        public bool IsDashing => dashTime > 0;
+        public float DashRemaining => Mathf.Max(0, nextDash - Time.time);
+        public Vector3 Facing => facing;
+        public System.Action<Vector3> Dashed;
+        public System.Action<Vector3> Attacked;
+        CharacterController controller;
+        Transform art;
+        Vector3 facing = Vector3.forward, dashDir, spawnPosition;
+        float dashTime, nextDash, verticalVelocity, swingTime, walkTime;
+        Camera view;
+        Quaternion artBaseRotation;
+        void Awake()
+        {
+            controller=GetComponent<CharacterController>(); view=Camera.main; spawnPosition=transform.position;
+            art=transform.Find("Returned hero");
+            if(art){artBaseRotation=art.localRotation;art.localRotation=Quaternion.identity;}
+            controller.height=1.86f;controller.radius=.30f;controller.center=new(0,.94f,0);controller.stepOffset=.42f;controller.slopeLimit=50;controller.skinWidth=.045f;controller.minMoveDistance=0;
+        }
+        public void SetSpawn(Vector3 p){spawnPosition=p;Warp(p);}
+        public void Warp(Vector3 p){controller.enabled=false;transform.position=p;controller.enabled=true;verticalVelocity=0;dashTime=0;}
+        Vector3 LocalToWorld(Vector2 move) {
+            if(!view)view=Camera.main;
+            if(!view)return new Vector3(move.x,0,move.y);
+            var f=view.transform.forward;f.y=0;f.Normalize();var r=view.transform.right;r.y=0;r.Normalize();
+            return Vector3.ClampMagnitude(f*move.y+r*move.x,1);
+        }
+        Vector3 MouseDirection(){
+            if(!view || Mouse.current==null)return facing;
+            Ray r=view.ScreenPointToRay(Mouse.current.position.ReadValue());var plane=new Plane(Vector3.up,transform.position);
+            if(plane.Raycast(r,out float d)){var aim=r.GetPoint(d)-transform.position;aim.y=0;if(aim.sqrMagnitude>.002f)return aim.normalized;}
+            return facing;
+        }
+        void Update(){
+            var key=Keyboard.current;Vector2 input=Vector2.zero;
+            if(key!=null&&AcceptInput){input.x=(key.dKey.isPressed||key.rightArrowKey.isPressed?1:0)-(key.aKey.isPressed||key.leftArrowKey.isPressed?1:0);input.y=(key.wKey.isPressed||key.upArrowKey.isPressed?1:0)-(key.sKey.isPressed||key.downArrowKey.isPressed?1:0);}
+            var movement=LocalToWorld(input);
+            if(movement.sqrMagnitude>.02f&&!IsDashing)facing=movement.normalized;
+            if(AcceptInput&&key!=null&&key.spaceKey.wasPressedThisFrame&&Time.time>=nextDash){
+                dashDir=movement.sqrMagnitude>.02f?movement.normalized:facing;dashTime=dashDuration;nextDash=Time.time+dashCooldown;Dashed?.Invoke(dashDir);
+            }
+            if(AcceptInput&&Mouse.current!=null&&Mouse.current.leftButton.wasPressedThisFrame&&!IsDashing){
+                facing=MouseDirection();Attacked?.Invoke(facing);swingTime=.23f;
+            }
+            if(controller.isGrounded&&verticalVelocity<0)verticalVelocity=-2;else verticalVelocity-=22*Time.deltaTime;
+            if(IsDashing){movement=dashDir*dashSpeed;dashTime-=Time.deltaTime;}else movement*=speed;
+            controller.Move((movement+Vector3.up*verticalVelocity)*Time.deltaTime);
+            if(transform.position.y < -3)Warp(spawnPosition);
+            if(art){
+                Quaternion target=Quaternion.LookRotation(facing,Vector3.up);
+                art.rotation=Quaternion.Slerp(art.rotation,target,Time.deltaTime*14);
+                walkTime+=Time.deltaTime*(movement.sqrMagnitude>.5f?10:2);
+                // Entire silhouette responds; individual bone animation follows after the art rig is approved.
+                var pos=art.localPosition;pos.y=Mathf.Sin(walkTime)* (movement.sqrMagnitude>.5f?.034f:.006f);art.localPosition=pos;
+                if(swingTime>0){swingTime-=Time.deltaTime;art.Rotate(0,Mathf.Sin(Mathf.Clamp01(swingTime/.23f)*Mathf.PI)*28*Time.deltaTime,0);}
+            }
+        }
+    }
+}

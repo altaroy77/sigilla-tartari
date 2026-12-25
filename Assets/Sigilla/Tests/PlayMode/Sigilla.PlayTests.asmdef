@@ -1,0 +1,7 @@
+{
+  "name": "Sigilla.PlayTests",
+  "rootNamespace": "Sigilla.Tests",
+  "references": ["Sigilla.Runtime", "UnityEngine.UI", "Unity.InputSystem"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

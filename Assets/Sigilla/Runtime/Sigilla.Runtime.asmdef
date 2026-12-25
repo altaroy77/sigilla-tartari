@@ -1,6 +1,7 @@
 {
   "name": "Sigilla.Runtime",
   "rootNamespace": "Sigilla",
-  "references": [],
+  "references": ["Unity.InputSystem", "UnityEngine.UI"],
   "autoReferenced": true
 }
+
