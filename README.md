@@ -2,14 +2,30 @@
 
 [Русский](README.ru.md)
 
-An offline, single-player 3D action roguelike set in a mythological ancient Greece. Broken seals of Tartarus unleash monsters; a mortal restored to the living world by Hades journeys from a ruined island sanctuary to restore the seals.
+An offline, single-player 3D action roguelike set in a mythological ancient Greece. Broken seals of Tartarus unleash monsters; a mortal restored to the living world by Hades journeys from an island sanctuary to restore the seals.
 
 ## Development status
 
-The project is in early development. Unity 6.3.31f1 LTS, Universal Render Pipeline, Windows target. The first playable level is not yet complete.
+**Early development prototype, not the finished demo.** Unity 6.3.31f1 LTS, Universal Render Pipeline, Windows target.
+
+The current prototype connects the island sanctuary, a coastal encounter, a choice between a sanctuary or challenge, and a Cyclops boss. Combat, temporary blessings, one starting relic and local permanent progression are implemented. The visual assets, animation, audio, interface and balance are still being refined.
 
 ## Open the project
 
-Clone this repository and open its root as a Unity project using Unity Hub with Editor version 6000.3.31f1. Install required packages when prompted. No cloud account is required to play the eventual standalone game.
+Clone the repository and open its root in Unity Hub with Editor version 6000.3.31f1. Install the project packages when prompted. Open `Assets/Sigilla/Scenes/Haven.unity` and enter Play mode.
 
-The design targets manual melee attacks, dodging, branching encounters, synergistic divine artifacts, and an island temple that grows across attempts.
+- WASD / arrow keys: move
+- Left mouse button: attack toward the cursor
+- Space: dash
+- E: depart when near the pier
+- Escape: pause
+
+The game uses local profile data and does not require game cloud services.
+
+## Historical and visual references
+
+- [Temple of Aphaia, Hellenic Heritage](https://www.hh.gr/en/destinations/aphaia-temple/) — Doric architecture.
+- [Temple of Poseidon, Visit Greece](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/temple-of-poseidon) — placement on elevated rocky terrain.
+- [Delos, Hellenic Heritage](https://www.hh.gr/en/destinations/delos/) — coastal settlement and architecture.
+
+These references inform original, stylized assets. The island terrain is hand-authored rather than a surveyed reconstruction.
