@@ -35,27 +35,33 @@ Shader "Sigilla/Realistic Terrain" {
  half3 RockMix(float3 p,float3 w){return SAMPLE_TEXTURE2D(_Rock,sampler_Earth,p.zy*.28).rgb*w.x+SAMPLE_TEXTURE2D(_Rock,sampler_Earth,p.xz*.28).rgb*w.y+SAMPLE_TEXTURE2D(_Rock,sampler_Earth,p.xy*.28).rgb*w.z;}
  half RockRough(float3 p,float3 w){return SAMPLE_TEXTURE2D(_RockR,sampler_Earth,p.zy*.28).r*w.x+SAMPLE_TEXTURE2D(_RockR,sampler_Earth,p.xz*.28).r*w.y+SAMPLE_TEXTURE2D(_RockR,sampler_Earth,p.xy*.28).r*w.z;}
  half3 RockPerturb(float3 p,float3 w){half3 a=UnpackNormalScale(SAMPLE_TEXTURE2D(_RockN,sampler_Earth,p.zy*.28),_NormalStrength);half3 b=UnpackNormalScale(SAMPLE_TEXTURE2D(_RockN,sampler_Earth,p.xz*.28),_NormalStrength);half3 c=UnpackNormalScale(SAMPLE_TEXTURE2D(_RockN,sampler_Earth,p.xy*.28),_NormalStrength);return half3(0,a.y,a.x)*w.x+half3(b.x,0,b.y)*w.y+half3(c.x,c.y,0)*w.z;}
+ float H21(float2 p){p=frac(p*float2(.1031,.1030));p+=dot(p,p.yx+33.33);return frac((p.x+p.y)*p.x);}
+ float N21(float2 p){float2 i=floor(p),u=frac(p);u=u*u*(3-2*u);return lerp(lerp(H21(i),H21(i+float2(1,0)),u.x),lerp(H21(i+float2(0,1)),H21(i+1),u.x),u.y);}
  half4 frag(V i):SV_Target{
   float3 p=i.world;half3 geom=normalize(i.n);float steep=smoothstep(.10,.52,1-geom.y);float grass=(1-steep)*saturate(.07+i.col.g*.92);float beach=(1-smoothstep(-.7,1.35,p.y))*(1-steep*.55);float cave=0;
   if(_Region>6.5){steep=max(steep,saturate(i.col.a)*.70);grass=(1-steep)*saturate(.13+i.col.g*.89)*smoothstep(.15,1.8,p.y);cave=saturate(i.col.r);beach*=1-cave;}
-  if(_Region<.5){float court=1-smoothstep(0,2.4,max(abs(p.x)-8,abs(p.z-3.2)-14.3));/* The actual clearing is encoded by geometry paint; no fixed court stamp. */}
+  float macro=N21(p.xz*.071)*.60+N21(p.xz*.18+float2(12,19))*.26+N21(p.xz*.58)*.14;
+  float stratum=N21(float2(p.x*.095+p.z*.035,p.y*.52+p.x*.018))*0.68+N21(p.xz*.26)*.32;
+  if(_Region<.5){steep=smoothstep(.075,.35,1-geom.y);float exposed=smoothstep(.35,.76,macro)*.43;steep=max(steep,exposed*(1-i.col.g*.73)*smoothstep(1,4,p.y));grass=(1-steep)*saturate(i.col.g*(.64+macro*1.25));}
+  if(_Region>1.5&&_Region<2.5){steep=1;grass=0;beach=0;}
   float3 w=pow(max(abs(geom),.001),4);w/=w.x+w.y+w.z;
   float2 uvE=p.xz*.43,uvG=p.xz*.53,uvS=p.xz*.46;
   half3 earth=SAMPLE_TEXTURE2D(_Earth,sampler_Earth,uvE).rgb;half3 meadow=SAMPLE_TEXTURE2D(_Grass,sampler_Earth,uvG).rgb;half3 sand=SAMPLE_TEXTURE2D(_Sand,sampler_Earth,uvS).rgb;
   half3 rock=RockMix(p,w);
   // Fade tiled high-frequency albedo into the corresponding physical pigment at map-view distance.
-  float detail=1-smoothstep(78,180,distance(p,_WorldSpaceCameraPos));
+  float detail=1-smoothstep(78,180,distance(p,_WorldSpaceCameraPos));if(_Region<2.5)detail=lerp(.24,1,1-smoothstep(90,310,distance(p,_WorldSpaceCameraPos)));
   earth=lerp(half3(.313,.183,.084),earth,detail);
   half3 distanceMeadow=_Region>6.5?lerp(half3(.16,.14,.065),half3(.09,.18,.075),saturate(i.col.g)):half3(.16,.14,.065);meadow=lerp(distanceMeadow,meadow*half3(.88,1.13,.91),detail);
   rock=lerp(half3(.438,.296,.201),rock,detail)*half3(.94,1.04,1.12);
   sand=lerp(half3(.227,.174,.110),sand,detail);
+  if(_Region<2.5){earth*=lerp(half3(.63,.62,.56),half3(1.09,1.08,1.06),macro);rock*=lerp(half3(.70,.71,.72),half3(1.17,1.15,1.11),stratum);meadow*=lerp(.68,1.12,macro);}
   half3 albedo=lerp(lerp(earth,meadow,grass),rock,steep);albedo=lerp(albedo,sand,beach);albedo=lerp(albedo,rock*half3(.33,.37,.45),cave*.88);
   half re=SAMPLE_TEXTURE2D(_EarthR,sampler_Earth,uvE).r,rg=SAMPLE_TEXTURE2D(_GrassR,sampler_Earth,uvG).r,rs=SAMPLE_TEXTURE2D(_SandR,sampler_Earth,uvS).r;
   half rough=lerp(lerp(re,rg,grass),RockRough(p,w),steep);rough=lerp(rough,rs,beach);
   half3 ne=UnpackNormalScale(SAMPLE_TEXTURE2D(_EarthN,sampler_Earth,uvE),_NormalStrength),ng=UnpackNormalScale(SAMPLE_TEXTURE2D(_GrassN,sampler_Earth,uvG),_NormalStrength),ns=UnpackNormalScale(SAMPLE_TEXTURE2D(_SandN,sampler_Earth,uvS),_NormalStrength);
   half2 perturb=lerp(ne.xy,ng.xy,grass);half3 dw=lerp(half3(perturb.x,0,perturb.y),RockPerturb(p,w),steep);dw=lerp(dw,half3(ns.x,0,ns.y),beach);
   half3 n=normalize(geom+(dw-geom*dot(geom,dw))*.64*detail);
-  SurfaceData surface=(SurfaceData)0;surface.albedo=albedo*_BaseColor.rgb;surface.metallic=0;surface.specular=half3(.04,.04,.04);surface.smoothness=saturate(1-rough)*.65;surface.occlusion=1;surface.alpha=1;surface.normalTS=half3(0,0,1);
+  SurfaceData surface=(SurfaceData)0;surface.albedo=albedo*_BaseColor.rgb;surface.metallic=0;surface.specular=half3(.04,.04,.04);surface.smoothness=saturate(1-rough)*.65;surface.occlusion=_Region<2.5?lerp(.76,1,macro):1;surface.alpha=1;surface.normalTS=half3(0,0,1);
   InputData data=(InputData)0;data.positionWS=p;data.normalWS=n;data.viewDirectionWS=GetWorldSpaceNormalizeViewDir(p);data.shadowCoord=TransformWorldToShadowCoord(p);data.fogCoord=i.fog;data.vertexLighting=VertexLighting(p,n);data.bakedGI=SampleSH(n);data.normalizedScreenSpaceUV=GetNormalizedScreenSpaceUV(i.p);data.shadowMask=half4(1,1,1,1);
   half4 col=UniversalFragmentPBR(data,surface);col.rgb=MixFog(col.rgb,i.fog);return col;
  }

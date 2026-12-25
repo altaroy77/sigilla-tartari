@@ -29,7 +29,7 @@ namespace Sigilla.EditorTools {
    return true;
   }
   static void Spawn(GameObject prefab,Vector3 p,bool tree,float scale){
-   var o=(GameObject)PrefabUtility.InstantiatePrefab(prefab,root);o.name="Landscape grove - "+prefab.name;o.transform.position=p;o.transform.rotation=Quaternion.Euler(0,R(0,360),0);o.transform.localScale=Vector3.one*scale;
+   var o=(GameObject)PrefabUtility.InstantiatePrefab(prefab,root);o.name="Landscape grove - "+prefab.name;o.transform.position=p;o.transform.rotation=Quaternion.Euler(0,R(0,360),0)*prefab.transform.localRotation;o.transform.localScale=prefab.transform.localScale*scale;
    foreach(var rr in o.GetComponentsInChildren<Renderer>()){var a=rr.sharedMaterials;for(int i=0;i<a.Length;i++){var m=AssetDatabase.LoadAssetAtPath<Material>(Art+"Materials/"+a[i].name+".mat");if(m)a[i]=m;}rr.sharedMaterials=a;}
    if(tree){var wind=o.AddComponent<TreeWind>();wind.amplitude=R(.42f,.85f);var c=o.AddComponent<CapsuleCollider>();c.center=new Vector3(0,.82f,0);c.height=1.64f;c.radius=.20f;var lod=o.AddComponent<LODGroup>();lod.SetLODs(new[]{new LOD(.008f,o.GetComponentsInChildren<Renderer>())});lod.RecalculateBounds();occupied.Add(p);}
   }
